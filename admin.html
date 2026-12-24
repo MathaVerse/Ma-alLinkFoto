@@ -571,6 +571,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       var inputIds = ['inp-client', 'inp-event', 'inp-pkg', 'inp-date', 'inp-badge', 'inp-status', 'inp-note', 'inp-zip', 'inp-folder', 'inp-print', 'inp-base-url', 'inp-client-wa'];
+      function getExpiryDateIndo(daysToAdd) {
+        var months = [
+          'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+          'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+        ];
+        var d = new Date();
+        d.setDate(d.getDate() + (typeof daysToAdd === 'number' ? daysToAdd : 30));
+        return d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+      }
+
+      function buildDefaultWaMessage(data, finalUrl) {
+        var expiryStr = getExpiryDateIndo(30);
+        return (
+          'Halo Kak ' + (data.clientName || '') +
+          ', hasil foto ' + (data.eventTitle || 'sesi') +
+          ' dari Ma\'al Pictures sudah siap diunduh!\n\n' +
+          'Silakan unduh seluruh file sebelum ' + expiryStr +
+          ' (masa aktif tautan 30 hari).\n\n' +
+          'Silakan akses melalui tautan di bawah ini:\n' +
+          finalUrl
+        );
+      }
+
       function updateGeneratedLink() {
         var base = document.getElementById('inp-base-url').value.trim() || authCfg.defaultDeliveryUrl;
         var resolved;
@@ -603,7 +626,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         var waRaw = document.getElementById('inp-client-wa').value.replace(/[^0-9]/g, '');
         if (waRaw.startsWith('0')) waRaw = '62' + waRaw.slice(1);
-        var waMsg = 'Halo Kak ' + (data.clientName || '') + ', hasil foto ' + (data.eventTitle || 'sesi') + ' dari Ma\'al Pictures sudah siap diunduh!\n\nSilakan buka tautan berikut ya:\n' + finalUrl;
+        var waMsg = buildDefaultWaMessage(data, finalUrl);
         document.getElementById('send-wa-btn').href = 'https://wa.me/' + waRaw + '?text=' + encodeURIComponent(waMsg);
       }
 
