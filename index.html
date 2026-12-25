@@ -307,7 +307,7 @@
 
       <!-- 6. Akses Mode Admin Terhubung -->
       <section aria-label="Pengaturan Admin" class="flex items-center justify-between gap-gutter-sm">
-        <a href="./admin.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface/80 backdrop-blur-md border border-primary/30 text-secondary font-label text-label-sm hover:bg-secondary hover:text-on-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
+        <a id="cfg-admin-link" href="./admin.html" target="_top" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface/80 backdrop-blur-md border border-primary/30 text-secondary font-label text-label-sm hover:bg-secondary hover:text-on-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
           <span class="material-symbols-outlined text-body-md" aria-hidden="true">admin_panel_settings</span>
           <span>Mode Admin</span>
         </a>
@@ -388,6 +388,63 @@
           cfg.photos = JSON.parse(params.get('photos'));
         } catch (e) {}
       }
+
+
+      // Dukungan integrasi Google Sites & hosting statis (query / hash / parent / postMessage)
+      function getEffectiveSearchParams() {
+        var combined = new URLSearchParams(window.location.search);
+        if (window.location.hash && window.location.hash.length > 1) {
+          var rawHash = window.location.hash.slice(1);
+          var hashQuery = rawHash.indexOf('?') !== -1 ? rawHash.slice(rawHash.indexOf('?') + 1) : rawHash;
+          var hp = new URLSearchParams(hashQuery);
+          hp.forEach(function (v, k) {
+            if (!combined.has(k)) combined.set(k, v);
+          });
+        }
+        try {
+          if (window.parent && window.parent !== window && window.parent.location && window.parent.location.search) {
+            var pp = new URLSearchParams(window.parent.location.search);
+            pp.forEach(function (v, k) {
+              if (!combined.has(k)) combined.set(k, v);
+            });
+          }
+        } catch (e) {}
+        return combined;
+      }
+
+      function applyParamsToConfig(targetCfg, sp) {
+        if (!sp) return;
+        if (sp.get('client')) targetCfg.clientName = sp.get('client');
+        if (sp.get('event')) targetCfg.eventTitle = sp.get('event');
+        if (sp.get('pkg')) targetCfg.packageName = sp.get('pkg');
+        if (sp.get('date')) targetCfg.sessionDate = sp.get('date');
+        if (sp.get('status')) targetCfg.fileStatus = sp.get('status');
+        if (sp.get('badge')) targetCfg.statusBadge = sp.get('badge');
+        if (sp.get('note')) targetCfg.adminNote = sp.get('note');
+        if (sp.get('zip')) targetCfg.downloadAllUrl = sp.get('zip');
+        if (sp.has('folder')) targetCfg.folderUrl = sp.get('folder');
+        if (sp.has('print')) targetCfg.printSelectionUrl = sp.get('print');
+        if (sp.get('wa')) targetCfg.whatsappNumber = sp.get('wa');
+
+        if (sp.get('showPreview') === '0') {
+          targetCfg.photos = [];
+        } else if (sp.get('photos')) {
+          try {
+            targetCfg.photos = JSON.parse(sp.get('photos'));
+          } catch (e) {}
+        }
+      }
+
+      var effectiveParams = getEffectiveSearchParams();
+      applyParamsToConfig(cfg, effectiveParams);
+
+      window.addEventListener('message', function (ev) {
+        if (!ev || !ev.data || typeof ev.data !== 'object') return;
+        if (ev.data.type === 'MAAL_DELIVERY_SYNC' && ev.data.payload && typeof ev.data.payload === 'object') {
+          Object.assign(cfg, ev.data.payload);
+          renderDeliveryPage();
+        }
+      });
 
       function renderDeliveryPage() {
         document.getElementById('cfg-status-badge').textContent = cfg.statusBadge || 'Galeri Siap Diunduh';
