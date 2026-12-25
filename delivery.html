@@ -370,48 +370,47 @@
         }
       } catch (e) {}
 
+      if (params.get('client')) cfg.clientName = params.get('client');
+      if (params.get('event')) cfg.eventTitle = params.get('event');
+      if (params.get('pkg')) cfg.packageName = params.get('pkg');
+      if (params.get('date')) cfg.sessionDate = params.get('date');
+      if (params.get('status')) cfg.fileStatus = params.get('status');
+      if (params.get('badge')) cfg.statusBadge = params.get('badge');
+      if (params.get('note')) cfg.adminNote = params.get('note');
+      if (params.get('zip')) cfg.downloadAllUrl = params.get('zip');
+      if (params.has('folder')) cfg.folderUrl = params.get('folder');
+      if (params.has('print')) cfg.printSelectionUrl = params.get('print');
 
-      function getEffectiveDeliveryParams() {
-        var combined = new URLSearchParams(window.location.search);
-        if (window.location.hash && window.location.hash.length > 1) {
-          var rawHash = window.location.hash.slice(1);
-          var hashQuery = rawHash.indexOf('?') !== -1 ? rawHash.slice(rawHash.indexOf('?') + 1) : rawHash;
-          var hp = new URLSearchParams(hashQuery);
-          hp.forEach(function (v, k) {
-            if (!combined.has(k)) combined.set(k, v);
-          });
-        }
-        try {
-          if (window.parent && window.parent !== window && window.parent.location && window.parent.location.search) {
-            var pp = new URLSearchParams(window.parent.location.search);
-            pp.forEach(function (v, k) {
-              if (!combined.has(k)) combined.set(k, v);
-            });
-          }
-        } catch (e) {}
-        return combined;
-      }
-
-      var delivParams = getEffectiveDeliveryParams();
-      if (delivParams.get('wa')) cfg.whatsappNumber = delivParams.get('wa');
-
-      if (delivParams.get('client')) cfg.clientName = delivParams.get('client');
-      if (delivParams.get('event')) cfg.eventTitle = params.get('event');
-      if (delivParams.get('pkg')) cfg.packageName = params.get('pkg');
-      if (delivParams.get('date')) cfg.sessionDate = params.get('date');
-      if (delivParams.get('status')) cfg.fileStatus = params.get('status');
-      if (delivParams.get('badge')) cfg.statusBadge = params.get('badge');
-      if (delivParams.get('note')) cfg.adminNote = params.get('note');
-      if (delivParams.get('zip')) cfg.downloadAllUrl = params.get('zip');
-      if (delivParams.has('folder')) cfg.folderUrl = params.get('folder');
-      if (delivParams.has('print')) cfg.printSelectionUrl = params.get('print');
-
-      if (delivParams.get('showPreview') === '0') {
+      if (params.get('showPreview') === '0') {
         cfg.photos = [];
-      } else if (delivParams.get('photos')) {
+      } else if (params.get('photos')) {
         try {
           cfg.photos = JSON.parse(params.get('photos'));
         } catch (e) {}
+      }
+
+
+      if (window.location.hash && window.location.hash.length > 1) {
+        var dRawHash = window.location.hash.slice(1);
+        var dHashQuery = dRawHash.indexOf('?') !== -1 ? dRawHash.slice(dRawHash.indexOf('?') + 1) : dRawHash;
+        var dHashParams = new URLSearchParams(dHashQuery);
+        if (dHashParams.get('client')) cfg.clientName = dHashParams.get('client');
+        if (dHashParams.get('event')) cfg.eventTitle = dHashParams.get('event');
+        if (dHashParams.get('pkg')) cfg.packageName = dHashParams.get('pkg');
+        if (dHashParams.get('date')) cfg.sessionDate = dHashParams.get('date');
+        if (dHashParams.get('status')) cfg.fileStatus = dHashParams.get('status');
+        if (dHashParams.get('badge')) cfg.statusBadge = dHashParams.get('badge');
+        if (dHashParams.get('note')) cfg.adminNote = dHashParams.get('note');
+        if (dHashParams.get('zip')) cfg.downloadAllUrl = dHashParams.get('zip');
+        if (dHashParams.has('folder')) cfg.folderUrl = dHashParams.get('folder');
+        if (dHashParams.has('print')) cfg.printSelectionUrl = dHashParams.get('print');
+        if (dHashParams.get('showPreview') === '0') {
+          cfg.photos = [];
+        } else if (dHashParams.get('photos')) {
+          try {
+            cfg.photos = JSON.parse(dHashParams.get('photos'));
+          } catch (e) {}
+        }
       }
 
       function renderDeliveryPage() {
@@ -552,15 +551,6 @@
               copyLabel.textContent = 'Salin Link Halaman Ini';
             }, 2000);
           });
-        }
-      });
-
-
-      window.addEventListener('message', function (ev) {
-        if (!ev || !ev.data || typeof ev.data !== 'object') return;
-        if (ev.data.type === 'MAAL_DELIVERY_SYNC' && ev.data.payload && typeof ev.data.payload === 'object') {
-          Object.assign(cfg, ev.data.payload);
-          renderDeliveryPage();
         }
       });
 

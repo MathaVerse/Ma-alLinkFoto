@@ -615,26 +615,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
 
-      function resolveSitesAwareUrl(baseInput, baseDirUrl) {
+      function resolveDeliveryTargetUrl(baseInput, baseDirUrl) {
         var cleaned = (baseInput || '').trim() || authCfg.defaultDeliveryUrl;
-        if (/^https?:\/\/sites\.google\.com\//i.test(cleaned)) {
+        if (/^https?:\/\//i.test(cleaned)) {
           return new URL(cleaned);
         }
         return new URL(cleaned, baseDirUrl);
-      }
-
-      function broadcastDeliveryPayload(data, finalUrl) {
-        try {
-          if (typeof BroadcastChannel !== 'undefined') {
-            var bc = new BroadcastChannel('maal_delivery_channel');
-            bc.postMessage({ type: 'MAAL_DELIVERY_SYNC', payload: data, url: finalUrl });
-          }
-        } catch (e) {}
-        try {
-          if (window.parent && window.parent !== window) {
-            window.parent.postMessage({ type: 'MAAL_DELIVERY_SYNC', payload: data, url: finalUrl }, '*');
-          }
-        } catch (e) {}
       }
 
       function updateGeneratedLink(forceDraftSync) {
@@ -642,7 +628,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         var baseDirUrl = window.location.href.replace(/\/admin\.html(?:\?.*)?$/i, '/');
         var resolved;
         try {
-          resolved = resolveSitesAwareUrl(base, baseDirUrl);
+          resolved = resolveDeliveryTargetUrl(base, baseDirUrl);
         } catch (err) {
           resolved = new URL(authCfg.defaultDeliveryUrl, baseDirUrl);
         }
@@ -714,7 +700,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(url);
         }
-        broadcastDeliveryPayload(data, url);
         label.textContent = 'Tersimpan & Link Disalin!';
         setTimeout(function () {
           label.textContent = 'Simpan & Salin Link Klien';
