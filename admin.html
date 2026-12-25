@@ -360,6 +360,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </label>
 
             <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">URL Apps Script Google Sheets (Opsional, untuk link pendek ?id=...)</span>
+              <input id="inp-gs-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-mono text-mono-sm text-secondary focus:border-secondary focus:ring-secondary">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
               <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">URL Halaman Pengiriman Klien (Vercel / GitHub)</span>
               <input id="inp-base-url" type="text" value="./delivery.html" placeholder="https://domain-anda.vercel.app/delivery.html" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-mono text-mono-sm text-secondary focus:border-secondary focus:ring-secondary">
             </label>
@@ -614,21 +619,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         document.getElementById('send-wa-btn').href = baseWaUrl + '?text=' + encodeURIComponent(msgToSend);
       }
 
-
-      function resolveDeliveryTargetUrl(baseInput, baseDirUrl) {
-        var cleaned = (baseInput || '').trim() || authCfg.defaultDeliveryUrl;
-        if (/^https?:\/\//i.test(cleaned)) {
-          return new URL(cleaned);
-        }
-        return new URL(cleaned, baseDirUrl);
-      }
-
       function updateGeneratedLink(forceDraftSync) {
         var base = document.getElementById('inp-base-url').value.trim() || authCfg.defaultDeliveryUrl;
         var baseDirUrl = window.location.href.replace(/\/admin\.html(?:\?.*)?$/i, '/');
         var resolved;
         try {
-          resolved = resolveDeliveryTargetUrl(base, baseDirUrl);
+          resolved = new URL(base, baseDirUrl);
         } catch (err) {
           resolved = new URL(authCfg.defaultDeliveryUrl, baseDirUrl);
         }
@@ -689,7 +685,94 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
       });
 
-      document.getElementById('save-apply-btn').addEventListener('click', function () {
+
+      // =====================================================================
+      // INTEGRASI GOOGLE SHEETS (OPSIONAL VIA APPS SCRIPT WEB APP)
+      // Jika URL Apps Script diisi, data akan dibaca/disimpan ke Google Sheet
+      // dengan ID unik (?id=...) dan otomatis fallback ke parameter URL / lokal.
+      // =====================================================================
+      var MAAL_GS_DEFAULT_URL = "";
+
+      function getSheetsWebAppUrl() {
+        var fromCfg = (window.CLIENT_DELIVERY_CONFIG && window.CLIENT_DELIVERY_CONFIG.googleSheetsUrl) ||
+                      (window.ADMIN_CONFIG && window.ADMIN_CONFIG.googleSheetsUrl) || "";
+        var fromStorage = "";
+        try {
+          fromStorage = localStorage.getItem("maal_gs_webapp_url") || "";
+        } catch (e) {}
+        return (fromStorage || fromCfg || MAAL_GS_DEFAULT_URL || "").trim();
+      }
+
+      function setSheetsWebAppUrl(url) {
+        try {
+          if (url && url.trim()) {
+            localStorage.setItem("maal_gs_webapp_url", url.trim());
+          } else {
+            localStorage.removeItem("maal_gs_webapp_url");
+          }
+        } catch (e) {}
+      }
+
+      function makeSessionId(data) {
+        var base = (data && (data.clientName || data.eventTitle)) || "maal";
+        var slug = String(base)
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "")
+          .slice(0, 28) || "maal";
+        var suffix = Math.random().toString(36).slice(2, 6);
+        return slug + "-" + suffix;
+      }
+
+      var gsInputEl = document.getElementById("inp-gs-url");
+      if (gsInputEl) {
+        gsInputEl.value = getSheetsWebAppUrl();
+        gsInputEl.addEventListener("input", function () {
+          setSheetsWebAppUrl(gsInputEl.value);
+          updateGeneratedLink(false);
+        });
+      }
+
+      var activeShortSessionId = "";
+
+      function buildShortDeliveryUrl(sessionId) {
+        var base = document.getElementById("inp-base-url").value.trim() || authCfg.defaultDeliveryUrl;
+        var baseDirUrl = window.location.href.replace(/\/admin\.html(?:\?.*)?$/i, "/");
+        var resolved;
+        try {
+          resolved = new URL(base, baseDirUrl);
+        } catch (err) {
+          resolved = new URL(authCfg.defaultDeliveryUrl, baseDirUrl);
+        }
+        Array.from(resolved.searchParams.keys()).forEach(function (k) {
+          resolved.searchParams.delete(k);
+        });
+        resolved.searchParams.set("id", sessionId);
+        return resolved.toString();
+      }
+
+      async function saveDeliveryToGoogleSheets(payload) {
+        var endpoint = (gsInputEl ? gsInputEl.value : getSheetsWebAppUrl()).trim();
+        if (!endpoint) return null;
+        if (!activeShortSessionId) {
+          activeShortSessionId = makeSessionId(payload);
+        }
+        var res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            data: Object.assign({}, payload, { id: activeShortSessionId })
+          })
+        });
+        var result = await res.json();
+        if (!result || !result.ok) {
+          throw new Error((result && result.error) || "Gagal menyimpan ke Google Sheets");
+        }
+        if (result.id) activeShortSessionId = String(result.id);
+        return buildShortDeliveryUrl(activeShortSessionId);
+      }
+
+      document.getElementById('save-apply-btn').addEventListener('click', async function () {
         var data = collectPayload();
         try {
           localStorage.setItem('maal_delivery_override', JSON.stringify(data));
@@ -697,6 +780,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         updateGeneratedLink();
         var url = document.getElementById('generated-link-box').value;
         var label = document.getElementById('save-apply-label');
+        var endpoint = (gsInputEl ? gsInputEl.value : getSheetsWebAppUrl()).trim();
+
+        if (endpoint) {
+          label.textContent = 'Menyimpan ke Google Sheet...';
+          try {
+            var shortUrl = await saveDeliveryToGoogleSheets(data);
+            if (shortUrl) {
+              url = shortUrl;
+              document.getElementById('generated-link-box').value = shortUrl;
+              document.getElementById('preview-client-btn').href = shortUrl;
+              syncWaDraftAndHref(data, shortUrl, false);
+            }
+          } catch (err) {
+            // Tetap lanjutkan menyalin link lokal/parameter agar alur kerja tidak terhenti
+          }
+        }
+
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(url);
         }

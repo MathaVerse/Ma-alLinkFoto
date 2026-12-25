@@ -389,30 +389,6 @@
         } catch (e) {}
       }
 
-
-      if (window.location.hash && window.location.hash.length > 1) {
-        var dRawHash = window.location.hash.slice(1);
-        var dHashQuery = dRawHash.indexOf('?') !== -1 ? dRawHash.slice(dRawHash.indexOf('?') + 1) : dRawHash;
-        var dHashParams = new URLSearchParams(dHashQuery);
-        if (dHashParams.get('client')) cfg.clientName = dHashParams.get('client');
-        if (dHashParams.get('event')) cfg.eventTitle = dHashParams.get('event');
-        if (dHashParams.get('pkg')) cfg.packageName = dHashParams.get('pkg');
-        if (dHashParams.get('date')) cfg.sessionDate = dHashParams.get('date');
-        if (dHashParams.get('status')) cfg.fileStatus = dHashParams.get('status');
-        if (dHashParams.get('badge')) cfg.statusBadge = dHashParams.get('badge');
-        if (dHashParams.get('note')) cfg.adminNote = dHashParams.get('note');
-        if (dHashParams.get('zip')) cfg.downloadAllUrl = dHashParams.get('zip');
-        if (dHashParams.has('folder')) cfg.folderUrl = dHashParams.get('folder');
-        if (dHashParams.has('print')) cfg.printSelectionUrl = dHashParams.get('print');
-        if (dHashParams.get('showPreview') === '0') {
-          cfg.photos = [];
-        } else if (dHashParams.get('photos')) {
-          try {
-            cfg.photos = JSON.parse(dHashParams.get('photos'));
-          } catch (e) {}
-        }
-      }
-
       function renderDeliveryPage() {
         document.getElementById('cfg-status-badge').textContent = cfg.statusBadge || 'Galeri Siap Diunduh';
         document.getElementById('cfg-client-name').textContent = cfg.clientName || "Klien Ma'al Pictures";
@@ -553,6 +529,79 @@
           });
         }
       });
+
+
+      // =====================================================================
+      // INTEGRASI GOOGLE SHEETS (OPSIONAL VIA APPS SCRIPT WEB APP)
+      // Jika URL Apps Script diisi, data akan dibaca/disimpan ke Google Sheet
+      // dengan ID unik (?id=...) dan otomatis fallback ke parameter URL / lokal.
+      // =====================================================================
+      var MAAL_GS_DEFAULT_URL = "";
+
+      function getSheetsWebAppUrl() {
+        var fromCfg = (window.CLIENT_DELIVERY_CONFIG && window.CLIENT_DELIVERY_CONFIG.googleSheetsUrl) ||
+                      (window.ADMIN_CONFIG && window.ADMIN_CONFIG.googleSheetsUrl) || "";
+        var fromStorage = "";
+        try {
+          fromStorage = localStorage.getItem("maal_gs_webapp_url") || "";
+        } catch (e) {}
+        return (fromStorage || fromCfg || MAAL_GS_DEFAULT_URL || "").trim();
+      }
+
+      function setSheetsWebAppUrl(url) {
+        try {
+          if (url && url.trim()) {
+            localStorage.setItem("maal_gs_webapp_url", url.trim());
+          } else {
+            localStorage.removeItem("maal_gs_webapp_url");
+          }
+        } catch (e) {}
+      }
+
+      function makeSessionId(data) {
+        var base = (data && (data.clientName || data.eventTitle)) || "maal";
+        var slug = String(base)
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "")
+          .slice(0, 28) || "maal";
+        var suffix = Math.random().toString(36).slice(2, 6);
+        return slug + "-" + suffix;
+      }
+
+      function applyRemoteDeliveryData(record) {
+        if (!record || typeof record !== "object") return;
+        if (record.statusBadge !== undefined) cfg.statusBadge = record.statusBadge;
+        if (record.clientName !== undefined) cfg.clientName = record.clientName;
+        if (record.eventTitle !== undefined) cfg.eventTitle = record.eventTitle;
+        if (record.packageName !== undefined) cfg.packageName = record.packageName;
+        if (record.sessionDate !== undefined) cfg.sessionDate = record.sessionDate;
+        if (record.fileStatus !== undefined) cfg.fileStatus = record.fileStatus;
+        if (record.adminNote !== undefined) cfg.adminNote = record.adminNote;
+        if (record.whatsappNumber !== undefined) cfg.whatsappNumber = record.whatsappNumber;
+        if (record.downloadAllUrl !== undefined) cfg.downloadAllUrl = record.downloadAllUrl;
+        if (record.folderUrl !== undefined) cfg.folderUrl = record.folderUrl;
+        if (record.printSelectionUrl !== undefined) cfg.printSelectionUrl = record.printSelectionUrl;
+        if (record.showPreview === false || record.showPreview === "0" || record.showPreview === "false") {
+          cfg.photos = [];
+        } else if (Array.isArray(record.photos)) {
+          cfg.photos = record.photos;
+        }
+        renderDeliveryPage();
+      }
+
+      var sheetDeliveryId = (params.get("id") || "").trim();
+      var gsUrlDelivery = getSheetsWebAppUrl();
+      if (sheetDeliveryId && gsUrlDelivery) {
+        fetch(gsUrlDelivery + "?id=" + encodeURIComponent(sheetDeliveryId))
+          .then(function (r) { return r.json(); })
+          .then(function (res) {
+            if (res && res.ok && res.data) {
+              applyRemoteDeliveryData(res.data);
+            }
+          })
+          .catch(function () {});
+      }
 
       renderDeliveryPage();
 
