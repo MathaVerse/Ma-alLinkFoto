@@ -366,7 +366,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <label class="flex flex-col gap-gutter-xs">
               <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">URL Halaman Pengiriman Klien (Vercel / GitHub)</span>
-              <input id="inp-base-url" type="text" value="./delivery.html" placeholder="https://domain-anda.vercel.app/delivery.html" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-mono text-mono-sm text-secondary focus:border-secondary focus:ring-secondary">
+              <input id="inp-base-url" type="text" value="https://maalgallery.vercel.app/delivery.html" placeholder="https://domain-anda.vercel.app/delivery.html" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-mono text-mono-sm text-secondary focus:border-secondary focus:ring-secondary">
             </label>
 
             <label class="flex flex-col gap-gutter-xs">
@@ -474,7 +474,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         e.preventDefault();
       });
 
-      var authCfg = window.ADMIN_CONFIG || { password: "maal2027", defaultDeliveryUrl: './delivery.html' };
+      var authCfg = window.ADMIN_CONFIG || { password: "maal2027", defaultDeliveryUrl: 'https://maalgallery.vercel.app/delivery.html' };
       var SESSION_KEY = 'maal_admin_authed';
 
       var loginSection = document.getElementById('login-section');
@@ -572,6 +572,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             if (src) photos.push({ src: src, title: title || 'Foto Pilihan', downloadUrl: src });
           });
         }
+        var rawWa = document.getElementById('inp-client-wa').value.replace(/[^0-9]/g, '');
+        if (rawWa.startsWith('0')) rawWa = '62' + rawWa.slice(1);
         return {
           clientName: document.getElementById('inp-client').value.trim(),
           eventTitle: document.getElementById('inp-event').value.trim(),
@@ -580,6 +582,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           statusBadge: document.getElementById('inp-badge').value.trim(),
           fileStatus: document.getElementById('inp-status').value.trim(),
           adminNote: document.getElementById('inp-note').value.trim(),
+          whatsappNumber: rawWa || '6285828342928',
           downloadAllUrl: document.getElementById('inp-zip').value.trim(),
           folderUrl: document.getElementById('inp-folder').value.trim(),
           printSelectionUrl: document.getElementById('inp-print').value.trim(),
@@ -734,6 +737,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       var activeShortSessionId = "";
+      var activeSessionKey = "";
+
+      function getCurrentSessionKey(data) {
+        return ((data.clientName || "") + "::" + (data.eventTitle || "")).trim().toLowerCase();
+      }
 
       function buildShortDeliveryUrl(sessionId) {
         var base = document.getElementById("inp-base-url").value.trim() || authCfg.defaultDeliveryUrl;
@@ -754,8 +762,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       async function saveDeliveryToGoogleSheets(payload) {
         var endpoint = (gsInputEl ? gsInputEl.value : getSheetsWebAppUrl()).trim();
         if (!endpoint) return null;
-        if (!activeShortSessionId) {
+        var currentKey = getCurrentSessionKey(payload);
+        if (!activeShortSessionId || currentKey !== activeSessionKey) {
           activeShortSessionId = makeSessionId(payload);
+          activeSessionKey = currentKey;
         }
         var res = await fetch(endpoint, {
           method: "POST",
@@ -781,6 +791,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         var url = document.getElementById('generated-link-box').value;
         var label = document.getElementById('save-apply-label');
         var endpoint = (gsInputEl ? gsInputEl.value : getSheetsWebAppUrl()).trim();
+        var gsSavedOk = false;
 
         if (endpoint) {
           label.textContent = 'Menyimpan ke Google Sheet...';
@@ -788,22 +799,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             var shortUrl = await saveDeliveryToGoogleSheets(data);
             if (shortUrl) {
               url = shortUrl;
+              gsSavedOk = true;
               document.getElementById('generated-link-box').value = shortUrl;
               document.getElementById('preview-client-btn').href = shortUrl;
               syncWaDraftAndHref(data, shortUrl, false);
             }
           } catch (err) {
-            // Tetap lanjutkan menyalin link lokal/parameter agar alur kerja tidak terhenti
+            gsSavedOk = false;
           }
         }
 
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(url);
         }
-        label.textContent = 'Tersimpan & Link Disalin!';
+        label.textContent = endpoint
+          ? (gsSavedOk ? 'Tersimpan di Sheet & Link Disalin!' : 'Link Disalin (Cek Akses Sheet)')
+          : 'Tersimpan & Link Disalin!';
         setTimeout(function () {
           label.textContent = 'Simpan & Salin Link Klien';
-        }, 2200);
+        }, 2400);
       });
 
       if (sessionStorage.getItem(SESSION_KEY) === '1') {
