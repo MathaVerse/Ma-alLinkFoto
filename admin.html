@@ -191,7 +191,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
        ===================================================================== -->
   <script id="admin-auth-config">
     window.ADMIN_CONFIG = {
-      password: "maalsince27",
+      password: "maal2027",
       defaultDeliveryUrl: "./delivery.html"
     };
   </script>
@@ -409,6 +409,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <textarea id="generated-link-box" readonly rows="3" class="w-full rounded-md border border-primary/25 bg-primary/10 px-gutter-md py-gutter-sm font-mono text-mono-sm text-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"></textarea>
             </div>
 
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <label for="wa-message-draft" class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Cek &amp; Edit Pesan WhatsApp Sebelum Kirim</label>
+                <button id="reset-wa-draft-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary/15 text-secondary font-label text-label-sm hover:bg-secondary hover:text-on-secondary transition-colors">
+                  <span data-design-text-token="label-sm">Reset Otomatis</span>
+                </button>
+              </div>
+              <textarea id="wa-message-draft" rows="7" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary" placeholder="Pesan WhatsApp akan tampil di sini dan bisa diedit bebas sebelum dikirim..."></textarea>
+            </div>
+
             <button id="save-apply-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-secondary text-on-secondary font-label text-label-lg hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
               <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
               <span id="save-apply-label" data-design-text-token="label-lg">Simpan &amp; Salin Link Klien</span>
@@ -571,30 +581,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       var inputIds = ['inp-client', 'inp-event', 'inp-pkg', 'inp-date', 'inp-badge', 'inp-status', 'inp-note', 'inp-zip', 'inp-folder', 'inp-print', 'inp-base-url', 'inp-client-wa'];
-      function getExpiryDateIndo(daysToAdd) {
-        var months = [
-          'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-          'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
-        ];
-        var d = new Date();
-        d.setDate(d.getDate() + (typeof daysToAdd === 'number' ? daysToAdd : 30));
-        return d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+      function buildWaMessageText(data, finalUrl) {
+        var noteBody = (data.adminNote || '').trim();
+        var intro = 'Halo Kak ' + (data.clientName || '') + ', hasil foto ' + (data.eventTitle || 'sesi') + ' dari Ma\'al Pictures sudah siap diunduh!';
+        if (noteBody) {
+          return intro + '\n\n' + noteBody + '\n\nSilakan akses melalui tautan di bawah ini:\n' + finalUrl;
+        }
+        return intro + '\n\nSilakan akses melalui tautan di bawah ini:\n' + finalUrl;
       }
 
-      function buildDefaultWaMessage(data, finalUrl) {
-        var expiryStr = getExpiryDateIndo(30);
-        return (
-          'Halo Kak ' + (data.clientName || '') +
-          ', hasil foto ' + (data.eventTitle || 'sesi') +
-          ' dari Ma\'al Pictures sudah siap diunduh!\n\n' +
-          'Silakan unduh seluruh file sebelum ' + expiryStr +
-          ' (masa aktif tautan 30 hari).\n\n' +
-          'Silakan akses melalui tautan di bawah ini:\n' +
-          finalUrl
-        );
+      function syncWaDraftAndHref(data, finalUrl, forceDraftSync) {
+        var draftEl = document.getElementById('wa-message-draft');
+        var waRaw = document.getElementById('inp-client-wa').value.replace(/[^0-9]/g, '');
+        if (waRaw.startsWith('0')) waRaw = '62' + waRaw.slice(1);
+
+        var computedMsg = buildWaMessageText(data, finalUrl);
+        if (draftEl) {
+          if (forceDraftSync || draftEl.dataset.manualEdited !== '1') {
+            draftEl.value = computedMsg;
+            draftEl.dataset.lastAutoValue = computedMsg;
+          }
+        }
+
+        var msgToSend = draftEl ? draftEl.value : computedMsg;
+        var baseWaUrl = waRaw ? ('https://wa.me/' + waRaw) : 'https://wa.me/';
+        document.getElementById('send-wa-btn').href = baseWaUrl + '?text=' + encodeURIComponent(msgToSend);
       }
 
-      function updateGeneratedLink() {
+      function updateGeneratedLink(forceDraftSync) {
         var base = document.getElementById('inp-base-url').value.trim() || authCfg.defaultDeliveryUrl;
         var resolved;
         try {
@@ -602,6 +616,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         } catch (err) {
           resolved = new URL(authCfg.defaultDeliveryUrl, window.location.href);
         }
+
+        // Bersihkan query parameter lama sebelum menyusun ulang agar link bersih & valid di halaman delivery
+        Array.from(resolved.searchParams.keys()).forEach(function (k) {
+          resolved.searchParams.delete(k);
+        });
 
         var data = collectPayload();
         if (data.clientName) resolved.searchParams.set('client', data.clientName);
@@ -612,8 +631,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (data.fileStatus) resolved.searchParams.set('status', data.fileStatus);
         if (data.adminNote) resolved.searchParams.set('note', data.adminNote);
         if (data.downloadAllUrl) resolved.searchParams.set('zip', data.downloadAllUrl);
-        resolved.searchParams.set('folder', data.folderUrl);
-        resolved.searchParams.set('print', data.printSelectionUrl);
+        if (data.folderUrl) resolved.searchParams.set('folder', data.folderUrl);
+        if (data.printSelectionUrl) resolved.searchParams.set('print', data.printSelectionUrl);
         if (!data.showPreview) {
           resolved.searchParams.set('showPreview', '0');
         } else if (data.photos.length) {
@@ -624,15 +643,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         document.getElementById('generated-link-box').value = finalUrl;
         document.getElementById('preview-client-btn').href = finalUrl;
 
-        var waRaw = document.getElementById('inp-client-wa').value.replace(/[^0-9]/g, '');
-        if (waRaw.startsWith('0')) waRaw = '62' + waRaw.slice(1);
-        var waMsg = buildDefaultWaMessage(data, finalUrl);
-        document.getElementById('send-wa-btn').href = 'https://wa.me/' + waRaw + '?text=' + encodeURIComponent(waMsg);
+        syncWaDraftAndHref(data, finalUrl, Boolean(forceDraftSync));
+      }
+
+      var waDraftEl = document.getElementById('wa-message-draft');
+      if (waDraftEl) {
+        waDraftEl.addEventListener('input', function () {
+          waDraftEl.dataset.manualEdited = '1';
+          var waRaw = document.getElementById('inp-client-wa').value.replace(/[^0-9]/g, '');
+          if (waRaw.startsWith('0')) waRaw = '62' + waRaw.slice(1);
+          var baseWaUrl = waRaw ? ('https://wa.me/' + waRaw) : 'https://wa.me/';
+          document.getElementById('send-wa-btn').href = baseWaUrl + '?text=' + encodeURIComponent(waDraftEl.value);
+        });
+      }
+
+      var resetWaBtn = document.getElementById('reset-wa-draft-btn');
+      if (resetWaBtn && waDraftEl) {
+        resetWaBtn.addEventListener('click', function () {
+          waDraftEl.dataset.manualEdited = '0';
+          updateGeneratedLink(true);
+        });
       }
 
       inputIds.forEach(function (id) {
         var el = document.getElementById(id);
-        if (el) el.addEventListener('input', updateGeneratedLink);
+        if (el) {
+          el.addEventListener('input', function () {
+            updateGeneratedLink(false);
+          });
+        }
       });
 
       document.getElementById('save-apply-btn').addEventListener('click', function () {
