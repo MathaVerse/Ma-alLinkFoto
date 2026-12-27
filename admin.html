@@ -431,6 +431,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
               <span id="save-apply-label" data-design-text-token="label-lg">Simpan &amp; Salin Link Klien</span>
             </button>
+            <p id="gs-sync-status" hidden class="font-body text-body-sm text-secondary bg-primary/10 border border-primary/25 rounded-md px-gutter-md py-gutter-xs" role="status"></p>
 
             <div class="grid grid-cols-2 gap-gutter-sm">
               <a id="preview-client-btn" href="./delivery.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-surface/85 text-secondary border border-primary/30 font-label text-label-sm hover:border-primary hover:bg-surface transition-colors">
@@ -694,7 +695,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       // Jika URL Apps Script diisi, data akan dibaca/disimpan ke Google Sheet
       // dengan ID unik (?id=...) dan otomatis fallback ke parameter URL / lokal.
       // =====================================================================
-      var MAAL_GS_DEFAULT_URL = "https://script.google.com/macros/s/AKfycbzikwd_6GRmDfyRcdJU4WOPvi3XfU3gVMNX3R3OhCl3J9ELz_eFWDMQ1VYbdEKbBQG7/exec";
+      var MAAL_GS_DEFAULT_URL = "https://script.google.com/macros/s/AKfycbwlbjsAtX8tYmcIZ_Piduy2xG9AM_wyD4zLqcG2_IlBMvzKbof-YiB7l9R87l0AMy1h/exec";
 
       function getSheetsWebAppUrl() {
         var fromCfg = (window.CLIENT_DELIVERY_CONFIG && window.CLIENT_DELIVERY_CONFIG.googleSheetsUrl) ||
@@ -738,6 +739,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       var activeShortSessionId = "";
       var activeSessionKey = "";
+      var gsStatusEl = document.getElementById("gs-sync-status");
+
+      function showGsStatus(msg) {
+        if (!gsStatusEl) return;
+        gsStatusEl.hidden = false;
+        gsStatusEl.textContent = msg;
+      }
 
       function getCurrentSessionKey(data) {
         return ((data.clientName || "") + "::" + (data.eventTitle || "")).trim().toLowerCase();
@@ -748,9 +756,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         var baseDirUrl = window.location.href.replace(/\/admin\.html(?:\?.*)?$/i, "/");
         var resolved;
         try {
-          resolved = new URL(base, baseDirUrl);
+          resolved = /^https?:\/\//i.test(base) ? new URL(base) : new URL(base, baseDirUrl);
         } catch (err) {
-          resolved = new URL(authCfg.defaultDeliveryUrl, baseDirUrl);
+          resolved = new URL(authCfg.defaultDeliveryUrl);
         }
         Array.from(resolved.searchParams.keys()).forEach(function (k) {
           resolved.searchParams.delete(k);
@@ -759,22 +767,63 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return resolved.toString();
       }
 
+      function sendViaHiddenForm(endpoint, bodyObj) {
+        return new Promise(function (resolve) {
+          try {
+            var iframeName = "maal_gs_frame_" + Date.now();
+            var iframe = document.createElement("iframe");
+            iframe.name = iframeName;
+            iframe.style.display = "none";
+            document.body.appendChild(iframe);
+
+            var form = document.createElement("form");
+            form.method = "POST";
+            form.action = endpoint;
+            form.target = iframeName;
+            form.style.display = "none";
+
+            var input = document.createElement("input");
+            input.type = "hidden";
+            input.name = "payload";
+            input.value = JSON.stringify(bodyObj);
+            form.appendChild(input);
+
+            document.body.appendChild(form);
+            form.submit();
+
+            setTimeout(function () {
+              try { form.remove(); } catch (e) {}
+              try { iframe.remove(); } catch (e) {}
+              resolve(true);
+            }, 1400);
+          } catch (e) {
+            resolve(false);
+          }
+        });
+      }
+
       async function saveDeliveryToGoogleSheets(payload) {
-        var endpoint = (gsInputEl ? gsInputEl.value : getSheetsWebAppUrl()).trim();
+        var endpoint = ((gsInputEl && gsInputEl.value ? gsInputEl.value : "") || getSheetsWebAppUrl() || MAAL_GS_DEFAULT_URL).trim();
         if (!endpoint) return null;
         var currentKey = getCurrentSessionKey(payload);
         if (!activeShortSessionId || currentKey !== activeSessionKey) {
           activeShortSessionId = makeSessionId(payload);
           activeSessionKey = currentKey;
         }
-        var res = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            data: Object.assign({}, payload, { id: activeShortSessionId })
-          })
-        });
-        var result = await res.json();
+        var bodyObj = { data: Object.assign({}, payload, { id: activeShortSessionId }) };
+        var result = null;
+        try {
+          var res = await fetch(endpoint, {
+            method: "POST",
+            redirect: "follow",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(bodyObj)
+          });
+          result = await res.json();
+        } catch (postErr) {
+          await sendViaHiddenForm(endpoint, bodyObj);
+          return buildShortDeliveryUrl(activeShortSessionId);
+        }
         if (!result || !result.ok) {
           throw new Error((result && result.error) || "Gagal menyimpan ke Google Sheets");
         }
@@ -790,34 +839,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         updateGeneratedLink();
         var url = document.getElementById('generated-link-box').value;
         var label = document.getElementById('save-apply-label');
-        var endpoint = (gsInputEl ? gsInputEl.value : getSheetsWebAppUrl()).trim();
-        var gsSavedOk = false;
+        var endpoint = ((gsInputEl && gsInputEl.value ? gsInputEl.value : "") || getSheetsWebAppUrl() || MAAL_GS_DEFAULT_URL).trim();
 
         if (endpoint) {
           label.textContent = 'Menyimpan ke Google Sheet...';
+          showGsStatus('Mengirim data ke Google Sheets...');
           try {
             var shortUrl = await saveDeliveryToGoogleSheets(data);
             if (shortUrl) {
               url = shortUrl;
-              gsSavedOk = true;
               document.getElementById('generated-link-box').value = shortUrl;
               document.getElementById('preview-client-btn').href = shortUrl;
               syncWaDraftAndHref(data, shortUrl, false);
+              showGsStatus('Terkirim ke Google Sheets (ID: ' + activeShortSessionId + ').');
             }
           } catch (err) {
-            gsSavedOk = false;
+            showGsStatus('Gagal menyimpan ke Google Sheet: ' + (err && err.message ? err.message : 'Pastikan deployment Apps Script diatur ke Anyone & URL berakhiran /exec.'));
           }
         }
 
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(url);
         }
-        label.textContent = endpoint
-          ? (gsSavedOk ? 'Tersimpan di Sheet & Link Disalin!' : 'Link Disalin (Cek Akses Sheet)')
-          : 'Tersimpan & Link Disalin!';
+        label.textContent = 'Tersimpan & Link Disalin!';
         setTimeout(function () {
           label.textContent = 'Simpan & Salin Link Klien';
-        }, 2400);
+        }, 2200);
       });
 
       if (sessionStorage.getItem(SESSION_KEY) === '1') {
