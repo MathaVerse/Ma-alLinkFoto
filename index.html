@@ -363,12 +363,15 @@
       var cfg = Object.assign({}, window.CLIENT_DELIVERY_CONFIG || {});
       var params = new URLSearchParams(window.location.search);
 
-      try {
-        var saved = localStorage.getItem('maal_delivery_override');
-        if (saved) {
-          Object.assign(cfg, JSON.parse(saved));
-        }
-      } catch (e) {}
+      var hasExplicitIdParam = Boolean((params.get("id") || "").trim());
+      if (!hasExplicitIdParam) {
+        try {
+          var saved = localStorage.getItem('maal_delivery_override');
+          if (saved) {
+            Object.assign(cfg, JSON.parse(saved));
+          }
+        } catch (e) {}
+      }
 
       if (params.get('client')) cfg.clientName = params.get('client');
       if (params.get('event')) cfg.eventTitle = params.get('event');
@@ -536,7 +539,7 @@
       // Jika URL Apps Script diisi, data akan dibaca/disimpan ke Google Sheet
       // dengan ID unik (?id=...) dan otomatis fallback ke parameter URL / lokal.
       // =====================================================================
-      var MAAL_GS_DEFAULT_URL = "https://script.google.com/macros/s/AKfycbwhUEjvDyBheXIjWe7bBfKrUh-lojMsFumkg1hqNqvWoZddxzYz287tN4Q9kYiLHmZgeg/exec";
+      var MAAL_GS_DEFAULT_URL = "https://script.google.com/macros/s/AKfycbwhuEJvDyBheXljWe7bBfKrUh-lojMsFumkg1hqNqvWoZddxzYz287tN4Q9kYiLHmZgeg/exec";
 
       function getSheetsWebAppUrl() {
         var fromCfg = (window.CLIENT_DELIVERY_CONFIG && window.CLIENT_DELIVERY_CONFIG.googleSheetsUrl) ||

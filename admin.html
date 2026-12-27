@@ -573,8 +573,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             if (src) photos.push({ src: src, title: title || 'Foto Pilihan', downloadUrl: src });
           });
         }
-        var rawWa = document.getElementById('inp-client-wa').value.replace(/[^0-9]/g, '');
-        if (rawWa.startsWith('0')) rawWa = '62' + rawWa.slice(1);
         return {
           clientName: document.getElementById('inp-client').value.trim(),
           eventTitle: document.getElementById('inp-event').value.trim(),
@@ -583,7 +581,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           statusBadge: document.getElementById('inp-badge').value.trim(),
           fileStatus: document.getElementById('inp-status').value.trim(),
           adminNote: document.getElementById('inp-note').value.trim(),
-          whatsappNumber: rawWa || '6285828342928',
           downloadAllUrl: document.getElementById('inp-zip').value.trim(),
           folderUrl: document.getElementById('inp-folder').value.trim(),
           printSelectionUrl: document.getElementById('inp-print').value.trim(),
@@ -695,7 +692,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       // Jika URL Apps Script diisi, data akan dibaca/disimpan ke Google Sheet
       // dengan ID unik (?id=...) dan otomatis fallback ke parameter URL / lokal.
       // =====================================================================
-      var MAAL_GS_DEFAULT_URL = "https://script.google.com/macros/s/AKfycbwhUEjvDyBheXIjWe7bBfKrUh-lojMsFumkg1hqNqvWoZddxzYz287tN4Q9kYiLHmZgeg/exec";
+      var MAAL_GS_DEFAULT_URL = "https://script.google.com/macros/s/AKfycbwhuEJvDyBheXljWe7bBfKrUh-lojMsFumkg1hqNqvWoZddxzYz287tN4Q9kYiLHmZgeg/exec";
 
       function getSheetsWebAppUrl() {
         var fromCfg = (window.CLIENT_DELIVERY_CONFIG && window.CLIENT_DELIVERY_CONFIG.googleSheetsUrl) ||
