@@ -262,8 +262,9 @@
             </div>
 
             <label class="flex flex-col gap-gutter-xs min-w-0">
-              <span class="font-label text-label-sm text-secondary">Halaman Klien</span>
-              <input id="inp-base-url" type="text" value="./delivery.html" placeholder="Isi URL halaman klien" class="w-full min-w-0 rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-mono text-mono-sm text-secondary focus:border-secondary focus:ring-secondary">
+              <span class="font-label text-label-sm text-secondary">URL Halaman Klien (Lengkap dengan https:// &amp; domain)</span>
+              <input id="inp-base-url" type="url" value="" placeholder="Contoh: https://maalpilih.vercel.app/delivery.html" class="w-full min-w-0 rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-mono text-mono-sm text-secondary focus:border-secondary focus:ring-secondary">
+              <span id="base-url-hint" class="font-mono text-[11px] text-secondary/80 break-all">Jika dikosongkan saat dibuka di browser, otomatis memakai domain aktif saat ini.</span>
             </label>
 
             <div class="flex flex-col gap-gutter-xs min-w-0">
@@ -358,7 +359,7 @@
                 <span>Salin Link</span>
               </button>
 
-              <a id="btn-open-link" href="./delivery.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-surface text-secondary border border-primary/35 font-label text-label-sm hover:bg-primary/10 transition-colors">
+              <a id="btn-open-link" href="https://maalpilih.vercel.app/delivery.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-surface text-secondary border border-primary/35 font-label text-label-sm hover:bg-primary/10 transition-colors">
                 <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
                 <span>Buka Link</span>
               </a>
@@ -391,16 +392,16 @@
       var authCfg = window.ADMIN_AUTH_CONFIG || {};
       var SESSION_KEY = "maal_admin_session_v1";
       var STORAGE_GS_KEY = "maal_sheets_webapp_url";
+      var STORAGE_BASE_URL_KEY = "maal_client_delivery_base_url_v1";
       var STORAGE_PASS_HASH_KEY = "maal_admin_custom_pass_hash_v1";
       var DEFAULT_GS_URL = "https://script.google.com/macros/s/AKfycbzEUhU5Cs_bwyarb4BDL313KtDZv_33ju3irV9QFi-V3SNmIFE9b9jgtlldQcDyzVHEBA/exec";
       var DEFAULT_HASH = "ceeea7db567d7f5248c1f34c124bb583c1d250a53a2a79d8e69e81721934ddd8";
+      var FALLBACK_ORIGIN = "https://maalpilih.vercel.app";
 
       var loginGate = document.getElementById("admin-login-gate");
       var workspace = document.getElementById("admin-workspace");
       var loginForm = document.getElementById("admin-login-form");
       var passInput = document.getElementById("inp-admin-pass");
-      var togglePassBtn = document.getElementById("btn-toggle-pass");
-      var togglePassIcon = document.getElementById("icon-toggle-pass");
       var loginErr = document.getElementById("login-error-msg");
       var statusText = document.getElementById("auth-status-text");
       var logoutBtn = document.getElementById("btn-logout-admin");
@@ -566,6 +567,76 @@
         } catch (e) {}
       }
 
+      function getCurrentSiteOrigin() {
+        try {
+          if (window.location && /^https?:$/i.test(window.location.protocol) && window.location.host) {
+            return window.location.protocol + "//" + window.location.host;
+          }
+        } catch (e) {}
+        return FALLBACK_ORIGIN;
+      }
+
+      function getCurrentDirectoryBase() {
+        try {
+          if (window.location && /^https?:$/i.test(window.location.protocol) && window.location.host) {
+            var dirPath = window.location.pathname || "/";
+            if (!dirPath.endsWith("/")) {
+              dirPath = dirPath.slice(0, dirPath.lastIndexOf("/") + 1) || "/";
+            }
+            return window.location.protocol + "//" + window.location.host + dirPath + "delivery.html";
+          }
+        } catch (e) {}
+        return FALLBACK_ORIGIN + "/delivery.html";
+      }
+
+      function normalizeClientBaseUrl(rawInput) {
+        var raw = String(rawInput || "").trim();
+        if (!raw) {
+          return getCurrentDirectoryBase();
+        }
+        if (/^https?:\/\//i.test(raw)) {
+          var cleanHttp = raw.replace(/\/+$/, "");
+          if (!/\.[a-z0-9]+$/i.test(cleanHttp.split("?")[0].split("/").pop() || "")) {
+            return cleanHttp + "/delivery.html";
+          }
+          return cleanHttp;
+        }
+        if (raw.startsWith("//")) {
+          return "https:" + raw;
+        }
+        var stripped = raw.replace(/^\/+/, "");
+        if (/^[a-z0-9-]+(\.[a-z0-9-]+)+([/?#].*)?$/i.test(stripped)) {
+          var withScheme = "https://" + stripped;
+          var pathPart = withScheme.split("?")[0];
+          var lastSeg = pathPart.split("/").pop() || "";
+          if (!/\.[a-z0-9]+$/i.test(lastSeg)) {
+            return pathPart.replace(/\/+$/, "") + "/delivery.html";
+          }
+          return withScheme;
+        }
+        var relClean = raw.replace(/^\.\//, "").replace(/^\/+/, "") || "delivery.html";
+        return getCurrentSiteOrigin() + "/" + relClean;
+      }
+
+      function getSavedBaseUrl() {
+        try {
+          var saved = (localStorage.getItem(STORAGE_BASE_URL_KEY) || "").trim();
+          if (saved) return saved;
+        } catch (e) {}
+        return "";
+      }
+
+      function setSavedBaseUrl(val) {
+        try {
+          var clean = String(val || "").trim();
+          if (clean) {
+            localStorage.setItem(STORAGE_BASE_URL_KEY, clean);
+          } else {
+            localStorage.removeItem(STORAGE_BASE_URL_KEY);
+          }
+        } catch (e) {}
+      }
+
       var photoListEl = document.getElementById("photo-list-container");
       var addPhotoBtn = document.getElementById("btn-add-photo");
 
@@ -658,7 +729,8 @@
       }
 
       function buildClientPageUrl(recordId, payload, gsUrl) {
-        var base = ((document.getElementById("inp-base-url") && document.getElementById("inp-base-url").value) || "./delivery.html").trim() || "./delivery.html";
+        var rawBase = (document.getElementById("inp-base-url") && document.getElementById("inp-base-url").value) || "";
+        var base = normalizeClientBaseUrl(rawBase);
         var sep = base.indexOf("?") === -1 ? "?" : "&";
         var q = [];
         if (recordId) {
@@ -730,8 +802,23 @@
 
       var linkBox = document.getElementById("generated-link-box");
       var openLinkBtn = document.getElementById("btn-open-link");
+      var baseUrlInput = document.getElementById("inp-base-url");
+      var baseUrlHint = document.getElementById("base-url-hint");
+
+      if (baseUrlInput) {
+        var initialBase = getSavedBaseUrl();
+        if (initialBase) {
+          baseUrlInput.value = initialBase;
+        }
+      }
 
       function updateGeneratedLink(forceDraftSync) {
+        var rawBase = baseUrlInput ? baseUrlInput.value : "";
+        setSavedBaseUrl(rawBase);
+        var resolvedBase = normalizeClientBaseUrl(rawBase);
+        if (baseUrlHint) {
+          baseUrlHint.textContent = "Base aktif: " + resolvedBase;
+        }
         var payload = collectPayload();
         var recId = (document.getElementById("inp-record-id") && document.getElementById("inp-record-id").value || "").trim();
         var gsUrl = getSheetsWebAppUrl();
@@ -860,7 +947,6 @@
           return fromNote || computeDeadline();
         }
 
-        var origBuildWa = buildWaMessageText;
         buildWaMessageText = function (data, finalUrl) {
           var dl = resolveSyncedDeadline(data);
           var client = ((data && data.clientName) || "").trim();
