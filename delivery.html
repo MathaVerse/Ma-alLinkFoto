@@ -456,43 +456,26 @@
           if (countEl) countEl.textContent = photos.length + " Foto";
           if (gridEl) {
             gridEl.innerHTML = "";
-            photos.forEach(function (photo) {
+            photos.forEach(function (photo, idx) {
+              var title = photo.title || ("Foto " + (idx + 1));
               var directPhotoUrl = resolveDriveImageUrl(photo.url);
-              var card = document.createElement("article");
-              card.className = "bg-surface/75 backdrop-blur-md border border-primary/25 rounded-md overflow-hidden shadow-sm flex flex-col";
-
               var thumbBtn = document.createElement("button");
               thumbBtn.type = "button";
-              thumbBtn.className = "aspect-[4/3] w-full overflow-hidden bg-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary";
+              thumbBtn.className = "w-full overflow-hidden rounded-md shadow-sm bg-transparent p-0 border-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary";
               thumbBtn.setAttribute("aria-label", "Lihat preview foto");
 
               var img = document.createElement("img");
               img.src = directPhotoUrl;
               img.alt = "";
               img.loading = "lazy";
-              img.className = "w-full h-full object-cover hover:scale-105 transition-transform duration-300";
+              img.className = "w-full h-auto block hover:scale-[1.02] transition-transform duration-300";
 
               thumbBtn.appendChild(img);
               thumbBtn.addEventListener("click", function () {
-                openLightbox("", directPhotoUrl);
+                openLightbox(title, directPhotoUrl);
               });
 
-              var footer = document.createElement("div");
-              footer.className = "p-gutter-sm flex items-center justify-end";
-
-              var dlLink = document.createElement("a");
-              dlLink.href = directPhotoUrl;
-              dlLink.setAttribute("download", "");
-              dlLink.setAttribute("target", "_blank");
-              dlLink.setAttribute("rel", "noopener noreferrer");
-              dlLink.setAttribute("aria-label", "Unduh foto");
-              dlLink.className = "w-8 h-8 rounded-full bg-primary/15 text-secondary flex items-center justify-center hover:bg-secondary hover:text-on-secondary transition-colors shrink-0";
-              dlLink.innerHTML = '<span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>';
-
-              footer.appendChild(dlLink);
-              card.appendChild(thumbBtn);
-              card.appendChild(footer);
-              gridEl.appendChild(card);
+              gridEl.appendChild(thumbBtn);
             });
           }
         }
