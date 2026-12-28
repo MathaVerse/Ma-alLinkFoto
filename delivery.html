@@ -485,6 +485,97 @@
             photos.forEach(function (photo, idx) {
               var title = photo.title || ("Foto " + (idx + 1));
               var directPhotoUrl = resolveDriveImageUrl(photo.url);
+
+              var thumbBtn = document.createElement("button");
+              thumbBtn.type = "button";
+              thumbBtn.className = "w-full overflow-hidden rounded-md shadow-sm panel-depth bg-surface/80 backdrop-blur-md border border-primary/20 p-0 flex flex-col text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary reveal-section";
+              thumbBtn.style.transitionDelay = Math.min(idx * 65, 390) + "ms";
+              thumbBtn.setAttribute("aria-label", "Lihat preview foto");
+
+              var imgWrap = document.createElement("div");
+              imgWrap.className = "w-full overflow-hidden bg-surface-variant";
+
+              var img = document.createElement("img");
+              img.src = directPhotoUrl;
+              img.alt = "";
+              img.loading = "lazy";
+              img.className = "w-full h-auto block hover:scale-[1.02] transition-transform duration-300";
+
+              imgWrap.appendChild(img);
+
+              var captionBar = document.createElement("div");
+              captionBar.className = "w-full px-2 py-1.5 flex items-center justify-between gap-1 bg-surface/90 border-t border-primary/10";
+
+              var captionText = document.createElement("span");
+              captionText.className = "font-display text-[11px] leading-tight text-secondary truncate";
+              captionText.textContent = "Ma'al Pictures";
+
+              var subCaption = document.createElement("span");
+              subCaption.className = "font-body text-[9px] leading-tight font-medium text-on-surface-variant shrink-0";
+              subCaption.textContent = "Wedding Stories";
+
+              captionBar.appendChild(captionText);
+              captionBar.appendChild(subCaption);
+
+              thumbBtn.appendChild(imgWrap);
+              thumbBtn.appendChild(captionBar);
+
+              thumbBtn.addEventListener("click", function () {
+                openLightbox(title, directPhotoUrl);
+              });
+
+              gridEl.appendChild(thumbBtn);
+              renderedItems.push({ photo: photo, thumbBtn: thumbBtn, img: img, isLandscape: null });
+            });
+
+            function syncGalleryLayout() {
+              var landscapeItems = renderedItems.filter(function (it) { return it.isLandscape === true; });
+              var hasOddTrailingLandscape = false;
+              var lastItem = renderedItems[renderedItems.length - 1];
+              if (lastItem && lastItem.isLandscape === true && landscapeItems.length % 2 === 1) {
+                hasOddTrailingLandscape = true;
+              }
+
+              renderedItems.forEach(function (it, idx) {
+                var explicitOrient = String((it.photo && (it.photo.orientation || it.photo.layout)) || "").toLowerCase();
+                var makeSpan = false;
+                if (explicitOrient === "landscape" || explicitOrient === "horizontal") {
+                  makeSpan = landscapeItems.length === 1 || (hasOddTrailingLandscape && idx === renderedItems.length - 1);
+                } else if (explicitOrient === "portrait" || explicitOrient === "vertical") {
+                  makeSpan = false;
+                } else {
+                  makeSpan = it.isLandscape === true && (landscapeItems.length === 1 || (hasOddTrailingLandscape && idx === renderedItems.length - 1));
+                }
+                it.thumbBtn.classList.toggle("col-span-2", makeSpan);
+              });
+            }
+
+            renderedItems.forEach(function (it) {
+              function evaluateRatio() {
+                if (it.img.naturalWidth && it.img.naturalHeight) {
+                  it.isLandscape = it.img.naturalWidth > it.img.naturalHeight;
+                  syncGalleryLayout();
+                }
+              }
+              if (it.img.complete && it.img.naturalWidth) {
+                evaluateRatio();
+              } else {
+                it.img.addEventListener("load", evaluateRatio);
+              }
+            });
+
+            if (typeof window.registerRevealElements === "function") {
+              window.registerRevealElements(gridEl.querySelectorAll(".reveal-section"));
+            }
+          }
+        } else {
+          if (gallerySection) gallerySection.classList.remove("hidden");
+          if (countEl) countEl.textContent = photos.length + " Foto";
+          if (gridEl) {
+            gridEl.innerHTML = "";
+            photos.forEach(function (photo, idx) {
+              var title = photo.title || ("Foto " + (idx + 1));
+              var directPhotoUrl = resolveDriveImageUrl(photo.url);
               var thumbBtn = document.createElement("button");
               thumbBtn.type = "button";
               thumbBtn.className = "w-full overflow-hidden rounded-md shadow-sm panel-depth bg-transparent p-0 border-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary reveal-section";
@@ -503,41 +594,7 @@
               });
 
               gridEl.appendChild(thumbBtn);
-              renderedItems.push({ photo: photo, thumbBtn: thumbBtn, img: img, isLandscape: null });
             });
-
-            function syncLandscapeSpan() {
-              var knownLandscape = renderedItems.filter(function (it) { return it.isLandscape === true; });
-              var onlyOneLandscape = knownLandscape.length === 1;
-
-              renderedItems.forEach(function (it) {
-                var explicitOrient = String((it.photo && (it.photo.orientation || it.photo.layout)) || "").toLowerCase();
-                var makeSpan = false;
-                if (explicitOrient === "landscape" || explicitOrient === "horizontal") {
-                  makeSpan = onlyOneLandscape;
-                } else if (explicitOrient === "portrait" || explicitOrient === "vertical") {
-                  makeSpan = false;
-                } else {
-                  makeSpan = onlyOneLandscape && it.isLandscape === true;
-                }
-                it.thumbBtn.classList.toggle("col-span-2", makeSpan);
-              });
-            }
-
-            renderedItems.forEach(function (it) {
-              function evaluateRatio() {
-                if (it.img.naturalWidth && it.img.naturalHeight) {
-                  it.isLandscape = it.img.naturalWidth > it.img.naturalHeight;
-                  syncLandscapeSpan();
-                }
-              }
-              if (it.img.complete && it.img.naturalWidth) {
-                evaluateRatio();
-              } else {
-                it.img.addEventListener("load", evaluateRatio);
-              }
-            });
-
             if (typeof window.registerRevealElements === "function") {
               window.registerRevealElements(gridEl.querySelectorAll(".reveal-section"));
             }
