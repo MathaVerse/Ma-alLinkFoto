@@ -92,6 +92,9 @@
       opacity: 1;
       transform: translate3d(0, 0, 0);
     }
+    .panel-depth {
+      box-shadow: 0 6px 16px -4px rgba(30, 68, 82, 0.14), 0 2px 6px -1px rgba(74, 124, 142, 0.12), inset 0 1px 0 0 rgba(255, 255, 255, 0.7);
+    }
     @media (prefers-reduced-motion: reduce) {
       .reveal-section {
         opacity: 1;
@@ -147,7 +150,7 @@
           </span>
         </div>
 
-        <div class="bg-surface/75 backdrop-blur-md border border-primary/25 shadow-sm rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="bg-surface/75 backdrop-blur-md border border-primary/25 shadow-sm panel-depth rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
           <header class="flex flex-col gap-gutter-xs pb-gutter-md border-b border-primary/20">
             <span class="font-label text-label-sm text-on-surface-variant">Nama Klien / Acara</span>
             <h3 id="cfg-client-name" class="font-headline text-headline-md text-secondary">Rizky &amp; Aulia</h3>
@@ -198,7 +201,7 @@
           </span>
         </div>
 
-        <div class="bg-surface/75 backdrop-blur-md border border-primary/25 shadow-sm rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="bg-surface/75 backdrop-blur-md border border-primary/25 shadow-sm panel-depth rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
           <a id="cfg-download-all-btn" href="https://drive.google.com/drive/folders/contoh-download-zip-maal" target="_blank" rel="noopener noreferrer" style="background-color: #1e4452; color: #ffffff;" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-md text-on-secondary border border-secondary font-label text-label-sm hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
             <span>Download Semua Foto (ZIP / Drive)</span>
@@ -237,7 +240,7 @@
 
       <!-- 5. Filosofi Ma'al Pictures -->
       <section aria-labelledby="heading-filosofi" class="flex flex-col gap-gutter-md">
-        <div class="bg-surface/85 backdrop-blur-md border border-primary/20 shadow-sm rounded-[24px] p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="bg-surface/85 backdrop-blur-md border border-primary/20 shadow-sm panel-depth rounded-[24px] p-gutter-xl flex flex-col gap-gutter-md">
           <header class="flex flex-col gap-gutter-xs">
             <div class="flex items-center gap-gutter-sm">
               <span class="w-6 h-0.5 bg-primary inline-block" aria-hidden="true"></span>
@@ -473,7 +476,7 @@
               var directPhotoUrl = resolveDriveImageUrl(photo.url);
               var thumbBtn = document.createElement("button");
               thumbBtn.type = "button";
-              thumbBtn.className = "w-full overflow-hidden rounded-md shadow-sm bg-transparent p-0 border-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary reveal-section";
+              thumbBtn.className = "w-full overflow-hidden rounded-md shadow-sm panel-depth bg-transparent p-0 border-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary reveal-section";
               thumbBtn.style.transitionDelay = Math.min(idx * 65, 390) + "ms";
               thumbBtn.setAttribute("aria-label", "Lihat preview foto");
 
@@ -505,6 +508,7 @@
 
       function lockBackgroundScroll() {
         savedScrollY = window.scrollY || window.pageYOffset || 0;
+        document.documentElement.style.scrollBehavior = "auto";
         document.documentElement.style.overflow = "hidden";
         document.body.style.overflow = "hidden";
         document.body.style.position = "fixed";
@@ -524,7 +528,8 @@
         document.body.style.right = "";
         document.body.style.width = "";
         document.body.style.touchAction = "";
-        window.scrollTo(0, savedScrollY);
+        window.scrollTo({ top: savedScrollY, left: 0, behavior: "instant" });
+        document.documentElement.style.scrollBehavior = "";
       }
 
       function openLightbox(title, url) {
