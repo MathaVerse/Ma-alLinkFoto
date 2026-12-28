@@ -95,11 +95,20 @@
     .panel-depth {
       box-shadow: 0 6px 16px -4px rgba(30, 68, 82, 0.14), 0 2px 6px -1px rgba(74, 124, 142, 0.12), inset 0 1px 0 0 rgba(255, 255, 255, 0.7);
     }
-    #lightbox-img.is-landscape {
+    .lightbox-brand-title {
+      font-size: 15px;
+      line-height: 1.15;
+    }
+    #lightbox-stage.is-landscape-stage {
       width: 100%;
+      aspect-ratio: var(--photo-ratio, 3 / 2);
+      max-height: 70vh;
+    }
+    #lightbox-stage.is-landscape-stage #lightbox-img {
+      width: 100%;
+      height: 100%;
       max-width: 100%;
-      height: auto;
-      max-height: 76vh;
+      max-height: 100%;
       object-fit: contain;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -293,15 +302,15 @@
   <!-- Modal Lightbox Preview Foto -->
   <div id="photo-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-secondary/85 backdrop-blur-sm p-2">
     <h3 id="lightbox-title" class="sr-only">Preview Foto</h3>
-    <div class="relative w-full max-w-xl bg-surface/95 rounded-md border border-primary/20 shadow-xl p-1.5 flex flex-col">
-      <div id="lightbox-stage" class="w-full rounded-sm overflow-hidden bg-surface-variant flex items-center justify-center max-h-[76vh]">
-        <img id="lightbox-img" src="" alt="Preview foto klien" class="max-h-[76vh] max-w-full w-auto h-auto object-contain">
+    <div id="lightbox-frame" class="relative w-full max-w-xl bg-surface/95 rounded-md border border-primary/20 shadow-xl p-1.5 flex flex-col">
+      <div id="lightbox-stage" class="w-full rounded-sm overflow-hidden bg-surface-variant flex items-center justify-center max-h-[74vh]">
+        <img id="lightbox-img" src="" alt="Preview foto klien" class="max-h-[74vh] max-w-full w-auto h-auto object-contain">
       </div>
       <div class="px-2 pt-1.5 pb-1 flex flex-col items-start text-left">
-        <span class="font-display text-sm leading-tight text-secondary tracking-wide">Ma'al Pictures</span>
+        <span class="font-display lightbox-brand-title text-secondary tracking-wide">Ma'al Pictures</span>
         <span class="font-body text-[10px] leading-tight font-semibold text-on-surface-variant">Wedding Stories</span>
       </div>
-      <button id="lightbox-close" type="button" aria-label="Tutup preview" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-10 w-10 h-10 rounded-full bg-surface/20 backdrop-blur-md text-on-secondary border border-surface/35 shadow-lg flex items-center justify-center hover:bg-surface/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface/70 transition-colors">
+      <button id="lightbox-close" type="button" aria-label="Tutup preview" class="mt-2.5 mx-auto w-10 h-10 rounded-full bg-surface/20 backdrop-blur-md text-on-secondary border border-surface/35 shadow-lg flex items-center justify-center hover:bg-surface/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface/70 transition-colors">
         <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
       </button>
     </div>
@@ -511,16 +520,20 @@
       }
 
       var lightbox = document.getElementById("photo-lightbox");
+      var lightboxStage = document.getElementById("lightbox-stage");
       var lightboxImg = document.getElementById("lightbox-img");
       var lightboxTitle = document.getElementById("lightbox-title");
       var lightboxClose = document.getElementById("lightbox-close");
       var savedScrollY = 0;
 
       function updateLightboxOrientation() {
-        if (!lightboxImg) return;
-        lightboxImg.classList.remove("is-landscape");
+        if (!lightboxImg || !lightboxStage) return;
+        lightboxStage.classList.remove("is-landscape-stage");
+        lightboxStage.style.removeProperty("--photo-ratio");
         if (lightboxImg.naturalWidth && lightboxImg.naturalHeight && lightboxImg.naturalWidth > lightboxImg.naturalHeight) {
-          lightboxImg.classList.add("is-landscape");
+          var ratio = (lightboxImg.naturalWidth / lightboxImg.naturalHeight).toFixed(4);
+          lightboxStage.style.setProperty("--photo-ratio", ratio);
+          lightboxStage.classList.add("is-landscape-stage");
         }
       }
 
@@ -557,7 +570,10 @@
       function openLightbox(title, url) {
         if (!lightbox) return;
         lightboxTitle.textContent = title;
-        lightboxImg.classList.remove("is-landscape");
+        if (lightboxStage) {
+          lightboxStage.classList.remove("is-landscape-stage");
+          lightboxStage.style.removeProperty("--photo-ratio");
+        }
         lightboxImg.src = url;
         lightboxImg.alt = title;
         updateLightboxOrientation();
@@ -570,7 +586,10 @@
         if (!lightbox || lightbox.classList.contains("hidden")) return;
         lightbox.classList.add("hidden");
         lightbox.classList.remove("flex");
-        lightboxImg.classList.remove("is-landscape");
+        if (lightboxStage) {
+          lightboxStage.classList.remove("is-landscape-stage");
+          lightboxStage.style.removeProperty("--photo-ratio");
+        }
         lightboxImg.src = "";
         unlockBackgroundScroll();
       }
