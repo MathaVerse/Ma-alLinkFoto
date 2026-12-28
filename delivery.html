@@ -285,14 +285,13 @@
     <div class="w-full max-w-md bg-surface rounded-lg border border-primary/30 shadow-xl p-gutter-lg flex flex-col gap-gutter-md">
       <div class="flex items-center justify-between gap-gutter-sm">
         <h3 id="lightbox-title" class="font-title text-title-lg text-secondary truncate">Preview Foto</h3>
-        <button id="lightbox-close" type="button" aria-label="Tutup preview" class="w-9 h-9 rounded-full bg-surface/20 text-on-secondary flex items-center justify-center hover:bg-surface/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-secondary shrink-0">
-          <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+        <button id="lightbox-close" type="button" aria-label="Tutup preview" class="w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary shrink-0">
+          <span class="material-symbols-outlined text-body-md font-bold" aria-hidden="true">close</span>
         </button>
       </div>
-      <div class="w-full rounded-md overflow-hidden bg-surface-variant flex items-center justify-center max-h-[65vh]">
-        <img id="lightbox-img" src="" alt="Preview foto klien" class="max-h-[65vh] w-auto max-w-full object-contain">
+      <div class="w-full rounded-md overflow-hidden bg-surface-variant flex items-center justify-center max-h-[72vh]">
+        <img id="lightbox-img" src="" alt="Preview foto klien" class="max-h-[72vh] w-auto max-w-full object-contain">
       </div>
-
     </div>
   </div>
 
@@ -501,8 +500,32 @@
       var lightbox = document.getElementById("photo-lightbox");
       var lightboxImg = document.getElementById("lightbox-img");
       var lightboxTitle = document.getElementById("lightbox-title");
-
       var lightboxClose = document.getElementById("lightbox-close");
+      var savedScrollY = 0;
+
+      function lockBackgroundScroll() {
+        savedScrollY = window.scrollY || window.pageYOffset || 0;
+        document.documentElement.style.overflow = "hidden";
+        document.body.style.overflow = "hidden";
+        document.body.style.position = "fixed";
+        document.body.style.top = "-" + savedScrollY + "px";
+        document.body.style.left = "0";
+        document.body.style.right = "0";
+        document.body.style.width = "100%";
+        document.body.style.touchAction = "none";
+      }
+
+      function unlockBackgroundScroll() {
+        document.documentElement.style.overflow = "";
+        document.body.style.overflow = "";
+        document.body.style.position = "";
+        document.body.style.top = "";
+        document.body.style.left = "";
+        document.body.style.right = "";
+        document.body.style.width = "";
+        document.body.style.touchAction = "";
+        window.scrollTo(0, savedScrollY);
+      }
 
       function openLightbox(title, url) {
         if (!lightbox) return;
@@ -511,13 +534,15 @@
         lightboxImg.alt = title;
         lightbox.classList.remove("hidden");
         lightbox.classList.add("flex");
+        lockBackgroundScroll();
       }
 
       function closeLightbox() {
-        if (!lightbox) return;
+        if (!lightbox || lightbox.classList.contains("hidden")) return;
         lightbox.classList.add("hidden");
         lightbox.classList.remove("flex");
         lightboxImg.src = "";
+        unlockBackgroundScroll();
       }
 
       if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
@@ -525,6 +550,9 @@
         lightbox.addEventListener("click", function (e) {
           if (e.target === lightbox) closeLightbox();
         });
+        lightbox.addEventListener("touchmove", function (e) {
+          if (e.target === lightbox) e.preventDefault();
+        }, { passive: false });
       }
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape") closeLightbox();
