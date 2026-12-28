@@ -9,10 +9,10 @@
     clientName: "Rizky & Aulia",
     eventTitle: "Intimate Wedding & Resepsi",
     packageName: "Bridal Package — Ma'al Intimate Union",
-    sessionDate: "22 Desember 2026",
+    sessionDate: "02 Mei 2027",
     statusBadge: "Galeri Siap Diunduh",
     fileStatus: "Siap Diunduh • Resolusi Penuh",
-    adminNote: "Terima kasih sudah mempercayakan momen bahagianya kepada Ma'al Pictures. Silakan unduh seluruh file sebelum 21 Januari 2027 (masa aktif tautan 30 hari).",
+    adminNote: "Terima kasih sudah mempercayakan momen bahagianya kepada Ma'al Pictures. Silakan unduh seluruh file sebelum 30 Januari 2027 (masa aktif tautan 30 hari).",
     downloadAllUrl: "https://drive.google.com",
     folderUrl: "https://drive.google.com",
     printSelectionUrl: "https://drive.google.com"
@@ -23,12 +23,14 @@
     var calcDeadline = utils.hitungBatasWaktuDariKirim || function () { return ""; };
     var syncNote = utils.syncDeadlineInText || function (n) { return n; };
 
+    var formattedSessionDate = normDate(cfg.sessionDate);
+    var cleanFileStatus = cfg.fileStatus || "Siap Diunduh • Resolusi Penuh";
+
     document.getElementById("cfg-client-name").textContent = cfg.clientName || "-";
     document.getElementById("cfg-event-title").textContent = cfg.eventTitle || "";
     document.getElementById("cfg-package-name").textContent = cfg.packageName || "-";
-    document.getElementById("cfg-session-date").textContent = normDate(cfg.sessionDate);
+    document.getElementById("cfg-session-status").textContent = formattedSessionDate + " • " + cleanFileStatus;
     document.getElementById("cfg-status-badge").textContent = cfg.statusBadge || "Galeri Siap Diunduh";
-    document.getElementById("cfg-file-status").textContent = cfg.fileStatus || "Siap Diunduh";
 
     var computedDeadline = calcDeadline(cfg.sessionDate, 30);
     document.getElementById("cfg-admin-note").textContent = syncNote(cfg.adminNote, computedDeadline, 30);
@@ -71,7 +73,8 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(urlNow).catch(function () {});
       }
-      document.getElementById("copy-feedback").textContent = "Link halaman berhasil disalin.";
+      var fb = document.getElementById("copy-feedback");
+      if (fb) fb.textContent = "Link halaman berhasil disalin.";
     });
   }
 })();

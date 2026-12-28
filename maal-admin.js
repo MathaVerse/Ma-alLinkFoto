@@ -69,11 +69,7 @@
       newPassInput.value = getSavedPasscode();
     }
 
-    if (isUnlockedInSession()) {
-      setUnlockedState(true);
-    } else {
-      setUnlockedState(false);
-    }
+    setUnlockedState(isUnlockedInSession());
 
     function tryUnlock() {
       var entered = passInput ? passInput.value.trim() : "";
@@ -91,9 +87,7 @@
       }
     }
 
-    if (unlockBtn) {
-      unlockBtn.addEventListener("click", tryUnlock);
-    }
+    if (unlockBtn) unlockBtn.addEventListener("click", tryUnlock);
     if (passInput) {
       passInput.addEventListener("keydown", function (ev) {
         if (ev.key === "Enter") {
