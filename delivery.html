@@ -128,7 +128,7 @@
       clientName: "Rizky & Aulia",
       eventTitle: "Intimate Wedding & Resepsi",
       packageName: "Bridal Package — Ma'al Intimate Union",
-      sessionDate: "22 Desember 2026",
+      sessionDate: "01 Januari 2027",
       fileStatus: "Siap Diunduh • Resolusi Penuh",
       adminNote: "Terima kasih sudah mempercayakan momen bahagianya kepada Ma'al Pictures. Silakan unduh seluruh file sebelum 30 Januari 2027 (masa aktif tautan 30 hari).",
       whatsappNumber: "6285828342928",
@@ -599,15 +599,6 @@
           cfg.sessionDate = dateUtils.normalizeSessionDateText(cfg.sessionDate);
         }
         origRenderDeliveryPage();
-        if (dateUtils.hitungBatasWaktuDariKirim && dateUtils.syncDeadlineInText && cfg.adminNote) {
-          var dl = dateUtils.hitungBatasWaktuDariKirim(cfg.sessionDate, 30);
-          if (dl) {
-            var noteEl = document.getElementById('cfg-admin-note');
-            if (noteEl) {
-              noteEl.textContent = dateUtils.syncDeadlineInText(cfg.adminNote, dl, 30);
-            }
-          }
-        }
       };
 
       var sheetIdParam = (params.get("id") || "").trim();

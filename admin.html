@@ -312,16 +312,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <label class="flex flex-col gap-gutter-xs">
               <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Tanggal Sesi</span>
-              <input id="inp-date" type="text" value="22 Desember 2026" placeholder="Contoh: 22 Desember 2026" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-secondary focus:border-secondary focus:ring-secondary">
+              <input id="inp-date" type="text" value="01 Januari 2027" placeholder="Contoh: 01 Januari 2027" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-secondary focus:border-secondary focus:ring-secondary">
             </label>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
               <label class="flex flex-col gap-gutter-xs">
                 <div class="flex items-center justify-between gap-1">
                   <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Tanggal Kirim (+30 Hari)</span>
-                  <span id="auto-deadline-badge" class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary/15 text-secondary font-mono text-[11px]">Batas: 27 Januari 2027</span>
+                  <span id="auto-deadline-badge" class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary/15 text-secondary font-mono text-[11px]">Batas: 31 Januari 2027</span>
                 </div>
-                <input id="inp-send-date" type="text" value="28 Desember 2026" placeholder="Contoh: 28 Desember 2026" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-secondary focus:border-secondary focus:ring-secondary">
+                <input id="inp-send-date" type="text" value="01 Januari 2027" placeholder="Contoh: 01 Januari 2027" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-secondary focus:border-secondary focus:ring-secondary">
               </label>
 
               <label class="flex flex-col gap-gutter-xs">
@@ -375,8 +375,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </label>
 
             <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">URL Apps Script Google Sheets (Opsional, untuk link pendek ?id=...)</span>
-              <input id="inp-gs-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-mono text-mono-sm text-secondary focus:border-secondary focus:ring-secondary">
+              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">URL Apps Script Google Sheets (Aktif untuk link pendek ?id=...)</span>
+              <div class="flex flex-col sm:flex-row gap-gutter-xs">
+                <input id="inp-gs-url" type="url" value="https://script.google.com/macros/s/AKfycbzEUhU5Cs_bwyarb4BDL313KtDZv_33ju3irV9QFi-V3SNmIFE9b9jgtlldQcDyzVHEBA/exec" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-mono text-mono-sm text-secondary focus:border-secondary focus:ring-secondary">
+                <button id="btn-reset-gs" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-surface text-secondary border border-primary/30 font-label text-label-sm hover:bg-primary/15 transition-colors shrink-0">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">restart_alt</span>
+                  <span>Reset URL</span>
+                </button>
+                <button id="btn-test-gs" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-primary/15 text-secondary border border-primary/25 font-label text-label-sm hover:bg-secondary hover:text-on-secondary transition-colors shrink-0">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">sync</span>
+                  <span>Cek Apps Script</span>
+                </button>
+              </div>
+              <span id="gs-endpoint-hint" class="font-mono text-[11px] text-secondary/80 break-all">Endpoint aktif: https://script.google.com/macros/s/AKfycbzEUhU5Cs_bwyarb4BDL313KtDZv_33ju3irV9QFi-V3SNmIFE9b9jgtlldQcDyzVHEBA/exec</span>
             </label>
 
             <label class="flex flex-col gap-gutter-xs">
@@ -987,21 +998,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             opt.textContent = mName;
             monthSel.appendChild(opt);
           });
-          var initDt = (du.parseTanggalManual && (du.parseTanggalManual(sendDateInp && sendDateInp.value) || du.parseTanggalManual(sessionDateInp && sessionDateInp.value))) || new Date(2026, 11, 28);
+          var initDt = (du.parseTanggalManual && (du.parseTanggalManual(sendDateInp && sendDateInp.value) || du.parseTanggalManual(sessionDateInp && sessionDateInp.value))) || new Date(2027, 0, 1);
           monthSel.value = String(initDt.getMonth());
         }
 
         function computeDeadline() {
-          if (!du.hitungBatasWaktuDariKirim) return '';
-          var baseRaw = (sendDateInp && sendDateInp.value.trim()) || (sessionDateInp && sessionDateInp.value.trim()) || '';
-          return du.hitungBatasWaktuDariKirim(baseRaw, 30);
+          if (!du.hitungBatasWaktuDariKirim) return '31 Januari 2027';
+          var baseRaw = (sendDateInp && sendDateInp.value.trim()) || (sessionDateInp && sessionDateInp.value.trim()) || '01 Januari 2027';
+          return du.hitungBatasWaktuDariKirim(baseRaw, 30) || '31 Januari 2027';
+        }
+
+        function resolveSyncedDeadline(data) {
+          var fromNote = (du.extractDeadlineFromText && du.extractDeadlineFromText((data && data.adminNote) || (noteInp && noteInp.value) || '')) || '';
+          return fromNote || computeDeadline();
         }
 
         var origBuildWa = buildWaMessageText;
         buildWaMessageText = function (data, finalUrl) {
-          var dl = computeDeadline() || '25 Januari 2027';
-          var client = (data.clientName || '').trim();
-          var eventName = (data.eventTitle || 'sesi').trim();
+          var dl = resolveSyncedDeadline(data);
+          var client = ((data && data.clientName) || '').trim();
+          var eventName = ((data && data.eventTitle) || 'sesi').trim();
           var msg =
             'Halo Kak ' + client + ', hasil foto ' + eventName + ' dari Ma\'al Pictures sudah siap diunduh!\n\n' +
             'Terima kasih sudah mempercayakan momen bahagianya kepada Ma\'al Pictures. Silakan unduh seluruh file sebelum ' + dl + ' (masa aktif tautan 30 hari).';
@@ -1021,16 +1037,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             noteInp.value = du.syncDeadlineInText(noteInp.value, dl, 30);
           }
           origUpdateLink(forceDraftSync);
+          var latestUrl = document.getElementById('generated-link-box') ? document.getElementById('generated-link-box').value : '';
+          syncWaDraftAndHref(collectPayload(), latestUrl, !!forceDraftSync);
         };
 
         if (monthSel) {
           monthSel.addEventListener('change', function () {
             if (!sendDateInp || !du.applyMonthToDate) return;
-            var src = (sendDateInp.value || '').trim() || (sessionDateInp ? sessionDateInp.value.trim() : '');
+            var src = (sendDateInp.value || '').trim() || (sessionDateInp ? sessionDateInp.value.trim() : '01 Januari 2027');
             var nextDate = du.applyMonthToDate(src, parseInt(monthSel.value, 10));
             if (nextDate) {
               sendDateInp.value = nextDate;
-              updateGeneratedLink(false);
+              updateGeneratedLink(true);
             }
           });
         }
@@ -1041,13 +1059,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               var p = du.parseTanggalManual(sendDateInp.value);
               if (p) monthSel.value = String(p.getMonth());
             }
-            updateGeneratedLink(false);
+            updateGeneratedLink(true);
           });
         }
 
         if (sessionDateInp) {
           sessionDateInp.addEventListener('input', function () {
-            updateGeneratedLink(false);
+            updateGeneratedLink(true);
+          });
+        }
+
+        if (noteInp) {
+          noteInp.addEventListener('input', function () {
+            var currentUrl = document.getElementById('generated-link-box') ? document.getElementById('generated-link-box').value : '';
+            syncWaDraftAndHref(collectPayload(), currentUrl, true);
           });
         }
       })();

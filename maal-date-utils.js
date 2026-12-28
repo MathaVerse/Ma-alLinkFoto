@@ -84,6 +84,11 @@
     return formatTanggalID(batas);
   }
 
+  function extractDeadlineFromText(text) {
+    var m = String(text || "").match(/sebelum\s+([^(\n]+?)\s*\(masa aktif tautan/i);
+    return m ? m[1].trim() : "";
+  }
+
   function syncDeadlineInText(text, deadlineDateStr, daysCount) {
     var raw = String(text || "");
     if (!deadlineDateStr) return raw;
@@ -104,6 +109,7 @@
     normalizeSessionDateText: normalizeSessionDateText,
     applyMonthToDate: applyMonthToDate,
     hitungBatasWaktuDariKirim: hitungBatasWaktuDariKirim,
+    extractDeadlineFromText: extractDeadlineFromText,
     syncDeadlineInText: syncDeadlineInText
   };
 })(window);
