@@ -181,22 +181,22 @@
         </div>
 
         <div class="bg-surface/75 backdrop-blur-md border border-primary/25 shadow-sm rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
-          <a id="cfg-download-all-btn" href="https://drive.google.com/drive/folders/contoh-download-zip-maal" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-md bg-secondary text-on-secondary border border-secondary font-label text-label-sm hover:bg-primary hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
+          <a id="cfg-download-all-btn" href="https://drive.google.com/drive/folders/contoh-download-zip-maal" target="_blank" rel="noopener noreferrer" style="background-color: #1e4452; color: #ffffff;" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-md bg-secondary text-on-secondary border border-secondary font-label text-label-sm hover:bg-primary hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
             <span>Download Semua Foto (ZIP / Drive)</span>
           </a>
 
-          <a id="cfg-folder-btn" href="https://drive.google.com/drive/folders/contoh-galeri-lengkap-maal" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-md bg-surface text-secondary border border-primary/35 font-label text-label-sm hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
+          <a id="cfg-folder-btn" href="https://drive.google.com/drive/folders/contoh-galeri-lengkap-maal" target="_blank" rel="noopener noreferrer" style="background-color: #4f7e90; color: #ffffff;" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-md text-on-primary border border-primary/35 font-label text-label-sm hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-body-md" aria-hidden="true">folder_open</span>
             <span>Buka Folder / Galeri Lengkap</span>
           </a>
 
-          <a id="cfg-print-btn" href="https://maalpilih.vercel.app/?k=NQ&i=1P04P563rW20a4tuhkRxXxK4mdmbiiQBU" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-md bg-surface text-secondary border border-primary/35 font-label text-label-sm hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
+          <a id="cfg-print-btn" href="https://maalpilih.vercel.app/?k=NQ&i=1P04P563rW20a4tuhkRxXxK4mdmbiiQBU" target="_blank" rel="noopener noreferrer" style="background-color: #9ec0cc; color: #1e4452;" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-md border border-primary/35 font-label text-label-sm hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-body-md" aria-hidden="true">photo_library</span>
             <span>Link Pilihan Foto untuk Dicetak</span>
           </a>
 
-          <button id="copy-page-link-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-md bg-surface-variant text-secondary border border-primary/30 font-label text-label-sm hover:bg-primary/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
+          <button id="copy-page-link-btn" type="button" style="background-color: #ffffff; color: #1e4452;" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-md bg-surface border border-primary/30 font-label text-label-sm hover:bg-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
             <span id="copy-page-link-label">Salin Link Halaman Ini</span>
           </button>
@@ -274,12 +274,7 @@
       <div class="w-full rounded-md overflow-hidden bg-surface-variant flex items-center justify-center max-h-[65vh]">
         <img id="lightbox-img" src="" alt="Preview foto klien" class="max-h-[65vh] w-auto max-w-full object-contain">
       </div>
-      <div class="flex items-center justify-between gap-gutter-sm">
-        <a id="lightbox-download" href="#" download target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-md bg-secondary text-on-secondary font-label text-label-sm hover:bg-primary transition-colors">
-          <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
-          <span>Unduh Foto Ini</span>
-        </a>
-      </div>
+
     </div>
   </div>
 
@@ -484,7 +479,7 @@
       var lightbox = document.getElementById("photo-lightbox");
       var lightboxImg = document.getElementById("lightbox-img");
       var lightboxTitle = document.getElementById("lightbox-title");
-      var lightboxDownload = document.getElementById("lightbox-download");
+
       var lightboxClose = document.getElementById("lightbox-close");
 
       function openLightbox(title, url) {
@@ -492,7 +487,6 @@
         lightboxTitle.textContent = title;
         lightboxImg.src = url;
         lightboxImg.alt = title;
-        lightboxDownload.href = url;
         lightbox.classList.remove("hidden");
         lightbox.classList.add("flex");
       }
