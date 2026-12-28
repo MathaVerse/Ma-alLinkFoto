@@ -191,7 +191,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
        ===================================================================== -->
   <script id="admin-auth-config">
     window.ADMIN_CONFIG = {
-      password: "maalsince27",
+      password: "maal2027",
       defaultDeliveryUrl: "./delivery.html"
     };
   </script>
@@ -203,14 +203,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div class="pointer-events-none absolute bottom-12 -left-20 w-72 h-72 rounded-full bg-secondary/15 blur-3xl" aria-hidden="true"></div>
 
     <header class="relative z-10 w-full flex flex-col items-center text-center">
-      <div class="w-full bg-primary flex items-center justify-center h-40 overflow-hidden">
+      <div class="w-full bg-primary flex flex-col items-center justify-center h-40 px-page-margin overflow-hidden">
         <span class="font-display text-display-lg-mobile text-on-primary tracking-wide">Ma&#39;al Pictures</span>
+        <h1 class="font-label text-label-sm text-on-primary/90 mt-1">Client Photo Delivery Portal</h1>
       </div>
-      <div class="w-full bg-secondary py-gutter-sm px-page-margin text-center">
-        <h1 class="font-headline text-headline-md text-on-secondary text-balance" data-design-text-token="headline-md">
-         
-        </h1>
-      </div>
+      <div class="w-full bg-secondary h-3" aria-hidden="true"></div>
 
       <div class="w-full max-w-md px-page-margin pt-gutter-lg flex flex-col items-center gap-gutter-md">
         <p class="font-body text-body-md text-on-surface-variant text-pretty max-w-xs" data-design-text-token="body-md">
@@ -359,20 +356,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <div class="bg-surface/75 backdrop-blur-md border border-primary/25 shadow-sm rounded-lg p-gutter-lg flex flex-col gap-gutter-md overflow-hidden">
-            <label class="flex flex-col gap-gutter-xs min-w-0">
-              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Link ZIP</span>
-              <input id="inp-zip" type="url" value="" placeholder="Isi link ZIP foto" class="w-full min-w-0 rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
-            </label>
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <label for="inp-zip" class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Link ZIP</label>
+                <button type="button" data-clear-field="inp-zip" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-primary/25 bg-surface text-secondary/80 hover:text-secondary hover:bg-primary/10 font-mono text-[11px]">Hapus</button>
+              </div>
+              <input id="inp-zip" type="url" value="" placeholder="Isi link ZIP foto (kosongkan jika tidak dipakai)" class="w-full min-w-0 rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
+            </div>
 
-            <label class="flex flex-col gap-gutter-xs min-w-0">
-              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Link Galeri</span>
-              <input id="inp-folder" type="url" value="" placeholder="Isi link folder galeri" class="w-full min-w-0 rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
-            </label>
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <label for="inp-folder" class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Link Galeri</label>
+                <button type="button" data-clear-field="inp-folder" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-primary/25 bg-surface text-secondary/80 hover:text-secondary hover:bg-primary/10 font-mono text-[11px]">Hapus</button>
+              </div>
+              <input id="inp-folder" type="url" value="" placeholder="Isi link folder galeri (kosongkan jika tidak dipakai)" class="w-full min-w-0 rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
+            </div>
 
-            <label class="flex flex-col gap-gutter-xs min-w-0">
-              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Link Pilih Foto</span>
-              <input id="inp-print" type="url" value="" placeholder="Isi link pilih foto cetak" class="w-full min-w-0 rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
-            </label>
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <label for="inp-print" class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Link Pilih Foto</label>
+                <button type="button" data-clear-field="inp-print" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-primary/25 bg-surface text-secondary/80 hover:text-secondary hover:bg-primary/10 font-mono text-[11px]">Hapus</button>
+              </div>
+              <input id="inp-print" type="url" value="" placeholder="Isi link pilih foto cetak (kosongkan jika tidak dipakai)" class="w-full min-w-0 rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
+            </div>
 
             <div class="flex flex-col gap-gutter-xs min-w-0">
               <label for="inp-gs-url" class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">URL Apps Script</label>
@@ -385,10 +391,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <input id="inp-base-url" type="text" value="./delivery.html" placeholder="Isi URL halaman klien" class="w-full min-w-0 rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-mono text-mono-sm text-secondary focus:border-secondary focus:ring-secondary">
             </label>
 
-            <label class="flex flex-col gap-gutter-xs min-w-0">
-              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">WhatsApp Klien</span>
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <label for="inp-client-wa" class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">WhatsApp Klien</label>
+                <button type="button" data-clear-field="inp-client-wa" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-primary/25 bg-surface text-secondary/80 hover:text-secondary hover:bg-primary/10 font-mono text-[11px]">Hapus</button>
+              </div>
               <input id="inp-client-wa" type="tel" placeholder="Isi nomor WA klien" class="w-full min-w-0 rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
-            </label>
+            </div>
           </div>
         </section>
 
@@ -465,10 +474,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       </div>
 
-      <footer class="flex flex-col items-center text-center gap-gutter-xs pb-gutter-xl">
-        <p class="font-body text-body-sm text-secondary" data-design-text-token="body-sm">
-          Ma&#39;al Pictures · Balangan, Kalimantan Selatan
+            <!-- Footer Khusus Admin -->
+      <footer class="w-full flex flex-col items-center text-center gap-gutter-sm pb-gutter-xl">
+        <p class="font-body text-body-sm text-secondary px-page-margin" data-design-text-token="body-sm">
+          Panel Khusus Admin · Kelola data pengiriman foto klien dengan teliti sebelum tautan dibagikan.
         </p>
+        <div class="w-full bg-secondary h-3" aria-hidden="true"></div>
       </footer>
 
     </main>
@@ -895,6 +906,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         var sessionDateInp = document.getElementById('inp-date');
         var noteInp = document.getElementById('inp-note');
         var badgeEl = document.getElementById('auto-deadline-badge');
+
+        document.querySelectorAll('[data-clear-field]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var targetId = btn.getAttribute('data-clear-field');
+            var el = targetId ? document.getElementById(targetId) : null;
+            if (!el) return;
+            el.value = '';
+            el.dispatchEvent(new Event('input', { bubbles: true }));
+          });
+        });
 
         if (monthSel && du.BULAN_ID) {
           du.BULAN_ID.forEach(function (mName, idx) {
