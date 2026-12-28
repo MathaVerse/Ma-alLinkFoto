@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ma'al Pictures — Client Photo Delivery Portal</title>
+  <title>Ma'al Pictures — Galeri Pengiriman Foto Klien</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script>
     tailwind.config = {
@@ -90,469 +90,313 @@
     <div class="pointer-events-none absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-primary/20 blur-3xl" aria-hidden="true"></div>
     <div class="pointer-events-none absolute bottom-12 -left-20 w-72 h-72 rounded-full bg-secondary/15 blur-3xl" aria-hidden="true"></div>
 
-    <!-- 1. Header & Identitas Galeri Klien -->
     <header class="relative z-10 w-full flex flex-col items-center text-center">
       <div class="w-full bg-primary flex flex-col items-center justify-center h-40 px-page-margin overflow-hidden">
         <span class="font-display text-display-lg-mobile text-on-primary tracking-wide">Ma'al Pictures</span>
-        <h1 class="font-label text-label-sm text-on-primary/90 mt-1">Client Photo Delivery Portal</h1>
+        <span class="font-label text-label-sm text-on-primary/90 mt-1">Client Photo Delivery</span>
       </div>
       <div class="w-full bg-secondary h-3" aria-hidden="true"></div>
 
       <div class="w-full max-w-md px-page-margin pt-gutter-lg flex flex-col items-center gap-gutter-md">
-        <p class="font-body text-body-md text-on-surface-variant text-pretty max-w-xs">
-          Halaman khusus pengiriman &amp; unduhan hasil foto resolusi penuh untuk klien.
-        </p>
+        <h1 id="client-event-title" class="font-headline text-headline-md text-secondary">Intimate Wedding &amp; Resepsi</h1>
+        <p id="client-name-subtitle" class="font-body text-body-md text-secondary font-medium">Rizky &amp; Aulia</p>
 
-        <div class="grid grid-cols-2 items-stretch w-full gap-gutter-sm">
-          <div role="status" class="min-h-[38px] w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface/80 backdrop-blur-md text-secondary border border-primary/30 shadow-sm font-label text-label-sm whitespace-nowrap">
-            <span aria-hidden="true" class="inline-block w-2 h-2 rounded-full bg-primary animate-pulse shrink-0"></span>
-            <span id="cfg-status-badge" class="truncate">Galeri Siap Diunduh</span>
-          </div>
-
-          <a id="cfg-whatsapp-quick" href="https://wa.me/6285828342928" target="_blank" rel="noopener noreferrer" class="min-h-[38px] w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary text-on-secondary border border-secondary shadow-sm font-label text-label-sm whitespace-nowrap hover:bg-primary hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
-            <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">chat</span>
-            <span>Bantuan Admin</span>
-          </a>
+        <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+          <span id="client-status-badge" role="status" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface/80 backdrop-blur-md text-secondary border border-primary/30 shadow-sm font-label text-label-sm">
+            <span aria-hidden="true" class="inline-block w-2 h-2 rounded-full bg-primary"></span>
+            <span id="client-status-text">Galeri Siap Diunduh</span>
+          </span>
         </div>
       </div>
     </header>
 
     <main class="relative z-10 w-full max-w-md mx-auto px-page-margin pt-gutter-lg pb-gutter-xl flex flex-col gap-gutter-xl">
-      <!-- 2. Informasi Sesi Klien -->
-      <section aria-labelledby="heading-sesi-klien" class="flex flex-col gap-gutter-md">
+      <section aria-labelledby="heading-info-sesi" class="flex flex-col gap-gutter-md">
         <div class="flex items-center justify-between gap-gutter-sm">
-          <h2 id="heading-sesi-klien" class="font-headline text-headline-md text-secondary">
-            Informasi Sesi Klien
-          </h2>
-          <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm">
-            Arsip Klien
-          </span>
+          <h2 id="heading-info-sesi" class="font-headline text-headline-md text-secondary">Informasi Sesi</h2>
+          <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm">Detail</span>
         </div>
 
-        <div class="bg-surface/75 backdrop-blur-md border border-primary/25 shadow-sm rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
-          <header class="flex flex-col gap-gutter-xs pb-gutter-md border-b border-primary/20">
-            <span class="font-label text-label-sm text-on-surface-variant">Nama Klien / Acara</span>
-            <h3 id="cfg-client-name" class="font-headline text-headline-md text-secondary">Rizky &amp; Aulia</h3>
-            <p id="cfg-event-title" class="font-body text-body-sm text-on-surface-variant">Intimate Wedding &amp; Resepsi</p>
-          </header>
-
-          <dl class="flex flex-col gap-gutter-md">
-            <div class="flex items-start gap-gutter-md">
-              <div class="w-9 h-9 rounded-full bg-primary/15 border border-primary/25 flex items-center justify-center text-secondary shrink-0">
-                <span class="material-symbols-outlined text-body-md" aria-hidden="true">photo_camera</span>
-              </div>
-              <div class="flex flex-col">
-                <dt class="font-label text-label-sm text-on-surface-variant">Jenis Layanan / Paket</dt>
-                <dd id="cfg-package-name" class="font-body text-body-md text-secondary font-medium">Bridal Package — Ma'al Intimate Union</dd>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-gutter-md">
-              <div class="w-9 h-9 rounded-full bg-primary/15 border border-primary/25 flex items-center justify-center text-secondary shrink-0">
-                <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_today</span>
-              </div>
-              <div class="flex flex-col">
-                <dt class="font-label text-label-sm text-on-surface-variant">Tanggal Sesi &amp; Status File</dt>
-                <dd class="font-body text-body-md text-secondary font-medium">
-                  <span id="cfg-session-date">01 Januari 2027</span> · <span id="cfg-file-status">Siap Diunduh · Resolusi Penuh</span>
-                </dd>
-              </div>
-            </div>
-          </dl>
-
-          <aside aria-label="Catatan Admin" class="rounded-md bg-primary/10 border border-primary/20 p-gutter-md flex items-start gap-gutter-sm">
-            <span class="material-symbols-outlined text-body-md text-secondary shrink-0 mt-0.5" aria-hidden="true">info</span>
-            <p id="cfg-admin-note" class="font-body text-body-sm text-secondary text-pretty">
-              Terima kasih sudah mempercayakan momen bahagianya kepada Ma'al Pictures. Silakan unduh seluruh file sebelum 31 Januari 2027 (masa aktif tautan 30 hari).
-            </p>
-          </aside>
-        </div>
-      </section>
-
-      <!-- 3. Tautan & Unduhan Utama -->
-      <section aria-labelledby="heading-unduh-foto" class="flex flex-col gap-gutter-md">
-        <div class="flex items-center justify-between gap-gutter-sm">
-          <h2 id="heading-unduh-foto" class="font-headline text-headline-md text-secondary">
-            Unduh Hasil Foto
-          </h2>
-          <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm">
-            Resolusi Penuh
-          </span>
-        </div>
-
-        <div class="bg-surface/75 backdrop-blur-md border border-primary/25 shadow-sm rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
-          <a id="cfg-download-all-btn" href="https://drive.google.com/drive/folders/contoh-download-zip-maal" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-md bg-secondary text-on-secondary border border-secondary font-label text-label-sm hover:bg-primary hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
-            <span>Download Semua Foto (ZIP / Drive)</span>
-          </a>
-
-          <a id="cfg-folder-btn" href="https://drive.google.com/drive/folders/contoh-galeri-lengkap-maal" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-md bg-surface text-secondary border border-primary/35 font-label text-label-sm hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">folder_open</span>
-            <span>Buka Folder / Galeri Lengkap</span>
-          </a>
-
-          <a id="cfg-print-btn" href="https://maalpilih.vercel.app/?k=NQ&i=1P04P563rW20a4tuhkRxXxK4mdmbiiQBU" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-md bg-surface text-secondary border border-primary/35 font-label text-label-sm hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">photo_library</span>
-            <span>Link Pilihan Foto untuk Dicetak</span>
-          </a>
-
-          <button id="copy-page-link-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-md bg-surface-variant text-secondary border border-primary/30 font-label text-label-sm hover:bg-primary/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
-            <span id="copy-page-link-label">Salin Link Halaman Ini</span>
-          </button>
-
-          <p id="copy-page-link-feedback" role="status" aria-live="polite" class="font-mono text-mono-sm text-on-surface-variant text-center min-h-[1.25rem]"></p>
-        </div>
-      </section>
-
-      <!-- 4. Galeri Foto Pilihan (Opsional) -->
-      <section id="preview-gallery-section" aria-labelledby="heading-preview-galeri" class="flex flex-col gap-gutter-md">
-        <div class="flex items-center justify-between gap-gutter-sm">
-          <h2 id="heading-preview-galeri" class="font-headline text-headline-md text-secondary">
-            Cuplikan Galeri
-          </h2>
-          <span id="cfg-photo-count" class="font-mono text-mono-sm text-on-surface-variant">0 Foto</span>
-        </div>
-
-        <div id="cfg-photo-grid" class="grid grid-cols-2 gap-gutter-md"></div>
-      </section>
-
-      <!-- 5. Filosofi Ma'al Pictures -->
-      <section aria-labelledby="heading-filosofi" class="flex flex-col gap-gutter-md">
-        <div class="bg-surface/85 backdrop-blur-md border border-primary/20 shadow-sm rounded-[24px] p-gutter-xl flex flex-col gap-gutter-md">
-          <header class="flex flex-col gap-gutter-xs">
-            <div class="flex items-center gap-gutter-sm">
-              <span class="w-6 h-0.5 bg-primary inline-block" aria-hidden="true"></span>
-              <span class="font-body text-body-sm font-medium text-secondary">Filosofi Kami</span>
-            </div>
-            <h2 id="heading-filosofi" class="font-headline text-[1.85rem] leading-tight text-secondary">
-              Ma'al Pictures
-            </h2>
-          </header>
-
-          <div class="h-px w-full bg-primary/20" aria-hidden="true"></div>
-
-          <div class="flex flex-col gap-gutter-md">
-            <h3 class="font-body text-body-md font-semibold text-secondary">
-              Makna Kata "Ma'al"
-            </h3>
-            <p class="font-body text-body-md text-secondary/90 text-pretty">
-              Terinspirasi dari frasa <strong class="font-semibold text-secondary">"Fa Inna ma'al usri yusra"</strong> (Sesungguhnya bersama kesulitan itu ada kemudahan).
-            </p>
-            <p class="font-body text-body-md text-secondary/90 text-pretty">
-              Kata <strong class="font-semibold text-secondary">Ma'al</strong> (bersama) adalah doa dan komitmen kami untuk selalu membersamai setiap proses Anda, menghadirkan kemudahan, dan mengabadikan momen bahagia agar abadi selamanya.
-            </p>
+        <div class="bg-surface/75 backdrop-blur-md border border-primary/25 shadow-sm rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-on-surface-variant">Paket</span>
+            <span id="client-package" class="font-body text-body-sm text-secondary text-right font-medium">Bridal Package — Ma'al Intimate Union</span>
           </div>
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-on-surface-variant">Tanggal Sesi</span>
+            <span id="client-session-date" class="font-body text-body-sm text-secondary text-right">01 Januari 2027</span>
+          </div>
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-on-surface-variant">Status File</span>
+            <span id="client-file-status" class="font-body text-body-sm text-secondary text-right">Siap Diunduh · Resolusi Penuh</span>
+          </div>
+          <p id="client-admin-note" class="font-body text-body-sm text-secondary pt-gutter-xs border-t border-primary/20">
+            Terima kasih sudah mempercayakan momen bahagianya kepada Ma'al Pictures. Silakan unduh seluruh file sebelum 31 Januari 2027 (masa aktif tautan 30 hari).
+          </p>
         </div>
       </section>
 
-      <div class="flex items-center justify-end">
-        <a href="#top" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface/60 text-secondary font-label text-label-sm hover:underline">
-          <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_upward</span>
-          <span>Ke Atas</span>
-        </a>
-      </div>
+      <section aria-labelledby="heading-unduh-galeri" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="heading-unduh-galeri" class="font-headline text-headline-md text-secondary">Akses &amp; Unduh Foto</h2>
+          <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm">Links</span>
+        </div>
 
-      <!-- Footer -->
+        <div class="bg-surface/75 backdrop-blur-md border border-primary/25 shadow-sm rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+          <a id="btn-download-zip" href="https://drive.google.com/drive/folders/contoh-download-zip-maal" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-md bg-secondary text-on-secondary border border-secondary font-label text-label-sm hover:bg-primary hover:border-primary transition-colors">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">folder_zip</span>
+            <span>Unduh Paket ZIP</span>
+          </a>
+
+          <a id="btn-open-folder" href="https://drive.google.com/drive/folders/contoh-galeri-lengkap-maal" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-surface text-secondary border border-primary/35 font-label text-label-sm hover:bg-primary/10 transition-colors">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">photo_library</span>
+            <span>Buka Galeri Lengkap</span>
+          </a>
+
+          <a id="btn-print-selection" href="https://maalpilih.vercel.app/?k=NQ&i=1P04P563rW20a4tuhkRxXxK4mdmbiiQBU" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-surface text-secondary border border-primary/35 font-label text-label-sm hover:bg-primary/10 transition-colors">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">collections</span>
+            <span>Pilih Foto Cetak</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="client-preview-section" aria-labelledby="heading-preview-klien" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="heading-preview-klien" class="font-headline text-headline-md text-secondary">Cuplikan Foto</h2>
+          <span id="client-photo-count" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm">0 Foto</span>
+        </div>
+
+        <p id="client-preview-empty" class="font-body text-body-sm text-on-surface-variant text-center py-gutter-md">
+          Belum ada cuplikan foto yang ditambahkan. Silakan buka folder galeri lengkap di atas.
+        </p>
+
+        <div id="client-photo-grid" class="grid grid-cols-2 gap-gutter-sm"></div>
+      </section>
+
       <footer class="flex flex-col items-center text-center gap-gutter-xs pb-gutter-xl">
-        <p class="font-body text-body-sm text-secondary">
+        <p class="font-body text-body-sm text-secondary px-page-margin">
           Ma'al Pictures · Balangan, Kalimantan Selatan
         </p>
       </footer>
     </main>
   </div>
 
-  <!-- Modal Lightbox Preview Foto -->
-  <div id="photo-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-secondary/80 backdrop-blur-sm p-page-margin">
-    <div class="w-full max-w-md bg-surface rounded-lg border border-primary/30 shadow-xl p-gutter-lg flex flex-col gap-gutter-md">
-      <div class="flex items-center justify-between gap-gutter-sm">
-        <h3 id="lightbox-title" class="font-title text-title-lg text-secondary truncate">Preview Foto</h3>
-        <button id="lightbox-close" type="button" aria-label="Tutup preview" class="w-9 h-9 rounded-full bg-surface/20 text-on-secondary flex items-center justify-center hover:bg-surface/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-secondary shrink-0">
+  <!-- Modal Lightbox untuk melihat foto ukuran penuh saat diklik -->
+  <div id="photo-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-secondary/85 backdrop-blur-sm p-page-margin" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+    <div class="relative w-full max-w-lg bg-surface rounded-lg overflow-hidden shadow-xl border border-primary/30 flex flex-col">
+      <div class="flex items-center justify-between px-gutter-md py-gutter-sm border-b border-primary/20">
+        <span id="lightbox-caption" class="font-label text-label-sm text-secondary truncate">Preview Foto</span>
+        <button id="btn-close-lightbox" type="button" aria-label="Tutup preview foto" class="w-8 h-8 rounded-md bg-surface-variant text-secondary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors">
           <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
         </button>
       </div>
-      <div class="w-full rounded-md overflow-hidden bg-surface-variant flex items-center justify-center max-h-[65vh]">
-        <img id="lightbox-img" src="" alt="Preview foto klien" class="max-h-[65vh] w-auto max-w-full object-contain">
-      </div>
-      <div class="flex items-center justify-between gap-gutter-sm">
-        <a id="lightbox-download" href="#" download target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-md bg-secondary text-on-secondary font-label text-label-sm hover:bg-primary transition-colors">
-          <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
-          <span>Unduh Foto Ini</span>
-        </a>
+      <div class="bg-surface-variant flex items-center justify-center p-gutter-sm max-h-[75vh] overflow-auto">
+        <img id="lightbox-img" src="" alt="" class="max-h-[68vh] w-auto rounded-md object-contain">
       </div>
     </div>
   </div>
 
-  <script src="maal-date-utils.js"></script>
   <script>
     (function () {
-      var DEFAULT_CONFIG = {
-        clientName: "Rizky & Aulia",
-        eventTitle: "Intimate Wedding & Resepsi",
-        packageName: "Bridal Package — Ma'al Intimate Union",
-        sessionDate: "01 Januari 2027",
-        statusBadge: "Galeri Siap Diunduh",
-        fileStatus: "Siap Diunduh · Resolusi Penuh",
-        adminNote: "Terima kasih sudah mempercayakan momen bahagianya kepada Ma'al Pictures. Silakan unduh seluruh file sebelum 31 Januari 2027 (masa aktif tautan 30 hari).",
-        downloadAllUrl: "https://drive.google.com/drive/folders/contoh-download-zip-maal",
-        folderUrl: "https://drive.google.com/drive/folders/contoh-galeri-lengkap-maal",
-        printSelectionUrl: "https://maalpilih.vercel.app/?k=NQ&i=1P04P563rW20a4tuhkRxXxK4mdmbiiQBU",
-        whatsappNumber: "6285828342928",
-        showPreview: true,
-        photos: []
-      };
+      var DEFAULT_GS_URL = "https://script.google.com/macros/s/AKfycbzEUhU5Cs_bwyarb4BDL313KtDZv_33ju3irV9QFi-V3SNmIFE9b9jgtlldQcDyzVHEBA/exec";
 
-      var cfg = Object.assign({}, DEFAULT_CONFIG, window.CLIENT_DELIVERY_CONFIG || {});
-      var params = new URLSearchParams(window.location.search);
+      // Mengonversi tautan Google Drive menjadi URL gambar langsung untuk tag <img src>
+      function resolveDriveImageUrl(rawUrl) {
+        var u = String(rawUrl || "").trim();
+        if (!u) return "";
+        var matchFile = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+        if (matchFile && matchFile[1]) {
+          return "https://lh3.googleusercontent.com/d/" + matchFile[1];
+        }
+        var matchQueryId = u.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+        if (matchQueryId && matchQueryId[1] && u.indexOf("drive.google.com") !== -1) {
+          return "https://lh3.googleusercontent.com/d/" + matchQueryId[1];
+        }
+        var matchDirect = u.match(/drive\.usercontent\.google\.com\/download\?id=([a-zA-Z0-9_-]+)/);
+        if (matchDirect && matchDirect[1]) {
+          return "https://lh3.googleusercontent.com/d/" + matchDirect[1];
+        }
+        return u;
+      }
 
-      function decodeDataParam(raw) {
-        if (!raw) return null;
+      function decodeBase64Url(b64u) {
+        if (!b64u) return null;
         try {
-          var normalized = raw.replace(/-/g, "+").replace(/_/g, "/");
-          while (normalized.length % 4) normalized += "=";
-          var jsonStr = decodeURIComponent(escape(atob(normalized)));
+          var norm = b64u.replace(/-/g, "+").replace(/_/g, "/");
+          while (norm.length % 4) norm += "=";
+          var jsonStr = decodeURIComponent(escape(atob(norm)));
           return JSON.parse(jsonStr);
         } catch (e) {
-          try {
-            return JSON.parse(raw);
-          } catch (e2) {
-            return null;
-          }
+          return null;
         }
       }
 
-      var sharedData = decodeDataParam(params.get("data"));
-      if (sharedData && typeof sharedData === "object") {
-        cfg = Object.assign({}, cfg, sharedData);
-      }
-
-      if (params.get("client")) cfg.clientName = params.get("client");
-      if (params.get("event")) cfg.eventTitle = params.get("event");
-      if (params.get("package")) cfg.packageName = params.get("package");
-      if (params.get("date")) cfg.sessionDate = params.get("date");
-      if (params.get("status")) cfg.statusBadge = params.get("status");
-      if (params.get("filestatus")) cfg.fileStatus = params.get("filestatus");
-      if (params.get("note")) cfg.adminNote = params.get("note");
-      if (params.get("zip")) cfg.downloadAllUrl = params.get("zip");
-      if (params.get("folder")) cfg.folderUrl = params.get("folder");
-      if (params.get("print")) cfg.printSelectionUrl = params.get("print");
-      if (params.get("wa")) cfg.whatsappNumber = params.get("wa");
-      if (params.get("preview") === "0" || params.get("preview") === "false") cfg.showPreview = false;
-      if (params.get("preview") === "1" || params.get("preview") === "true") cfg.showPreview = true;
-
-      var photosParam = decodeDataParam(params.get("photos"));
-      if (Array.isArray(photosParam)) {
-        cfg.photos = photosParam;
-      }
-
-      function getSheetsWebAppUrl() {
-        var fromQuery = (params.get("gs") || params.get("api") || "").trim();
-        if (fromQuery) return fromQuery;
-        try {
-          var fromStorage = (localStorage.getItem("maal_sheets_webapp_url") || "").trim();
-          if (fromStorage) return fromStorage;
-        } catch (e) {}
-        return (window.ADMIN_CONFIG && window.ADMIN_CONFIG.googleSheetsUrl) || "https://script.google.com/macros/s/AKfycbzEUhU5Cs_bwyarb4BDL313KtDZv_33ju3irV9QFi-V3SNmIFE9b9jgtlldQcDyzVHEBA/exec";
-      }
-
-      function applyRemoteDeliveryRecord(record) {
-        if (!record || typeof record !== "object") return;
-        if (record.clientName !== undefined) cfg.clientName = record.clientName;
-        if (record.eventTitle !== undefined) cfg.eventTitle = record.eventTitle;
-        if (record.packageName !== undefined) cfg.packageName = record.packageName;
-        if (record.sessionDate !== undefined) cfg.sessionDate = record.sessionDate;
-        if (record.statusBadge !== undefined) cfg.statusBadge = record.statusBadge;
-        if (record.fileStatus !== undefined) cfg.fileStatus = record.fileStatus;
-        if (record.adminNote !== undefined) cfg.adminNote = record.adminNote;
-        if (record.downloadAllUrl !== undefined) cfg.downloadAllUrl = record.downloadAllUrl;
-        if (record.folderUrl !== undefined) cfg.folderUrl = record.folderUrl;
-        if (record.printSelectionUrl !== undefined) cfg.printSelectionUrl = record.printSelectionUrl;
-        if (record.showPreview !== undefined) cfg.showPreview = Boolean(record.showPreview);
-        if (Array.isArray(record.photos)) cfg.photos = record.photos;
-        renderDeliveryPage();
-      }
-
-      function setText(id, value) {
-        var el = document.getElementById(id);
-        if (el && value !== undefined && value !== null) {
-          el.textContent = value;
-        }
-      }
-
-      function configureLinkButton(id, url, fallbackUrl) {
-        var el = document.getElementById(id);
-        if (!el) return;
-        var trimmed = (url || "").trim();
-        var target = trimmed || (fallbackUrl || "").trim() || "#heading-unduh-foto";
-        el.setAttribute("href", target);
-        el.classList.remove("opacity-50", "pointer-events-none");
-        el.removeAttribute("aria-disabled");
-      }
-
-      function renderDeliveryPage() {
-        setText("cfg-client-name", cfg.clientName || "Nama Klien");
-        setText("cfg-event-title", cfg.eventTitle || "");
-        setText("cfg-package-name", cfg.packageName || "-");
-        setText("cfg-session-date", cfg.sessionDate || "-");
-        setText("cfg-status-badge", cfg.statusBadge || "Galeri Siap Diunduh");
-        setText("cfg-file-status", cfg.fileStatus || "Siap Diunduh");
-
-        var noteEl = document.getElementById("cfg-admin-note");
-        if (noteEl) {
-          if (cfg.adminNote && cfg.adminNote.trim()) {
-            noteEl.textContent = cfg.adminNote.trim();
-            noteEl.parentElement.classList.remove("hidden");
-          } else {
-            noteEl.parentElement.classList.add("hidden");
-          }
-        }
-
-        configureLinkButton("cfg-download-all-btn", cfg.downloadAllUrl, DEFAULT_CONFIG.downloadAllUrl);
-        configureLinkButton("cfg-folder-btn", cfg.folderUrl, DEFAULT_CONFIG.folderUrl);
-        configureLinkButton("cfg-print-btn", cfg.printSelectionUrl, DEFAULT_CONFIG.printSelectionUrl);
-
-        var waBtn = document.getElementById("cfg-whatsapp-quick");
-        if (waBtn) {
-          var cleanWa = (cfg.whatsappNumber || "6285828342928").replace(/\D/g, "");
-          if (cleanWa.startsWith("0")) cleanWa = "62" + cleanWa.slice(1);
-          waBtn.setAttribute("href", "https://wa.me/" + cleanWa);
-        }
-
-        var gallerySection = document.getElementById("preview-gallery-section");
-        var gridEl = document.getElementById("cfg-photo-grid");
-        var countEl = document.getElementById("cfg-photo-count");
-        var photos = Array.isArray(cfg.photos) ? cfg.photos.filter(function (p) { return p && p.url; }) : [];
-
-        if (!cfg.showPreview || photos.length === 0) {
-          if (gallerySection) gallerySection.classList.add("hidden");
-        } else {
-          if (gallerySection) gallerySection.classList.remove("hidden");
-          if (countEl) countEl.textContent = photos.length + " Foto";
-          if (gridEl) {
-            gridEl.innerHTML = "";
-            photos.forEach(function (photo, idx) {
-              var title = photo.title || ("Foto " + (idx + 1));
-              var card = document.createElement("article");
-              card.className = "bg-surface/75 backdrop-blur-md border border-primary/25 rounded-md overflow-hidden shadow-sm flex flex-col";
-
-              var thumbBtn = document.createElement("button");
-              thumbBtn.type = "button";
-              thumbBtn.className = "aspect-[4/3] w-full overflow-hidden bg-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary";
-              thumbBtn.setAttribute("aria-label", "Lihat preview " + title);
-
-              var img = document.createElement("img");
-              img.src = photo.url;
-              img.alt = title;
-              img.loading = "lazy";
-              img.className = "w-full h-full object-cover hover:scale-105 transition-transform duration-300";
-
-              thumbBtn.appendChild(img);
-              thumbBtn.addEventListener("click", function () {
-                openLightbox(title, photo.url);
-              });
-
-              var footer = document.createElement("div");
-              footer.className = "p-gutter-sm flex items-center justify-between gap-gutter-xs";
-
-              var label = document.createElement("span");
-              label.className = "font-body text-body-sm text-secondary truncate";
-              label.textContent = title;
-
-              var dlLink = document.createElement("a");
-              dlLink.href = photo.url;
-              dlLink.setAttribute("download", "");
-              dlLink.setAttribute("target", "_blank");
-              dlLink.setAttribute("rel", "noopener noreferrer");
-              dlLink.setAttribute("aria-label", "Unduh " + title);
-              dlLink.className = "w-8 h-8 rounded-full bg-primary/15 text-secondary flex items-center justify-center hover:bg-secondary hover:text-on-secondary transition-colors shrink-0";
-              dlLink.innerHTML = '<span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>';
-
-              footer.appendChild(label);
-              footer.appendChild(dlLink);
-              card.appendChild(thumbBtn);
-              card.appendChild(footer);
-              gridEl.appendChild(card);
-            });
-          }
-        }
-      }
-
-      var lightbox = document.getElementById("photo-lightbox");
+      var lightboxEl = document.getElementById("photo-lightbox");
       var lightboxImg = document.getElementById("lightbox-img");
-      var lightboxTitle = document.getElementById("lightbox-title");
-      var lightboxDownload = document.getElementById("lightbox-download");
-      var lightboxClose = document.getElementById("lightbox-close");
+      var lightboxCaption = document.getElementById("lightbox-caption");
+      var closeLightboxBtn = document.getElementById("btn-close-lightbox");
 
-      function openLightbox(title, url) {
-        if (!lightbox) return;
-        lightboxTitle.textContent = title;
-        lightboxImg.src = url;
-        lightboxImg.alt = title;
-        lightboxDownload.href = url;
-        lightbox.classList.remove("hidden");
-        lightbox.classList.add("flex");
+      function openLightbox(src, title) {
+        if (!lightboxEl || !lightboxImg || !src) return;
+        lightboxImg.src = src;
+        lightboxImg.alt = title || "Foto klien";
+        if (lightboxCaption) lightboxCaption.textContent = title || "Foto klien";
+        lightboxEl.classList.remove("hidden");
+        lightboxEl.classList.add("flex");
       }
 
       function closeLightbox() {
-        if (!lightbox) return;
-        lightbox.classList.add("hidden");
-        lightbox.classList.remove("flex");
-        lightboxImg.src = "";
+        if (!lightboxEl) return;
+        lightboxEl.classList.add("hidden");
+        lightboxEl.classList.remove("flex");
+        if (lightboxImg) lightboxImg.removeAttribute("src");
       }
 
-      if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
-      if (lightbox) {
-        lightbox.addEventListener("click", function (e) {
-          if (e.target === lightbox) closeLightbox();
+      if (closeLightboxBtn) {
+        closeLightboxBtn.addEventListener("click", closeLightbox);
+      }
+      if (lightboxEl) {
+        lightboxEl.addEventListener("click", function (e) {
+          if (e.target === lightboxEl) closeLightbox();
         });
       }
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape") closeLightbox();
       });
 
-      var copyBtn = document.getElementById("copy-page-link-btn");
-      var copyFeedback = document.getElementById("copy-page-link-feedback");
-      if (copyBtn) {
-        copyBtn.addEventListener("click", function () {
-          var currentUrl = window.location.href;
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(currentUrl).then(function () {
-              if (copyFeedback) copyFeedback.textContent = "Link halaman berhasil disalin.";
-            }).catch(function () {
-              if (copyFeedback) copyFeedback.textContent = currentUrl;
-            });
-          } else if (copyFeedback) {
-            copyFeedback.textContent = currentUrl;
-          }
+      function setButtonVisibility(el, url) {
+        if (!el) return;
+        var clean = String(url || "").trim();
+        if (clean) {
+          el.setAttribute("href", clean);
+          el.classList.remove("hidden");
+          el.classList.add("inline-flex");
+        } else {
+          el.classList.add("hidden");
+          el.classList.remove("inline-flex");
+        }
+      }
+
+      function renderClientData(data) {
+        if (!data || typeof data !== "object") return;
+
+        var titleEl = document.getElementById("client-event-title");
+        var clientEl = document.getElementById("client-name-subtitle");
+        var statusEl = document.getElementById("client-status-text");
+        var pkgEl = document.getElementById("client-package");
+        var dateEl = document.getElementById("client-session-date");
+        var fileStatusEl = document.getElementById("client-file-status");
+        var noteEl = document.getElementById("client-admin-note");
+
+        if (titleEl && data.eventTitle) titleEl.textContent = data.eventTitle;
+        if (clientEl && data.clientName) clientEl.textContent = data.clientName;
+        if (statusEl && data.statusBadge) statusEl.textContent = data.statusBadge;
+        if (pkgEl && data.packageName) pkgEl.textContent = data.packageName;
+        if (dateEl && data.sessionDate) dateEl.textContent = data.sessionDate;
+        if (fileStatusEl && data.fileStatus) fileStatusEl.textContent = data.fileStatus;
+        if (noteEl && data.adminNote) noteEl.textContent = data.adminNote;
+
+        setButtonVisibility(document.getElementById("btn-download-zip"), data.downloadAllUrl);
+        setButtonVisibility(document.getElementById("btn-open-folder"), data.folderUrl);
+        setButtonVisibility(document.getElementById("btn-print-selection"), data.printSelectionUrl);
+
+        var previewSec = document.getElementById("client-preview-section");
+        var gridEl = document.getElementById("client-photo-grid");
+        var emptyEl = document.getElementById("client-preview-empty");
+        var countEl = document.getElementById("client-photo-count");
+
+        var showPreview = data.showPreview !== false;
+        var photos = Array.isArray(data.photos) ? data.photos : [];
+
+        if (previewSec) {
+          previewSec.style.display = showPreview ? "" : "none";
+        }
+        if (!gridEl) return;
+
+        gridEl.innerHTML = "";
+        var validPhotos = photos
+          .map(function (p, idx) {
+            var imgSrc = resolveDriveImageUrl(p && p.url);
+            var caption = (p && p.title) ? String(p.title).trim() : ("Foto " + (idx + 1));
+            return imgSrc ? { title: caption, src: imgSrc } : null;
+          })
+          .filter(Boolean);
+
+        if (countEl) {
+          countEl.textContent = validPhotos.length + " Foto";
+        }
+
+        if (!validPhotos.length) {
+          if (emptyEl) emptyEl.classList.remove("hidden");
+          return;
+        }
+        if (emptyEl) emptyEl.classList.add("hidden");
+
+        validPhotos.forEach(function (item) {
+          var card = document.createElement("button");
+          card.type = "button";
+          card.className = "group relative aspect-[4/5] w-full rounded-md overflow-hidden border border-primary/25 bg-surface-variant shadow-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary";
+
+          var img = document.createElement("img");
+          img.src = item.src;
+          img.alt = item.title;
+          img.loading = "lazy";
+          img.className = "w-full h-full object-cover transition-transform duration-300 group-hover:scale-105";
+
+          var labelBar = document.createElement("span");
+          labelBar.className = "block w-full px-gutter-xs py-1 bg-secondary/80 text-on-primary font-label text-[11px] truncate";
+          labelBar.textContent = item.title;
+
+          var overlay = document.createElement("div");
+          overlay.className = "absolute inset-x-0 bottom-0 flex flex-col justify-end";
+          overlay.appendChild(labelBar);
+
+          img.addEventListener("error", function () {
+            card.classList.add("opacity-60");
+            labelBar.textContent = item.title + " (Periksa izin Drive)";
+          });
+
+          card.addEventListener("click", function () {
+            openLightbox(item.src, item.title);
+          });
+
+          card.appendChild(img);
+          card.appendChild(overlay);
+          gridEl.appendChild(card);
         });
       }
 
-      var dateUtils = window.MaalDateUtils || {};
-      var origRenderDeliveryPage = renderDeliveryPage;
-      renderDeliveryPage = function () {
-        if (dateUtils.normalizeSessionDateText && cfg.sessionDate) {
-          cfg.sessionDate = dateUtils.normalizeSessionDateText(cfg.sessionDate);
-        }
-        origRenderDeliveryPage();
-      };
+      var params = new URLSearchParams(window.location.search || "");
+      var encodedData = params.get("data");
+      var recordId = params.get("id");
 
-      var sheetIdParam = (params.get("id") || "").trim();
-      var gsUrlViewer = (params.get("gs") || params.get("api") || "").trim() || getSheetsWebAppUrl();
-      if (sheetIdParam && gsUrlViewer) {
-        var sep = gsUrlViewer.indexOf("?") === -1 ? "?" : "&";
-        fetch(gsUrlViewer + sep + "id=" + encodeURIComponent(sheetIdParam) + "&_t=" + Date.now(), { redirect: "follow" })
-          .then(function (r) { return r.json(); })
-          .then(function (res) {
-            if (res && res.ok && res.data) {
-              applyRemoteDeliveryRecord(res.data);
-            }
+      if (encodedData) {
+        var parsed = decodeBase64Url(encodedData);
+        if (parsed) {
+          renderClientData(parsed);
+        }
+      } else if (recordId) {
+        var gsUrl = DEFAULT_GS_URL;
+        try {
+          gsUrl = (localStorage.getItem("maal_sheets_webapp_url") || DEFAULT_GS_URL).trim();
+        } catch (e) {}
+        if (gsUrl) {
+          fetch(gsUrl + "?action=get&id=" + encodeURIComponent(recordId), {
+            method: "GET",
+            mode: "cors",
+            redirect: "follow"
           })
-          .catch(function () {});
+            .then(function (r) { return r.json(); })
+            .then(function (res) {
+              if (res && res.ok && res.data) {
+                renderClientData(res.data);
+              }
+            })
+            .catch(function () {});
+        }
       }
 
-      renderDeliveryPage();
-
-      var fadeTargets = document.querySelectorAll("main > section, main > div, main > footer, header > div.max-w-md");
+      var fadeTargets = document.querySelectorAll("main > section, main > footer, header > div.max-w-md");
       fadeTargets.forEach(function (el) { el.classList.add("reveal-section"); });
 
       function revealVisibleTargets() {
