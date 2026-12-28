@@ -358,46 +358,36 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </span>
           </div>
 
-          <div class="bg-surface/75 backdrop-blur-md border border-primary/25 shadow-sm rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
-            <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Link Download Semua Foto (ZIP / Drive)</span>
-              <input id="inp-zip" type="url" value="https://drive.google.com/drive/folders/contoh-download-zip-maal" placeholder="https://drive.google.com/..." class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
+          <div class="bg-surface/75 backdrop-blur-md border border-primary/25 shadow-sm rounded-lg p-gutter-lg flex flex-col gap-gutter-md overflow-hidden">
+            <label class="flex flex-col gap-gutter-xs min-w-0">
+              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Link ZIP</span>
+              <input id="inp-zip" type="url" value="https://drive.google.com/drive/folders/contoh-download-zip-maal" placeholder="Tempel link ZIP / Drive" class="w-full min-w-0 rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
             </label>
 
-            <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Link Folder / Galeri Lengkap (Opsional)</span>
-              <input id="inp-folder" type="url" value="https://drive.google.com/drive/folders/contoh-galeri-lengkap-maal" placeholder="Kosongkan jika tidak ada folder terpisah" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
+            <label class="flex flex-col gap-gutter-xs min-w-0">
+              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Link Galeri</span>
+              <input id="inp-folder" type="url" value="https://drive.google.com/drive/folders/contoh-galeri-lengkap-maal" placeholder="Tempel link folder Drive (opsional)" class="w-full min-w-0 rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
             </label>
 
-            <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Link Pilihan Foto untuk Dicetak (Opsional)</span>
-              <input id="inp-print" type="url" value="https://maalpilih.vercel.app/?k=NQ&i=1P04P563rW20a4tuhkRxXxK4mdmbiiQBU" placeholder="Kosongkan jika tidak ada link pilihan cetak" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
+            <label class="flex flex-col gap-gutter-xs min-w-0">
+              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Link Pilih Foto</span>
+              <input id="inp-print" type="url" value="https://maalpilih.vercel.app/?k=NQ&i=1P04P563rW20a4tuhkRxXxK4mdmbiiQBU" placeholder="Tempel link pilih foto (opsional)" class="w-full min-w-0 rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
             </label>
 
-            <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">URL Apps Script Google Sheets (Aktif untuk link pendek ?id=...)</span>
-              <div class="flex flex-col sm:flex-row gap-gutter-xs">
-                <input id="inp-gs-url" type="url" value="https://script.google.com/macros/s/AKfycbzEUhU5Cs_bwyarb4BDL313KtDZv_33ju3irV9QFi-V3SNmIFE9b9jgtlldQcDyzVHEBA/exec" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-mono text-mono-sm text-secondary focus:border-secondary focus:ring-secondary">
-                <button id="btn-reset-gs" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-surface text-secondary border border-primary/30 font-label text-label-sm hover:bg-primary/15 transition-colors shrink-0">
-                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">restart_alt</span>
-                  <span>Reset URL</span>
-                </button>
-                <button id="btn-test-gs" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-primary/15 text-secondary border border-primary/25 font-label text-label-sm hover:bg-secondary hover:text-on-secondary transition-colors shrink-0">
-                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">sync</span>
-                  <span>Cek Apps Script</span>
-                </button>
-              </div>
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <label for="inp-gs-url" class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">URL Apps Script</label>
+              <input id="inp-gs-url" type="url" value="https://script.google.com/macros/s/AKfycbzEUhU5Cs_bwyarb4BDL313KtDZv_33ju3irV9QFi-V3SNmIFE9b9jgtlldQcDyzVHEBA/exec" placeholder="Otomatis tersimpan" class="w-full min-w-0 rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-mono text-mono-sm text-secondary focus:border-secondary focus:ring-secondary">
               <span id="gs-endpoint-hint" class="font-mono text-[11px] text-secondary/80 break-all">Endpoint aktif: https://script.google.com/macros/s/AKfycbzEUhU5Cs_bwyarb4BDL313KtDZv_33ju3irV9QFi-V3SNmIFE9b9jgtlldQcDyzVHEBA/exec</span>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs min-w-0">
+              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Halaman Klien</span>
+              <input id="inp-base-url" type="text" value="./delivery.html" placeholder="./delivery.html" class="w-full min-w-0 rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-mono text-mono-sm text-secondary focus:border-secondary focus:ring-secondary">
             </label>
 
-            <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">URL Halaman Pengiriman Klien (Vercel / GitHub)</span>
-              <input id="inp-base-url" type="text" value="./delivery.html" placeholder="https://domain-anda.vercel.app/delivery.html" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-mono text-mono-sm text-secondary focus:border-secondary focus:ring-secondary">
-            </label>
-
-            <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Nomor WhatsApp Klien (Opsional, untuk kirim langsung)</span>
-              <input id="inp-client-wa" type="tel" placeholder="Contoh: 085828342928" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
+            <label class="flex flex-col gap-gutter-xs min-w-0">
+              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">WhatsApp Klien</span>
+              <input id="inp-client-wa" type="tel" placeholder="0858xxxxxxxx (opsional)" class="w-full min-w-0 rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
             </label>
           </div>
         </section>
@@ -754,9 +744,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       var gsInputEl = document.getElementById("inp-gs-url");
       if (gsInputEl) {
-        gsInputEl.value = getSheetsWebAppUrl();
+        var savedGs = getSheetsWebAppUrl() || "https://script.google.com/macros/s/AKfycbzEUhU5Cs_bwyarb4BDL313KtDZv_33ju3irV9QFi-V3SNmIFE9b9jgtlldQcDyzVHEBA/exec";
+        gsInputEl.value = savedGs;
+        setSheetsWebAppUrl(savedGs);
+        var hintEl = document.getElementById("gs-endpoint-hint");
+        if (hintEl) hintEl.textContent = "Endpoint aktif: " + savedGs;
         gsInputEl.addEventListener("input", function () {
-          setSheetsWebAppUrl(gsInputEl.value);
+          var nextGs = (gsInputEl.value || "").trim() || "https://script.google.com/macros/s/AKfycbzEUhU5Cs_bwyarb4BDL313KtDZv_33ju3irV9QFi-V3SNmIFE9b9jgtlldQcDyzVHEBA/exec";
+          setSheetsWebAppUrl(nextGs);
+          if (hintEl) hintEl.textContent = "Endpoint aktif: " + nextGs;
           updateGeneratedLink(false);
         });
       }
@@ -890,97 +886,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           label.textContent = 'Simpan & Salin Link Klien';
         }, 2200);
       });
-
-
-      (function () {
-        var DEFAULT_GS = "https://script.google.com/macros/s/AKfycbzEUhU5Cs_bwyarb4BDL313KtDZv_33ju3irV9QFi-V3SNmIFE9b9jgtlldQcDyzVHEBA/exec";
-        var gsInp = document.getElementById("inp-gs-url");
-        var resetBtn = document.getElementById("btn-reset-gs");
-        var testBtn = document.getElementById("btn-test-gs");
-        var hintEl = document.getElementById("gs-endpoint-hint");
-
-        function resetToDefaultGs() {
-          try {
-            localStorage.setItem("maal_gs_webapp_url", DEFAULT_GS);
-          } catch (e) {}
-          if (gsInp) {
-            gsInp.value = DEFAULT_GS;
-          }
-          if (hintEl) {
-            hintEl.textContent = "Endpoint aktif: " + DEFAULT_GS;
-          }
-          if (typeof setSheetsWebAppUrl === "function") {
-            setSheetsWebAppUrl(DEFAULT_GS);
-          }
-        }
-
-        function getActiveGsUrl() {
-          var raw = (gsInp && gsInp.value ? gsInp.value.trim() : "");
-          if (!raw || raw.indexOf("https://script.google.com/macros/s/") !== 0) {
-            return DEFAULT_GS;
-          }
-          return raw;
-        }
-
-        function syncGsDisplay() {
-          var active = getActiveGsUrl();
-          if (gsInp && (!gsInp.value.trim() || gsInp.value.trim().indexOf("https://script.google.com/macros/s/") !== 0)) {
-            gsInp.value = DEFAULT_GS;
-          }
-          if (hintEl) {
-            hintEl.textContent = "Endpoint aktif: " + active;
-          }
-          if (typeof setSheetsWebAppUrl === "function") {
-            setSheetsWebAppUrl(active);
-          }
-        }
-
-        resetToDefaultGs();
-
-        if (resetBtn) {
-          resetBtn.addEventListener("click", function () {
-            resetToDefaultGs();
-            updateGeneratedLink(false);
-            showGsStatus("URL Apps Script direset ke default Google Sheets: " + DEFAULT_GS);
-          });
-        }
-
-        if (gsInp) {
-          gsInp.addEventListener("input", function () {
-            syncGsDisplay();
-            updateGeneratedLink(false);
-          });
-          gsInp.addEventListener("change", function () {
-            syncGsDisplay();
-            updateGeneratedLink(false);
-          });
-        }
-
-        if (testBtn) {
-          testBtn.addEventListener("click", async function () {
-            syncGsDisplay();
-            var targetUrl = getActiveGsUrl();
-            showGsStatus("Menguji koneksi ke Google Apps Script...");
-            try {
-              var probeId = encodeURIComponent(activeShortSessionId || "ping-check");
-              var sep = targetUrl.indexOf("?") === -1 ? "?" : "&";
-              var resp = await fetch(targetUrl + sep + "id=" + probeId + "&_t=" + Date.now(), { redirect: "follow" });
-              var txt = await resp.text();
-              var parsed = null;
-              try { parsed = JSON.parse(txt); } catch (e) { parsed = null; }
-              if (parsed && (parsed.ok || parsed.error)) {
-                showGsStatus("Apps Script aktif dan merespons JSON (" + (parsed.ok ? "data ditemukan" : parsed.error) + ").");
-              } else if (resp.ok) {
-                showGsStatus("Apps Script merespons HTTP " + resp.status + ". Pastikan akses deployment diset ke Anyone (/exec).");
-              } else {
-                showGsStatus("Respons HTTP " + resp.status + " dari Apps Script.");
-              }
-            } catch (err) {
-              showGsStatus("Gagal menghubungi Apps Script. Periksa URL /exec dan pengaturan akses Anyone.");
-            }
-          });
-        }
-      })();
 
 
       (function () {
