@@ -2,8 +2,125 @@
   "use strict";
 
   var MAAL_GS_DEFAULT_URL = "https://script.google.com/macros/s/AKfycbxMkmSpo-pQibiuTNi042W_IPIqpfI1N8lLJCjJKQXhMIAF3PK3mgqLpPCLVB43eRG-kw/exec";
+  var PASS_STORAGE_KEY = "maal_admin_passcode_v1";
+  var AUTH_SESSION_KEY = "maal_admin_unlocked_v1";
+  var DEFAULT_PASSCODE = "maal2026";
   var utils = window.MaalDateUtils || {};
   var activeSessionId = "";
+
+  function getSavedPasscode() {
+    try {
+      var saved = window.localStorage.getItem(PASS_STORAGE_KEY);
+      return (saved && saved.trim()) ? saved.trim() : DEFAULT_PASSCODE;
+    } catch (err) {
+      return DEFAULT_PASSCODE;
+    }
+  }
+
+  function setSavedPasscode(newPass) {
+    var cleaned = String(newPass || "").trim();
+    if (!cleaned) return false;
+    try {
+      window.localStorage.setItem(PASS_STORAGE_KEY, cleaned);
+      window.sessionStorage.setItem(AUTH_SESSION_KEY, "1");
+    } catch (err) {}
+    return true;
+  }
+
+  function isUnlockedInSession() {
+    try {
+      return window.sessionStorage.getItem(AUTH_SESSION_KEY) === "1";
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function setUnlockedState(unlocked) {
+    var gateEl = document.getElementById("admin-auth-gate");
+    var workspaceEl = document.getElementById("admin-workspace");
+    if (gateEl && workspaceEl) {
+      if (unlocked) {
+        gateEl.classList.add("hidden");
+        workspaceEl.classList.remove("hidden");
+      } else {
+        gateEl.classList.remove("hidden");
+        workspaceEl.classList.add("hidden");
+      }
+    }
+    try {
+      if (unlocked) {
+        window.sessionStorage.setItem(AUTH_SESSION_KEY, "1");
+      } else {
+        window.sessionStorage.removeItem(AUTH_SESSION_KEY);
+      }
+    } catch (err) {}
+  }
+
+  function initAuthGate() {
+    var passInput = document.getElementById("inp-admin-pass");
+    var unlockBtn = document.getElementById("btn-unlock-admin");
+    var authMsg = document.getElementById("auth-status-msg");
+    var lockBtn = document.getElementById("btn-lock-admin");
+    var updatePassBtn = document.getElementById("btn-update-pass");
+    var newPassInput = document.getElementById("inp-new-admin-pass");
+    var passStatusMsg = document.getElementById("pass-status-msg");
+
+    if (newPassInput) {
+      newPassInput.value = getSavedPasscode();
+    }
+
+    if (isUnlockedInSession()) {
+      setUnlockedState(true);
+    } else {
+      setUnlockedState(false);
+    }
+
+    function tryUnlock() {
+      var entered = passInput ? passInput.value.trim() : "";
+      var expected = getSavedPasscode();
+      if (!entered) {
+        if (authMsg) authMsg.textContent = "Masukkan kata sandi admin terlebih dahulu.";
+        return;
+      }
+      if (entered === expected) {
+        if (authMsg) authMsg.textContent = "";
+        if (passInput) passInput.value = "";
+        setUnlockedState(true);
+      } else {
+        if (authMsg) authMsg.textContent = "Kata sandi admin tidak sesuai.";
+      }
+    }
+
+    if (unlockBtn) {
+      unlockBtn.addEventListener("click", tryUnlock);
+    }
+    if (passInput) {
+      passInput.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter") {
+          ev.preventDefault();
+          tryUnlock();
+        }
+      });
+    }
+    if (lockBtn) {
+      lockBtn.addEventListener("click", function () {
+        if (passInput) passInput.value = "";
+        if (authMsg) authMsg.textContent = "";
+        setUnlockedState(false);
+      });
+    }
+    if (updatePassBtn) {
+      updatePassBtn.addEventListener("click", function () {
+        var nextPass = newPassInput ? newPassInput.value.trim() : "";
+        if (!nextPass) {
+          if (passStatusMsg) passStatusMsg.textContent = "Kata sandi baru tidak boleh kosong.";
+          return;
+        }
+        setSavedPasscode(nextPass);
+        if (passStatusMsg) passStatusMsg.textContent = "Kata sandi admin berhasil diperbarui.";
+      });
+    }
+  }
 
   function makeSessionId(clientName) {
     var slug = String(clientName || "klien")
@@ -144,6 +261,7 @@
     syncWhatsApp(data, linkVal, forceDraft);
   }
 
+  initAuthGate();
   populateMonthOptions();
 
   var monthSelEl = document.getElementById("sel-send-month");

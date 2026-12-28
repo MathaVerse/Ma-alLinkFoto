@@ -20,130 +20,162 @@
     };
   </script>
 </head>
-<body class="min-h-screen bg-surface text-secondary antialiased">
-  <main class="mx-auto max-w-3xl px-4 py-8">
-    <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-widest text-primary">Ma'al Pictures</p>
-        <h1 class="text-2xl font-bold text-secondary">Panel Admin Pengiriman Link Klien</h1>
+<body class="min-h-screen bg-[#FAF9F6] text-[#263645] antialiased">
+  <main class="mx-auto max-w-2xl px-4 py-8">
+    <section id="admin-auth-gate" class="mx-auto mt-8 max-w-md rounded-2xl border border-[#E5E2DC] bg-white p-6 shadow-xs">
+      <p class="text-[11px] font-medium uppercase tracking-[0.18em] text-[#6E7A85]">MA'AL PICTURES</p>
+      <h1 class="mt-1.5 text-xl font-bold tracking-tight text-[#263645]">Masuk Panel Admin</h1>
+      <p class="mt-1 text-xs text-[#6E7A85]">Masukkan kata sandi admin untuk membuka halaman pengelolaan pengiriman klien.</p>
+
+      <div class="mt-4 space-y-3">
+        <label class="flex flex-col gap-1">
+          <span class="text-[11px] font-medium text-[#6E7A85]">Kata Sandi Admin</span>
+          <input id="inp-admin-pass" type="password" placeholder="Masukkan kata sandi" class="rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2 text-xs text-[#263645] focus:border-[#263645] focus:outline-none" />
+        </label>
+        <button id="btn-unlock-admin" type="button" class="w-full rounded-lg bg-[#263645] px-4 py-2.5 text-xs font-semibold text-white hover:opacity-95 transition">Buka Panel Admin</button>
+        <p id="auth-status-msg" class="text-[11px] text-[#6E7A85]"></p>
       </div>
-      <a id="open-preview-btn" href="delivery.html" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-secondary/25 bg-white px-4 py-2 text-xs font-semibold text-secondary hover:bg-secondary hover:text-white transition">Buka Preview Klien</a>
-    </div>
+    </section>
 
-    <div class="space-y-6">
-      <section class="rounded-2xl border border-primary/20 bg-white p-6 shadow-sm">
-        <h2 class="text-base font-semibold text-secondary mb-4">1. Data Sesi &amp; Tanggal Kirim Otomatis</h2>
-
-        <div class="grid gap-4 sm:grid-cols-2">
-          <label class="flex flex-col gap-1">
-            <span class="text-xs font-medium text-primary">Nama Klien / Pasangan</span>
-            <input id="inp-client" type="text" value="Junai &amp; Anggi" class="rounded-xl border border-primary/25 bg-surface px-3.5 py-2.5 text-sm text-secondary focus:border-secondary focus:outline-none" />
-          </label>
-
-          <label class="flex flex-col gap-1">
-            <span class="text-xs font-medium text-primary">Judul Acara</span>
-            <input id="inp-event" type="text" value="Intimate Wedding &amp; Resepsi" class="rounded-xl border border-primary/25 bg-surface px-3.5 py-2.5 text-sm text-secondary focus:border-secondary focus:outline-none" />
-          </label>
-
-          <label class="flex flex-col gap-1 sm:col-span-2">
-            <span class="text-xs font-medium text-primary">Jenis Layanan / Paket</span>
-            <input id="inp-pkg" type="text" value="Bridal Package — Ma'al Intimate Union" class="rounded-xl border border-primary/25 bg-surface px-3.5 py-2.5 text-sm text-secondary focus:border-secondary focus:outline-none" />
-          </label>
-
-          <label class="flex flex-col gap-1">
-            <span class="text-xs font-medium text-primary">Tanggal Sesi (Acara)</span>
-            <input id="inp-date" type="text" value="22 Desember 2026" placeholder="Contoh: 22 Desember 2026" class="rounded-xl border border-primary/25 bg-surface px-3.5 py-2.5 text-sm text-secondary focus:border-secondary focus:outline-none" />
-          </label>
-
-          <label class="flex flex-col gap-1">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-medium text-primary">Tanggal Kirim (Otomatis +30 Hari)</span>
-              <span id="auto-deadline-badge" class="rounded-full bg-secondary/10 px-2 py-0.5 font-mono text-[11px] text-secondary">Batas: 27 Januari 2027</span>
-            </div>
-            <input id="inp-send-date" type="text" value="28 Desember 2026" placeholder="Contoh: 28 Desember 2026 atau 2026-12-28" class="rounded-xl border border-primary/25 bg-surface px-3.5 py-2.5 text-sm text-secondary focus:border-secondary focus:outline-none" />
-          </label>
-
-          <label class="flex flex-col gap-1 sm:col-span-2">
-            <span class="text-xs font-medium text-primary">Pilih Bulan Kirim</span>
-            <select id="sel-send-month" class="rounded-xl border border-primary/25 bg-surface px-3.5 py-2.5 text-sm text-secondary focus:border-secondary focus:outline-none"></select>
-          </label>
-
-          <label class="flex flex-col gap-1">
-            <span class="text-xs font-medium text-primary">Badge Status</span>
-            <input id="inp-badge" type="text" value="Galeri Siap Diunduh" class="rounded-xl border border-primary/25 bg-surface px-3.5 py-2.5 text-sm text-secondary focus:border-secondary focus:outline-none" />
-          </label>
-
-          <label class="flex flex-col gap-1">
-            <span class="text-xs font-medium text-primary">Status File</span>
-            <input id="inp-status" type="text" value="Siap Diunduh • Resolusi Penuh" class="rounded-xl border border-primary/25 bg-surface px-3.5 py-2.5 text-sm text-secondary focus:border-secondary focus:outline-none" />
-          </label>
-
-          <label class="flex flex-col gap-1 sm:col-span-2">
-            <span class="text-xs font-medium text-primary">Catatan untuk Klien (Batas Waktu Otomatis Tersinkron)</span>
-            <textarea id="inp-note" rows="3" class="rounded-xl border border-primary/25 bg-surface px-3.5 py-2.5 text-sm text-secondary focus:border-secondary focus:outline-none">Terima kasih sudah mempercayakan momen bahagianya kepada Ma'al Pictures. Silakan unduh seluruh file sebelum 27 Januari 2027 (masa aktif tautan 30 hari).</textarea>
-          </label>
+    <div id="admin-workspace" class="hidden">
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="text-[11px] font-medium uppercase tracking-[0.18em] text-[#6E7A85]">MA'AL PICTURES</p>
+          <h1 class="mt-1 text-2xl font-bold tracking-tight text-[#263645]">Panel Admin Pengiriman Link Klien</h1>
         </div>
-      </section>
-
-      <section class="rounded-2xl border border-primary/20 bg-white p-6 shadow-sm">
-        <h2 class="text-base font-semibold text-secondary mb-4">2. Tautan File &amp; Google Sheets</h2>
-        <div class="grid gap-4">
-          <label class="flex flex-col gap-1">
-            <span class="text-xs font-medium text-primary">Link Download Semua Foto (ZIP / Drive)</span>
-            <input id="inp-zip" type="url" value="https://drive.google.com" class="rounded-xl border border-primary/25 bg-surface px-3.5 py-2.5 text-sm text-secondary focus:border-secondary focus:outline-none" />
-          </label>
-          <label class="flex flex-col gap-1">
-            <span class="text-xs font-medium text-primary">Link Folder / Galeri Lengkap</span>
-            <input id="inp-folder" type="url" value="https://drive.google.com" class="rounded-xl border border-primary/25 bg-surface px-3.5 py-2.5 text-sm text-secondary focus:border-secondary focus:outline-none" />
-          </label>
-          <label class="flex flex-col gap-1">
-            <span class="text-xs font-medium text-primary">Link Pilihan Foto untuk Dicetak</span>
-            <input id="inp-print" type="url" value="https://drive.google.com" class="rounded-xl border border-primary/25 bg-surface px-3.5 py-2.5 text-sm text-secondary focus:border-secondary focus:outline-none" />
-          </label>
-          <label class="flex flex-col gap-1">
-            <span class="text-xs font-medium text-primary">Base URL Halaman Klien</span>
-            <input id="inp-base-url" type="text" value="delivery.html" class="rounded-xl border border-primary/25 bg-surface px-3.5 py-2.5 text-sm text-secondary focus:border-secondary focus:outline-none" />
-          </label>
-          <label class="flex flex-col gap-1">
-            <span class="text-xs font-medium text-primary">URL Web App Google Apps Script (/exec)</span>
-            <input id="inp-gs-url" type="url" value="https://script.google.com/macros/s/AKfycbxMkmSpo-pQibiuTNi042W_IPIqpfI1N8lLJCjJKQXhMIAF3PK3mgqLpPCLVB43eRG-kw/exec" class="rounded-xl border border-primary/25 bg-surface px-3.5 py-2.5 font-mono text-xs text-secondary focus:border-secondary focus:outline-none" />
-          </label>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-lock-admin" type="button" class="rounded-lg border border-[#E5E2DC] bg-white px-3 py-2 text-xs font-medium text-[#263645] hover:bg-[#F3F1EC] transition">Kunci Admin</button>
+          <a id="open-preview-btn" href="delivery.html" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-[#E5E2DC] bg-white px-3.5 py-2 text-xs font-medium text-[#263645] hover:bg-[#F3F1EC] transition">Buka Preview Klien</a>
         </div>
+      </div>
 
-        <div class="mt-5 flex flex-wrap items-center gap-3">
-          <button id="save-and-copy-btn" type="button" class="rounded-xl bg-secondary px-5 py-3 text-sm font-semibold text-white hover:opacity-95 transition">Simpan ke Sheets &amp; Salin Link Klien</button>
-          <button id="copy-only-btn" type="button" class="rounded-xl border border-secondary/25 bg-white px-4 py-3 text-sm font-semibold text-secondary hover:bg-surface transition">Salin Link Saja</button>
-        </div>
+      <div class="space-y-5">
+        <section class="rounded-2xl border border-[#E5E2DC] bg-white p-6 shadow-xs">
+          <h2 class="text-sm font-semibold text-[#263645] mb-4">1. Data Sesi &amp; Tanggal Kirim Otomatis</h2>
 
-        <div class="mt-4">
-          <label class="flex flex-col gap-1">
-            <span class="text-xs font-medium text-primary">Hasil Tautan Pendek Klien (?id=...)</span>
-            <input id="out-generated-url" type="text" readonly class="rounded-xl border border-primary/20 bg-surface px-3.5 py-2.5 font-mono text-xs text-secondary" />
-          </label>
-          <p id="status-msg" class="mt-2 text-xs text-primary"></p>
-        </div>
-      </section>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="flex flex-col gap-1">
+              <span class="text-[11px] font-medium text-[#6E7A85]">Nama Klien / Pasangan</span>
+              <input id="inp-client" type="text" value="Junai &amp; Anggi" class="rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2 text-xs text-[#263645] focus:border-[#263645] focus:outline-none" />
+            </label>
 
-      <section class="rounded-2xl border border-primary/20 bg-white p-6 shadow-sm">
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <h2 class="text-base font-semibold text-secondary">3. Kirim ke WhatsApp Klien</h2>
-          <button id="reset-wa-btn" type="button" class="rounded-full bg-surface px-3 py-1 text-xs font-medium text-secondary border border-primary/20 hover:bg-primary/10 transition">Reset Draft WA</button>
-        </div>
+            <label class="flex flex-col gap-1">
+              <span class="text-[11px] font-medium text-[#6E7A85]">Judul Acara</span>
+              <input id="inp-event" type="text" value="Intimate Wedding &amp; Resepsi" class="rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2 text-xs text-[#263645] focus:border-[#263645] focus:outline-none" />
+            </label>
 
-        <div class="space-y-4">
-          <label class="flex flex-col gap-1">
-            <span class="text-xs font-medium text-primary">Nomor WhatsApp Klien (Opsional)</span>
-            <input id="inp-client-wa" type="tel" placeholder="Contoh: 085828342928" class="rounded-xl border border-primary/25 bg-surface px-3.5 py-2.5 text-sm text-secondary focus:border-secondary focus:outline-none" />
-          </label>
+            <label class="flex flex-col gap-1 sm:col-span-2">
+              <span class="text-[11px] font-medium text-[#6E7A85]">Jenis Layanan / Paket</span>
+              <input id="inp-pkg" type="text" value="Bridal Package — Ma'al Intimate Union" class="rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2 text-xs text-[#263645] focus:border-[#263645] focus:outline-none" />
+            </label>
 
-          <label class="flex flex-col gap-1">
-            <span class="text-xs font-medium text-primary">Pesan WhatsApp (Batas Waktu Otomatis Mengikuti Tanggal Kirim)</span>
-            <textarea id="wa-message-draft" rows="6" class="rounded-xl border border-primary/25 bg-surface px-3.5 py-2.5 text-sm text-secondary focus:border-secondary focus:outline-none"></textarea>
-          </label>
+            <label class="flex flex-col gap-1">
+              <span class="text-[11px] font-medium text-[#6E7A85]">Tanggal Sesi (Acara)</span>
+              <input id="inp-date" type="text" value="22 Desember 2026" placeholder="Contoh: 22 Desember 2026" class="rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2 text-xs text-[#263645] focus:border-[#263645] focus:outline-none" />
+            </label>
 
-          <a id="send-wa-btn" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center rounded-xl bg-secondary px-5 py-3 text-sm font-semibold text-white hover:opacity-95 transition">Kirim WhatsApp Sekarang</a>
-        </div>
-      </section>
+            <label class="flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-medium text-[#6E7A85]">Tanggal Kirim (Otomatis +30 Hari)</span>
+                <span id="auto-deadline-badge" class="rounded-md border border-[#E5E2DC] bg-white px-2 py-0.5 font-mono text-[11px] text-[#263645]">Batas: 27 Januari 2027</span>
+              </div>
+              <input id="inp-send-date" type="text" value="28 Desember 2026" placeholder="Contoh: 28 Desember 2026 atau 2026-12-28" class="rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2 text-xs text-[#263645] focus:border-[#263645] focus:outline-none" />
+            </label>
+
+            <label class="flex flex-col gap-1 sm:col-span-2">
+              <span class="text-[11px] font-medium text-[#6E7A85]">Pilih Bulan Kirim</span>
+              <select id="sel-send-month" class="rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2 text-xs text-[#263645] focus:border-[#263645] focus:outline-none"></select>
+            </label>
+
+            <label class="flex flex-col gap-1">
+              <span class="text-[11px] font-medium text-[#6E7A85]">Badge Status</span>
+              <input id="inp-badge" type="text" value="Galeri Siap Diunduh" class="rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2 text-xs text-[#263645] focus:border-[#263645] focus:outline-none" />
+            </label>
+
+            <label class="flex flex-col gap-1">
+              <span class="text-[11px] font-medium text-[#6E7A85]">Status File</span>
+              <input id="inp-status" type="text" value="Siap Diunduh • Resolusi Penuh" class="rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2 text-xs text-[#263645] focus:border-[#263645] focus:outline-none" />
+            </label>
+
+            <label class="flex flex-col gap-1 sm:col-span-2">
+              <span class="text-[11px] font-medium text-[#6E7A85]">Catatan untuk Klien (Batas Waktu Otomatis Tersinkron)</span>
+              <textarea id="inp-note" rows="3" class="rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2 text-xs text-[#263645] focus:border-[#263645] focus:outline-none">Terima kasih sudah mempercayakan momen bahagianya kepada Ma'al Pictures. Silakan unduh seluruh file sebelum 27 Januari 2027 (masa aktif tautan 30 hari).</textarea>
+            </label>
+          </div>
+        </section>
+
+        <section class="rounded-2xl border border-[#E5E2DC] bg-white p-6 shadow-xs">
+          <h2 class="text-sm font-semibold text-[#263645] mb-4">2. Tautan File &amp; Google Sheets</h2>
+          <div class="grid gap-3.5">
+            <label class="flex flex-col gap-1">
+              <span class="text-[11px] font-medium text-[#6E7A85]">Link Download Semua Foto (ZIP / Drive)</span>
+              <input id="inp-zip" type="url" value="https://drive.google.com" class="rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2 text-xs text-[#263645] focus:border-[#263645] focus:outline-none" />
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="text-[11px] font-medium text-[#6E7A85]">Link Folder / Galeri Lengkap</span>
+              <input id="inp-folder" type="url" value="https://drive.google.com" class="rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2 text-xs text-[#263645] focus:border-[#263645] focus:outline-none" />
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="text-[11px] font-medium text-[#6E7A85]">Link Pilihan Foto untuk Dicetak</span>
+              <input id="inp-print" type="url" value="https://drive.google.com" class="rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2 text-xs text-[#263645] focus:border-[#263645] focus:outline-none" />
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="text-[11px] font-medium text-[#6E7A85]">Base URL Halaman Klien</span>
+              <input id="inp-base-url" type="text" value="delivery.html" class="rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2 text-xs text-[#263645] focus:border-[#263645] focus:outline-none" />
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="text-[11px] font-medium text-[#6E7A85]">URL Web App Google Apps Script (/exec)</span>
+              <input id="inp-gs-url" type="url" value="https://script.google.com/macros/s/AKfycbxMkmSpo-pQibiuTNi042W_IPIqpfI1N8lLJCjJKQXhMIAF3PK3mgqLpPCLVB43eRG-kw/exec" class="rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2 font-mono text-[11px] text-[#263645] focus:border-[#263645] focus:outline-none" />
+            </label>
+          </div>
+
+          <div class="mt-5 flex flex-wrap items-center gap-2.5">
+            <button id="save-and-copy-btn" type="button" class="rounded-lg bg-[#263645] px-4 py-2.5 text-xs font-semibold text-white hover:opacity-95 transition">Simpan ke Sheets &amp; Salin Link Klien</button>
+            <button id="copy-only-btn" type="button" class="rounded-lg border border-[#E5E2DC] bg-white px-4 py-2.5 text-xs font-medium text-[#263645] hover:bg-[#FAF9F6] transition">Salin Link Saja</button>
+          </div>
+
+          <div class="mt-4">
+            <label class="flex flex-col gap-1">
+              <span class="text-[11px] font-medium text-[#6E7A85]">Hasil Tautan Pendek Klien (?id=...)</span>
+              <input id="out-generated-url" type="text" readonly class="rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2 font-mono text-[11px] text-[#263645]" />
+            </label>
+            <p id="status-msg" class="mt-2 text-[11px] text-[#6E7A85]"></p>
+          </div>
+        </section>
+
+        <section class="rounded-2xl border border-[#E5E2DC] bg-white p-6 shadow-xs">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 class="text-sm font-semibold text-[#263645]">3. Kirim ke WhatsApp Klien</h2>
+            <button id="reset-wa-btn" type="button" class="rounded-md border border-[#E5E2DC] bg-white px-2.5 py-1 text-[11px] font-medium text-[#263645] hover:bg-[#FAF9F6] transition">Reset Draft WA</button>
+          </div>
+
+          <div class="space-y-3.5">
+            <label class="flex flex-col gap-1">
+              <span class="text-[11px] font-medium text-[#6E7A85]">Nomor WhatsApp Klien (Opsional)</span>
+              <input id="inp-client-wa" type="tel" placeholder="Contoh: 085828342928" class="rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2 text-xs text-[#263645] focus:border-[#263645] focus:outline-none" />
+            </label>
+
+            <label class="flex flex-col gap-1">
+              <span class="text-[11px] font-medium text-[#6E7A85]">Pesan WhatsApp (Batas Waktu Otomatis Mengikuti Tanggal Kirim)</span>
+              <textarea id="wa-message-draft" rows="6" class="rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2 text-xs text-[#263645] focus:border-[#263645] focus:outline-none"></textarea>
+            </label>
+
+            <a id="send-wa-btn" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center rounded-lg bg-[#263645] px-4 py-2.5 text-xs font-semibold text-white hover:opacity-95 transition">Kirim WhatsApp Sekarang</a>
+          </div>
+        </section>
+
+        <section class="rounded-2xl border border-[#E5E2DC] bg-white p-6 shadow-xs">
+          <h2 class="text-sm font-semibold text-[#263645] mb-3">4. Kata Sandi Halaman Admin</h2>
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-end">
+            <label class="flex flex-1 flex-col gap-1">
+              <span class="text-[11px] font-medium text-[#6E7A85]">Kata Sandi Admin Aktif</span>
+              <input id="inp-new-admin-pass" type="text" class="rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2 text-xs text-[#263645] focus:border-[#263645] focus:outline-none" />
+            </label>
+            <button id="btn-update-pass" type="button" class="rounded-lg border border-[#E5E2DC] bg-white px-4 py-2 text-xs font-medium text-[#263645] hover:bg-[#FAF9F6] transition">Simpan Kata Sandi</button>
+          </div>
+          <p id="pass-status-msg" class="mt-2 text-[11px] text-[#6E7A85]"></p>
+        </section>
+      </div>
     </div>
   </main>
 
