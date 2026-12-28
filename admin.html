@@ -375,15 +375,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </label>
 
             <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">URL Apps Script Google Sheets (Aktif untuk link pendek ?id=...)</span>
-              <div class="flex flex-col sm:flex-row gap-gutter-xs">
-                <input id="inp-gs-url" type="url" value="https://script.google.com/macros/s/AKfycbzEUhU5Cs_bwyarb4BDL313KtDZv_33ju3irV9QFi-V3SNmIFE9b9jgtlldQcDyzVHEBA/exec" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-mono text-mono-sm text-secondary focus:border-secondary focus:ring-secondary">
-                <button id="btn-test-gs" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-primary/15 text-secondary border border-primary/25 font-label text-label-sm hover:bg-secondary hover:text-on-secondary transition-colors shrink-0">
-                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">sync</span>
-                  <span>Cek Apps Script</span>
-                </button>
-              </div>
-              <span id="gs-endpoint-hint" class="font-mono text-[11px] text-secondary/80 break-all">Endpoint aktif: https://script.google.com/macros/s/AKfycbzEUhU5Cs_bwyarb4BDL313KtDZv_33ju3irV9QFi-V3SNmIFE9b9jgtlldQcDyzVHEBA/exec</span>
+              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">URL Apps Script Google Sheets (Opsional, untuk link pendek ?id=...)</span>
+              <input id="inp-gs-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-mono text-mono-sm text-secondary focus:border-secondary focus:ring-secondary">
             </label>
 
             <label class="flex flex-col gap-gutter-xs">
@@ -891,21 +884,36 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       (function () {
         var DEFAULT_GS = "https://script.google.com/macros/s/AKfycbzEUhU5Cs_bwyarb4BDL313KtDZv_33ju3irV9QFi-V3SNmIFE9b9jgtlldQcDyzVHEBA/exec";
         var gsInp = document.getElementById("inp-gs-url");
+        var resetBtn = document.getElementById("btn-reset-gs");
         var testBtn = document.getElementById("btn-test-gs");
         var hintEl = document.getElementById("gs-endpoint-hint");
 
-        try {
-          localStorage.setItem("maal_gs_webapp_url", DEFAULT_GS);
-        } catch (e) {}
+        function resetToDefaultGs() {
+          try {
+            localStorage.setItem("maal_gs_webapp_url", DEFAULT_GS);
+          } catch (e) {}
+          if (gsInp) {
+            gsInp.value = DEFAULT_GS;
+          }
+          if (hintEl) {
+            hintEl.textContent = "Endpoint aktif: " + DEFAULT_GS;
+          }
+          if (typeof setSheetsWebAppUrl === "function") {
+            setSheetsWebAppUrl(DEFAULT_GS);
+          }
+        }
 
         function getActiveGsUrl() {
           var raw = (gsInp && gsInp.value ? gsInp.value.trim() : "");
-          return raw || DEFAULT_GS;
+          if (!raw || raw.indexOf("https://script.google.com/macros/s/") !== 0) {
+            return DEFAULT_GS;
+          }
+          return raw;
         }
 
         function syncGsDisplay() {
           var active = getActiveGsUrl();
-          if (gsInp && !gsInp.value.trim()) {
+          if (gsInp && (!gsInp.value.trim() || gsInp.value.trim().indexOf("https://script.google.com/macros/s/") !== 0)) {
             gsInp.value = DEFAULT_GS;
           }
           if (hintEl) {
@@ -916,7 +924,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           }
         }
 
-        syncGsDisplay();
+        resetToDefaultGs();
+
+        if (resetBtn) {
+          resetBtn.addEventListener("click", function () {
+            resetToDefaultGs();
+            updateGeneratedLink(false);
+            showGsStatus("URL Apps Script direset ke default Google Sheets: " + DEFAULT_GS);
+          });
+        }
 
         if (gsInp) {
           gsInp.addEventListener("input", function () {
