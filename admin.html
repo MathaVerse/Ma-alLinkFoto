@@ -894,9 +894,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         var testBtn = document.getElementById("btn-test-gs");
         var hintEl = document.getElementById("gs-endpoint-hint");
 
+        try {
+          localStorage.setItem("maal_gs_webapp_url", DEFAULT_GS);
+        } catch (e) {}
+
         function getActiveGsUrl() {
-          var val = (gsInp && gsInp.value.trim()) ? gsInp.value.trim() : "";
-          return val || DEFAULT_GS;
+          var raw = (gsInp && gsInp.value ? gsInp.value.trim() : "");
+          return raw || DEFAULT_GS;
         }
 
         function syncGsDisplay() {
