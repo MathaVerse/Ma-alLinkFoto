@@ -346,48 +346,141 @@
       }
       function matchDirectIdFallback(id) { return id; }
 
-      var cfg = Object.assign({}, DEFAULT_CONFIG, window.CLIENT_DELIVERY_CONFIG || {});
-      var params = new URLSearchParams(window.location.search);
+      function collectCombinedParams() {
+        var merged = new URLSearchParams(window.location.search);
+        var rawHash = String(window.location.hash || "");
+        if (rawHash && rawHash.length > 1) {
+          var hashBody = rawHash.slice(1);
+          if (hashBody.charAt(0) === "?") hashBody = hashBody.slice(1);
+          if (hashBody.indexOf("=") !== -1) {
+            var hashParams = new URLSearchParams(hashBody);
+            hashParams.forEach(function (val, key) {
+              if (!merged.has(key) || !merged.get(key)) {
+                merged.set(key, val);
+              }
+            });
+          } else if (!merged.get("data")) {
+            merged.set("data", decodeURIComponent(hashBody));
+          }
+        }
+        return merged;
+      }
+
+      function firstParam(p, keys) {
+        for (var i = 0; i < keys.length; i++) {
+          var v = p.get(keys[i]);
+          if (v !== null && String(v).trim() !== "") {
+            return String(v).trim();
+          }
+        }
+        return "";
+      }
 
       function decodeDataParam(raw) {
         if (!raw) return null;
+        var str = String(raw).trim();
+        if (!str) return null;
+
         try {
-          var normalized = raw.replace(/-/g, "+").replace(/_/g, "/");
-          while (normalized.length % 4) normalized += "=";
-          var jsonStr = decodeURIComponent(escape(atob(normalized)));
-          return JSON.parse(jsonStr);
-        } catch (e) {
+          return JSON.parse(str);
+        } catch (eDirect) {
           try {
-            return JSON.parse(raw);
-          } catch (e2) {
-            return null;
+            return JSON.parse(decodeURIComponent(str));
+          } catch (eUri) {}
+        }
+
+        try {
+          var normalized = str.replace(/\s+/g, "").replace(/-/g, "+").replace(/_/g, "/");
+          while (normalized.length % 4) normalized += "=";
+          var binary = atob(normalized);
+          var utf8Str;
+          try {
+            utf8Str = decodeURIComponent(escape(binary));
+          } catch (eUtf8) {
+            utf8Str = binary;
           }
+          return JSON.parse(utf8Str);
+        } catch (eB64) {
+          return null;
         }
       }
 
-      var sharedData = decodeDataParam(params.get("data"));
-      if (sharedData && typeof sharedData === "object") {
-        cfg = Object.assign({}, cfg, sharedData);
+      function normalizePhotoList(rawPhotos) {
+        if (!Array.isArray(rawPhotos)) return [];
+        return rawPhotos.map(function (item) {
+          if (typeof item === "string") {
+            var u = item.trim();
+            return u ? { title: "", url: u } : null;
+          }
+          if (item && typeof item === "object") {
+            var urlVal = item.url || item.src || item.link || item.image || item.photoUrl || "";
+            var titleVal = item.title || item.name || item.caption || item.label || "";
+            return urlVal ? Object.assign({}, item, { title: titleVal, url: String(urlVal).trim() }) : null;
+          }
+          return null;
+        }).filter(Boolean);
       }
 
-      if (params.get("client")) cfg.clientName = params.get("client");
-      if (params.get("event")) cfg.eventTitle = params.get("event");
-      if (params.get("package")) cfg.packageName = params.get("package");
-      if (params.get("date")) cfg.sessionDate = params.get("date");
-      if (params.get("status")) cfg.statusBadge = params.get("status");
-      if (params.get("filestatus")) cfg.fileStatus = params.get("filestatus");
-      if (params.get("note")) cfg.adminNote = params.get("note");
-      if (params.get("zip")) cfg.downloadAllUrl = params.get("zip");
-      if (params.get("folder")) cfg.folderUrl = params.get("folder");
-      if (params.get("print")) cfg.printSelectionUrl = params.get("print");
-      if (params.get("wa")) cfg.whatsappNumber = params.get("wa");
-      if (params.get("preview") === "0" || params.get("preview") === "false") cfg.showPreview = false;
-      if (params.get("preview") === "1" || params.get("preview") === "true") cfg.showPreview = true;
+      function applyCustomParamsToConfig(baseCfg, p) {
+        var nextCfg = Object.assign({}, baseCfg);
 
-      var photosParam = decodeDataParam(params.get("photos"));
-      if (Array.isArray(photosParam)) {
-        cfg.photos = photosParam;
+        var rawBlob = firstParam(p, ["data", "cfg", "config", "payload", "d"]);
+        if (rawBlob) {
+          var parsedBlob = decodeDataParam(rawBlob);
+          if (parsedBlob && typeof parsedBlob === "object" && !Array.isArray(parsedBlob)) {
+            nextCfg = Object.assign({}, nextCfg, parsedBlob);
+          }
+        }
+
+        var clientVal = firstParam(p, ["client", "clientName", "nama", "klien", "name"]);
+        var eventVal = firstParam(p, ["event", "eventTitle", "acara", "judul"]);
+        var pkgVal = firstParam(p, ["package", "packageName", "paket", "layanan"]);
+        var dateVal = firstParam(p, ["date", "sessionDate", "tanggal", "tgl"]);
+        var statusVal = firstParam(p, ["status", "statusBadge", "badge"]);
+        var fileStatusVal = firstParam(p, ["filestatus", "fileStatus", "statusFile"]);
+        var noteVal = firstParam(p, ["note", "adminNote", "catatan", "pesan"]);
+        var zipVal = firstParam(p, ["zip", "download", "downloadAll", "downloadAllUrl", "download_url", "all", "url"]);
+        var folderVal = firstParam(p, ["folder", "folderUrl", "folder_url", "gallery", "galeri", "drive"]);
+        var printVal = firstParam(p, ["print", "printSelectionUrl", "print_url", "selection", "pilihan", "cetak"]);
+        var waVal = firstParam(p, ["wa", "whatsapp", "whatsappNumber", "phone", "hp"]);
+        var previewVal = firstParam(p, ["preview", "showPreview", "galeriPreview"]);
+
+        if (clientVal) nextCfg.clientName = clientVal;
+        if (eventVal) nextCfg.eventTitle = eventVal;
+        if (pkgVal) nextCfg.packageName = pkgVal;
+        if (dateVal) nextCfg.sessionDate = dateVal;
+        if (statusVal) nextCfg.statusBadge = statusVal;
+        if (fileStatusVal) nextCfg.fileStatus = fileStatusVal;
+        if (noteVal) nextCfg.adminNote = noteVal;
+        if (zipVal) nextCfg.downloadAllUrl = zipVal;
+        if (folderVal) nextCfg.folderUrl = folderVal;
+        if (printVal) nextCfg.printSelectionUrl = printVal;
+        if (waVal) nextCfg.whatsappNumber = waVal;
+
+        if (previewVal === "0" || previewVal.toLowerCase() === "false" || previewVal.toLowerCase() === "no") {
+          nextCfg.showPreview = false;
+        } else if (previewVal === "1" || previewVal.toLowerCase() === "true" || previewVal.toLowerCase() === "yes") {
+          nextCfg.showPreview = true;
+        }
+
+        var rawPhotos = firstParam(p, ["photos", "photo", "fotos", "foto", "images", "imgs"]);
+        if (rawPhotos) {
+          var parsedPhotos = decodeDataParam(rawPhotos);
+          if (Array.isArray(parsedPhotos)) {
+            nextCfg.photos = normalizePhotoList(parsedPhotos);
+          } else if (rawPhotos.indexOf(",") !== -1 || /^https?:\/\//i.test(rawPhotos)) {
+            nextCfg.photos = normalizePhotoList(rawPhotos.split(","));
+          }
+        } else if (Array.isArray(nextCfg.photos)) {
+          nextCfg.photos = normalizePhotoList(nextCfg.photos);
+        }
+
+        return nextCfg;
       }
+
+      var cfg = Object.assign({}, DEFAULT_CONFIG, window.CLIENT_DELIVERY_CONFIG || {});
+      var params = collectCombinedParams();
+      cfg = applyCustomParamsToConfig(cfg, params);
 
       function getSheetsWebAppUrl() {
         var fromQuery = (params.get("gs") || params.get("api") || "").trim();
@@ -401,18 +494,22 @@
 
       function applyRemoteDeliveryRecord(record) {
         if (!record || typeof record !== "object") return;
-        if (record.clientName !== undefined) cfg.clientName = record.clientName;
-        if (record.eventTitle !== undefined) cfg.eventTitle = record.eventTitle;
-        if (record.packageName !== undefined) cfg.packageName = record.packageName;
-        if (record.sessionDate !== undefined) cfg.sessionDate = record.sessionDate;
-        if (record.statusBadge !== undefined) cfg.statusBadge = record.statusBadge;
-        if (record.fileStatus !== undefined) cfg.fileStatus = record.fileStatus;
-        if (record.adminNote !== undefined) cfg.adminNote = record.adminNote;
-        if (record.downloadAllUrl !== undefined) cfg.downloadAllUrl = record.downloadAllUrl;
-        if (record.folderUrl !== undefined) cfg.folderUrl = record.folderUrl;
-        if (record.printSelectionUrl !== undefined) cfg.printSelectionUrl = record.printSelectionUrl;
+        if (record.clientName) cfg.clientName = record.clientName;
+        if (record.eventTitle) cfg.eventTitle = record.eventTitle;
+        if (record.packageName) cfg.packageName = record.packageName;
+        if (record.sessionDate) cfg.sessionDate = record.sessionDate;
+        if (record.statusBadge) cfg.statusBadge = record.statusBadge;
+        if (record.fileStatus) cfg.fileStatus = record.fileStatus;
+        if (record.adminNote) cfg.adminNote = record.adminNote;
+        if (record.downloadAllUrl) cfg.downloadAllUrl = record.downloadAllUrl;
+        if (record.folderUrl) cfg.folderUrl = record.folderUrl;
+        if (record.printSelectionUrl) cfg.printSelectionUrl = record.printSelectionUrl;
+        if (record.whatsappNumber) cfg.whatsappNumber = record.whatsappNumber;
         if (record.showPreview !== undefined) cfg.showPreview = Boolean(record.showPreview);
-        if (Array.isArray(record.photos)) cfg.photos = record.photos;
+        if (Array.isArray(record.photos) && record.photos.length > 0) {
+          cfg.photos = normalizePhotoList(record.photos);
+        }
+        cfg = applyCustomParamsToConfig(cfg, collectCombinedParams());
         renderDeliveryPage();
       }
 
@@ -564,37 +661,6 @@
               }
             });
 
-            if (typeof window.registerRevealElements === "function") {
-              window.registerRevealElements(gridEl.querySelectorAll(".reveal-section"));
-            }
-          }
-        } else {
-          if (gallerySection) gallerySection.classList.remove("hidden");
-          if (countEl) countEl.textContent = photos.length + " Foto";
-          if (gridEl) {
-            gridEl.innerHTML = "";
-            photos.forEach(function (photo, idx) {
-              var title = photo.title || ("Foto " + (idx + 1));
-              var directPhotoUrl = resolveDriveImageUrl(photo.url);
-              var thumbBtn = document.createElement("button");
-              thumbBtn.type = "button";
-              thumbBtn.className = "w-full overflow-hidden rounded-md shadow-sm panel-depth bg-transparent p-0 border-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary reveal-section";
-              thumbBtn.style.transitionDelay = Math.min(idx * 65, 390) + "ms";
-              thumbBtn.setAttribute("aria-label", "Lihat preview foto");
-
-              var img = document.createElement("img");
-              img.src = directPhotoUrl;
-              img.alt = "";
-              img.loading = "lazy";
-              img.className = "w-full h-auto block hover:scale-[1.02] transition-transform duration-300";
-
-              thumbBtn.appendChild(img);
-              thumbBtn.addEventListener("click", function () {
-                openLightbox(title, directPhotoUrl);
-              });
-
-              gridEl.appendChild(thumbBtn);
-            });
             if (typeof window.registerRevealElements === "function") {
               window.registerRevealElements(gridEl.querySelectorAll(".reveal-section"));
             }
