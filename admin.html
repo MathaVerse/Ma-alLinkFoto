@@ -1,872 +1,153 @@
-<!DOCTYPE html><html lang="id"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Ma&#39;al Pictures — Admin Pengiriman Klien</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'primary': '#567D8D',
-        'on-primary': '#FFFFFF',
-        'primary-container': '#567D8D',
-        'on-primary-container': '#FFFFFF',
-        'secondary': '#284D5C',
-        'on-secondary': '#FFFFFF',
-        'secondary-container': '#FFFFFF',
-        'on-secondary-container': '#284D5C',
-        'surface': '#FFFFFF',
-        'on-surface': '#284D5C',
-        'surface-card': '#FFFFFF',
-        'surface-hover': '#FFFFFF',
-        'on-surface-variant': '#284D5C',
-        'outline': '#567D8D',
-        'outline-strong': '#284D5C',
-        'error': '#284D5C',
-        'on-error': '#FFFFFF',
-      },
-      borderRadius: {
-        'sm': '6px',
-        'DEFAULT': '10px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '24px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '12px',
-        'gutter-lg': '16px',
-        'gutter-xl': '24px',
-        'section': '32px',
-        'page-margin': '20px',
-      },
-      fontFamily: {
-        'display': ['"Libre Bodoni"', 'sans-serif'],
-        'headline': ['"Libre Bodoni"', 'sans-serif'],
-        'title': ['"Poppins"', 'sans-serif'],
-        'body': ['"Poppins"', 'sans-serif'],
-        'label': ['"Poppins"', 'sans-serif'],
-        'mono': ['"Source Code Pro"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
-        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '150ms',
-        'surface-enter': '250ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ma'al Pictures — Panel Admin Delivery Klien</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    if (typeof tailwind !== 'undefined' && (!tailwind.config || !tailwind.config.theme || !tailwind.config.theme.extend || !tailwind.config.theme.extend.colors)) {
-      tailwind.config = {
-        darkMode: 'class',
-        theme: {
-          extend: {
-            colors: {
-              'primary': '#567D8D',
-              'on-primary': '#FFFFFF',
-              'primary-container': '#567D8D',
-              'on-primary-container': '#FFFFFF',
-              'secondary': '#284D5C',
-              'on-secondary': '#FFFFFF',
-              'secondary-container': '#FFFFFF',
-              'on-secondary-container': '#284D5C',
-              'surface': '#FFFFFF',
-              'on-surface': '#284D5C',
-              'surface-card': '#FFFFFF',
-              'surface-hover': '#FFFFFF',
-              'on-surface-variant': '#284D5C',
-              'outline': '#567D8D',
-              'outline-strong': '#284D5C',
-              'error': '#284D5C',
-              'on-error': '#FFFFFF',
-            },
-            borderRadius: {
-              'sm': '6px',
-              'DEFAULT': '10px',
-              'md': '12px',
-              'lg': '16px',
-              'xl': '24px',
-              'full': '9999px',
-            },
-            spacing: {
-              'gutter-xs': '4px',
-              'gutter-sm': '8px',
-              'gutter-md': '12px',
-              'gutter-lg': '16px',
-              'gutter-xl': '24px',
-              'section': '32px',
-              'page-margin': '20px',
-            },
-            fontFamily: {
-              'display': ['"Libre Bodoni"', 'sans-serif'],
-              'headline': ['"Libre Bodoni"', 'sans-serif'],
-              'title': ['"Poppins"', 'sans-serif'],
-              'body': ['"Poppins"', 'sans-serif'],
-              'label': ['"Poppins"', 'sans-serif'],
-              'mono': ['"Source Code Pro"', 'monospace'],
-            },
-            fontSize: {
-              'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
-              'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
-              'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
-              'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
-              'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
-              'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
-              'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-              'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
-              'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
-              'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-              'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
-              'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
-            },
-            transitionDuration: {
-              'state-change': '150ms',
-              'surface-enter': '250ms',
-            },
-            transitionDelay: {
-              'state-change': '0ms',
-              'surface-enter': '0ms',
-            },
-            transitionTimingFunction: {
-              'state-change': 'ease-out',
-              'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-            },
-          },
-        },
-      };
-    }
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
-      overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
-    }
-    [hidden] { display: none !important; }
-    html { scroll-behavior: smooth; }
-    html, body { touch-action: pan-x pan-y; }
-  </style>
-
-  <!-- =====================================================================
-       KONFIGURASI PASSWORD & HALAMAN TUJUAN (UBAH SESUAI KEBUTUHAN)
-       ===================================================================== -->
-  <script id="admin-auth-config">
-    window.ADMIN_CONFIG = {
-      password: "maal2027",
-      defaultDeliveryUrl: "./delivery.html"
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            surface: "#FAF9F6",
+            primary: "#6E7A85",
+            secondary: "#263645",
+            "on-secondary": "#FFFFFF"
+          }
+        }
+      }
     };
   </script>
 </head>
-<body class="bg-surface text-on-surface font-body antialiased">
-  <div id="top" class="relative min-h-[884px] w-full overflow-hidden bg-gradient-to-br from-surface via-primary/15 to-primary/30 flex flex-col items-center" data-stitch-vh="min-h-[884px]===min-h-screen">
-    <div class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-primary/25 blur-3xl" aria-hidden="true"></div>
-    <div class="pointer-events-none absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-primary/20 blur-3xl" aria-hidden="true"></div>
-    <div class="pointer-events-none absolute bottom-12 -left-20 w-72 h-72 rounded-full bg-secondary/15 blur-3xl" aria-hidden="true"></div>
-
-    <header class="relative z-10 w-full flex flex-col items-center text-center">
-      <div class="w-full bg-primary flex items-center justify-center h-40 overflow-hidden">
-        <span class="font-display text-display-lg-mobile text-on-primary tracking-wide">Ma&#39;al Pictures</span>
+<body class="min-h-screen bg-surface text-secondary antialiased">
+  <main class="mx-auto max-w-3xl px-4 py-8">
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest text-primary">Ma'al Pictures</p>
+        <h1 class="text-2xl font-bold text-secondary">Panel Admin Pengiriman Link Klien</h1>
       </div>
-      <div class="w-full bg-secondary py-gutter-sm px-page-margin text-center">
-        <h1 class="font-headline text-headline-md text-on-secondary text-balance" data-design-text-token="headline-md">
-          Ma&#39;al Pictures
-        </h1>
-      </div>
+      <a id="open-preview-btn" href="delivery.html" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-secondary/25 bg-white px-4 py-2 text-xs font-semibold text-secondary hover:bg-secondary hover:text-white transition">Buka Preview Klien</a>
+    </div>
 
-      <div class="w-full max-w-md px-page-margin pt-gutter-lg flex flex-col items-center gap-gutter-md">
-        <p class="font-body text-body-md text-on-surface-variant text-pretty max-w-xs" data-design-text-token="body-md">
-          Panel Admin Pengiriman Foto Klien
-        </p>
+    <div class="space-y-6">
+      <section class="rounded-2xl border border-primary/20 bg-white p-6 shadow-sm">
+        <h2 class="text-base font-semibold text-secondary mb-4">1. Data Sesi &amp; Tanggal Kirim Otomatis</h2>
 
-        <div class="flex items-center gap-gutter-sm">
-          <span id="auth-status-badge" role="status" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface/75 backdrop-blur-md text-secondary border border-primary/30 shadow-sm font-label text-label-sm">
-            <span aria-hidden="true" class="inline-block w-2 h-2 rounded-full bg-primary"></span>
-            <span id="auth-status-text" data-design-text-token="label-sm">Terkunci · Login Admin</span>
-          </span>
-        </div>
-      </div>
-    </header>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="flex flex-col gap-1">
+            <span class="text-xs font-medium text-primary">Nama Klien / Pasangan</span>
+            <input id="inp-client" type="text" value="Junai &amp; Anggi" class="rounded-xl border border-primary/25 bg-surface px-3.5 py-2.5 text-sm text-secondary focus:border-secondary focus:outline-none" />
+          </label>
 
-    <main class="relative z-10 w-full max-w-md flex flex-col gap-section px-page-margin py-gutter-xl">
+          <label class="flex flex-col gap-1">
+            <span class="text-xs font-medium text-primary">Judul Acara</span>
+            <input id="inp-event" type="text" value="Intimate Wedding &amp; Resepsi" class="rounded-xl border border-primary/25 bg-surface px-3.5 py-2.5 text-sm text-secondary focus:border-secondary focus:outline-none" />
+          </label>
 
-      <section id="login-section" aria-labelledby="login-heading" class="flex flex-col gap-gutter-md">
-        <article class="w-full bg-surface/75 backdrop-blur-md border border-primary/25 shadow-sm rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
-          <header class="flex flex-col items-center text-center gap-gutter-sm">
-            <div class="w-12 h-12 rounded-full bg-primary/15 border border-primary/25 flex items-center justify-center text-secondary">
-              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lock</span>
+          <label class="flex flex-col gap-1 sm:col-span-2">
+            <span class="text-xs font-medium text-primary">Jenis Layanan / Paket</span>
+            <input id="inp-pkg" type="text" value="Bridal Package — Ma'al Intimate Union" class="rounded-xl border border-primary/25 bg-surface px-3.5 py-2.5 text-sm text-secondary focus:border-secondary focus:outline-none" />
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span class="text-xs font-medium text-primary">Tanggal Sesi (Acara)</span>
+            <input id="inp-date" type="text" value="22 Desember 2026" placeholder="Contoh: 22 Desember 2026" class="rounded-xl border border-primary/25 bg-surface px-3.5 py-2.5 text-sm text-secondary focus:border-secondary focus:outline-none" />
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-medium text-primary">Tanggal Kirim (Otomatis +30 Hari)</span>
+              <span id="auto-deadline-badge" class="rounded-full bg-secondary/10 px-2 py-0.5 font-mono text-[11px] text-secondary">Batas: 27 Januari 2027</span>
             </div>
-            <h2 id="login-heading" class="font-headline text-headline-md text-secondary" data-design-text-token="headline-md">
-              Masuk Mode Admin
-            </h2>
-            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
-              Masukkan kata sandi admin untuk mengubah informasi sesi klien dan tautan hasil foto.
-            </p>
-          </header>
+            <input id="inp-send-date" type="text" value="28 Desember 2026" placeholder="Contoh: 28 Desember 2026 atau 2026-12-28" class="rounded-xl border border-primary/25 bg-surface px-3.5 py-2.5 text-sm text-secondary focus:border-secondary focus:outline-none" />
+          </label>
 
-          <form id="admin-login-form" class="flex flex-col gap-gutter-md">
-            <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Password Admin</span>
-              <div class="relative flex items-center">
-                <input id="admin-password-input" type="password" required autocomplete="current-password" placeholder="Masukkan password admin" class="w-full rounded-md border border-primary/30 bg-surface pr-10 pl-gutter-md py-gutter-sm font-body text-body-md text-secondary placeholder:text-primary/60 focus:border-secondary focus:ring-secondary">
-                <button id="toggle-pw-btn" type="button" aria-label="Tampilkan password" class="absolute right-2 p-1 text-secondary hover:text-primary">
-                  <span id="toggle-pw-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
-                </button>
-              </div>
-            </label>
+          <label class="flex flex-col gap-1 sm:col-span-2">
+            <span class="text-xs font-medium text-primary">Pilih Bulan Kirim</span>
+            <select id="sel-send-month" class="rounded-xl border border-primary/25 bg-surface px-3.5 py-2.5 text-sm text-secondary focus:border-secondary focus:outline-none"></select>
+          </label>
 
-            <p id="login-error" hidden class="font-body text-body-sm text-error bg-primary/10 border border-primary/25 rounded-md px-gutter-md py-gutter-xs" role="alert">
-              Password salah. Silakan coba lagi.
-            </p>
+          <label class="flex flex-col gap-1">
+            <span class="text-xs font-medium text-primary">Badge Status</span>
+            <input id="inp-badge" type="text" value="Galeri Siap Diunduh" class="rounded-xl border border-primary/25 bg-surface px-3.5 py-2.5 text-sm text-secondary focus:border-secondary focus:outline-none" />
+          </label>
 
-            <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-secondary text-on-secondary font-label text-label-lg hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
-              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">login</span>
-              <span data-design-text-token="label-lg">Masuk ke Panel Admin</span>
-            </button>
-          </form>
-        </article>
+          <label class="flex flex-col gap-1">
+            <span class="text-xs font-medium text-primary">Status File</span>
+            <input id="inp-status" type="text" value="Siap Diunduh • Resolusi Penuh" class="rounded-xl border border-primary/25 bg-surface px-3.5 py-2.5 text-sm text-secondary focus:border-secondary focus:outline-none" />
+          </label>
+
+          <label class="flex flex-col gap-1 sm:col-span-2">
+            <span class="text-xs font-medium text-primary">Catatan untuk Klien (Batas Waktu Otomatis Tersinkron)</span>
+            <textarea id="inp-note" rows="3" class="rounded-xl border border-primary/25 bg-surface px-3.5 py-2.5 text-sm text-secondary focus:border-secondary focus:outline-none">Terima kasih sudah mempercayakan momen bahagianya kepada Ma'al Pictures. Silakan unduh seluruh file sebelum 27 Januari 2027 (masa aktif tautan 30 hari).</textarea>
+          </label>
+        </div>
       </section>
 
-      <div id="admin-dashboard" hidden class="flex flex-col gap-section">
-
-        <div class="flex items-center justify-between bg-surface/75 backdrop-blur-md border border-primary/25 shadow-sm rounded-md px-gutter-md py-gutter-sm">
-          <div class="flex items-center gap-gutter-xs">
-            <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">verified_user</span>
-            <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Akses Admin Aktif</span>
-          </div>
-          <button id="logout-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-primary/15 text-secondary font-label text-label-sm hover:bg-secondary hover:text-on-secondary transition-colors">
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">logout</span>
-            <span data-design-text-token="label-sm">Keluar</span>
-          </button>
+      <section class="rounded-2xl border border-primary/20 bg-white p-6 shadow-sm">
+        <h2 class="text-base font-semibold text-secondary mb-4">2. Tautan File &amp; Google Sheets</h2>
+        <div class="grid gap-4">
+          <label class="flex flex-col gap-1">
+            <span class="text-xs font-medium text-primary">Link Download Semua Foto (ZIP / Drive)</span>
+            <input id="inp-zip" type="url" value="https://drive.google.com" class="rounded-xl border border-primary/25 bg-surface px-3.5 py-2.5 text-sm text-secondary focus:border-secondary focus:outline-none" />
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-xs font-medium text-primary">Link Folder / Galeri Lengkap</span>
+            <input id="inp-folder" type="url" value="https://drive.google.com" class="rounded-xl border border-primary/25 bg-surface px-3.5 py-2.5 text-sm text-secondary focus:border-secondary focus:outline-none" />
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-xs font-medium text-primary">Link Pilihan Foto untuk Dicetak</span>
+            <input id="inp-print" type="url" value="https://drive.google.com" class="rounded-xl border border-primary/25 bg-surface px-3.5 py-2.5 text-sm text-secondary focus:border-secondary focus:outline-none" />
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-xs font-medium text-primary">Base URL Halaman Klien</span>
+            <input id="inp-base-url" type="text" value="delivery.html" class="rounded-xl border border-primary/25 bg-surface px-3.5 py-2.5 text-sm text-secondary focus:border-secondary focus:outline-none" />
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-xs font-medium text-primary">URL Web App Google Apps Script (/exec)</span>
+            <input id="inp-gs-url" type="url" value="https://script.google.com/macros/s/AKfycbxMkmSpo-pQibiuTNi042W_IPIqpfI1N8lLJCjJKQXhMIAF3PK3mgqLpPCLVB43eRG-kw/exec" class="rounded-xl border border-primary/25 bg-surface px-3.5 py-2.5 font-mono text-xs text-secondary focus:border-secondary focus:outline-none" />
+          </label>
         </div>
 
-        <section aria-labelledby="session-editor-heading" class="flex flex-col gap-gutter-md">
-          <div class="flex items-center justify-between">
-            <h2 id="session-editor-heading" class="font-headline text-headline-md text-secondary" data-design-text-token="headline-md">
-1. Informasi Sesi Klien
-            </h2>
-            <span class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-full bg-secondary text-on-secondary border border-secondary font-label text-label-sm">
-              <span data-design-text-token="label-sm">Data Klien</span>
-            </span>
-          </div>
-
-          <div class="bg-surface/75 backdrop-blur-md border border-primary/25 shadow-sm rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
-            <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Nama Klien / Pasangan</span>
-              <input id="inp-client" type="text" value="Rizky &amp; Aulia" placeholder="Contoh: Rizky &amp; Aulia" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-secondary focus:border-secondary focus:ring-secondary">
-            </label>
-
-            <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Judul Acara</span>
-              <input id="inp-event" type="text" value="Intimate Wedding &amp; Resepsi" placeholder="Contoh: Wisuda / Akad &amp; Resepsi" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-secondary focus:border-secondary focus:ring-secondary">
-            </label>
-
-            <div class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Jenis Layanan / Paket</span>
-              <div class="flex flex-wrap gap-gutter-xs mb-1">
-                <button type="button" class="pkg-preset px-gutter-sm py-gutter-xs rounded-full bg-primary/15 text-secondary font-label text-label-sm hover:bg-secondary hover:text-on-secondary transition-colors" data-pkg="Bridal Package — Ma&#39;al Intimate Union">Wedding</button>
-                <button type="button" class="pkg-preset px-gutter-sm py-gutter-xs rounded-full bg-primary/15 text-secondary font-label text-label-sm hover:bg-secondary hover:text-on-secondary transition-colors" data-pkg="Paket Wisuda &amp; Keluarga">Wisuda</button>
-                <button type="button" class="pkg-preset px-gutter-sm py-gutter-xs rounded-full bg-primary/15 text-secondary font-label text-label-sm hover:bg-secondary hover:text-on-secondary transition-colors" data-pkg="Paket Lamaran / Engagement">Engagement</button>
-                <button type="button" class="pkg-preset px-gutter-sm py-gutter-xs rounded-full bg-primary/15 text-secondary font-label text-label-sm hover:bg-secondary hover:text-on-secondary transition-colors" data-pkg="Dokumentasi Event &amp; Potret">Event</button>
-              </div>
-              <input id="inp-pkg" type="text" value="Bridal Package — Ma&#39;al Intimate Union" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-secondary focus:border-secondary focus:ring-secondary">
-            </div>
-
-            <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Tanggal Sesi</span>
-              <input id="inp-date" type="text" value="22 Desember 2026" placeholder="Contoh: 22 Desember 2026" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-secondary focus:border-secondary focus:ring-secondary">
-            </label>
-
-            <div class="grid grid-cols-2 gap-gutter-sm">
-              <label class="flex flex-col gap-gutter-xs">
-                <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Badge Status</span>
-                <input id="inp-badge" type="text" value="Galeri Siap Diunduh" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-sm py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
-              </label>
-              <label class="flex flex-col gap-gutter-xs">
-                <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Status File</span>
-                <input id="inp-status" type="text" value="Siap Diunduh • Resolusi Penuh" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-sm py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
-              </label>
-            </div>
-
-            <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Catatan untuk Klien (Masa Aktif Link)</span>
-              <textarea id="inp-note" rows="3" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">Terima kasih sudah mempercayakan momen bahagianya kepada Ma&#39;al Pictures. Silakan unduh seluruh file sebelum 30 Januari 2027 (masa aktif tautan 30 hari).</textarea>
-            </label>
-          </div>
-        </section>
-
-        <section aria-labelledby="links-editor-heading" class="flex flex-col gap-gutter-md">
-          <div class="flex items-center justify-between">
-            <h2 id="links-editor-heading" class="font-headline text-headline-md text-secondary" data-design-text-token="headline-md">
-2. Link Hasil Foto
-            </h2>
-            <span class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-full bg-secondary text-on-secondary border border-secondary font-label text-label-sm">
-              <span data-design-text-token="label-sm">Tautan Unduh</span>
-            </span>
-          </div>
-
-          <div class="bg-surface/75 backdrop-blur-md border border-primary/25 shadow-sm rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
-            <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Link Download Semua Foto (ZIP / Drive)</span>
-              <input id="inp-zip" type="url" value="https://drive.google.com/drive/folders/contoh-download-zip-maal" placeholder="https://drive.google.com/..." class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
-            </label>
-
-            <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Link Folder / Galeri Lengkap (Opsional)</span>
-              <input id="inp-folder" type="url" value="https://drive.google.com/drive/folders/contoh-galeri-lengkap-maal" placeholder="Kosongkan jika tidak ada folder terpisah" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
-            </label>
-
-            <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Link Pilihan Foto untuk Dicetak (Opsional)</span>
-              <input id="inp-print" type="url" value="https://drive.google.com/drive/folders/contoh-pilih-foto-cetak-maal" placeholder="Kosongkan jika tidak ada link pilihan cetak" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
-            </label>
-
-            <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">URL Apps Script Google Sheets (Opsional, untuk link pendek ?id=...)</span>
-              <input id="inp-gs-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-mono text-mono-sm text-secondary focus:border-secondary focus:ring-secondary">
-            </label>
-
-            <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">URL Halaman Pengiriman Klien (Vercel / GitHub)</span>
-              <input id="inp-base-url" type="text" value="https://maalgallery.vercel.app/delivery.html" placeholder="https://domain-anda.vercel.app/delivery.html" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-mono text-mono-sm text-secondary focus:border-secondary focus:ring-secondary">
-            </label>
-
-            <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Nomor WhatsApp Klien (Opsional, untuk kirim langsung)</span>
-              <input id="inp-client-wa" type="tel" placeholder="Contoh: 085828342928" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
-            </label>
-          </div>
-        </section>
-
-        <section aria-labelledby="gallery-editor-heading" class="flex flex-col gap-gutter-md">
-          <div class="flex items-center justify-between">
-            <h2 id="gallery-editor-heading" class="font-headline text-headline-md text-secondary" data-design-text-token="headline-md">
-3. Preview Galeri Foto
-            </h2>
-            <span class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-full bg-secondary text-on-secondary border border-secondary font-label text-label-sm">
-              <span data-design-text-token="label-sm">Opsional</span>
-            </span>
-          </div>
-
-          <div class="bg-surface/75 backdrop-blur-md border border-primary/25 shadow-sm rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
-            <label class="flex items-center justify-between gap-gutter-md cursor-pointer">
-              <span class="font-title text-title-md text-secondary" data-design-text-token="title-md">Tampilkan Preview Galeri</span>
-              <input id="inp-show-preview" type="checkbox" checked class="w-5 h-5 rounded border-primary/40 text-secondary focus:ring-secondary">
-            </label>
-
-            <div id="photo-rows-container" class="flex flex-col gap-gutter-sm"></div>
-
-            <button id="add-photo-row-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-primary/15 text-secondary border border-primary/25 font-label text-label-sm hover:bg-secondary hover:text-on-secondary transition-colors">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_photo_alternate</span>
-              <span data-design-text-token="label-sm">Tambah Foto Preview</span>
-            </button>
-          </div>
-        </section>
-
-        <section aria-labelledby="output-heading" class="flex flex-col gap-gutter-md">
-          <div class="flex items-center justify-between">
-            <h2 id="output-heading" class="font-headline text-headline-md text-secondary" data-design-text-token="headline-md">
-4. Simpan &amp; Kirim Link
-            </h2>
-            <span class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-full bg-secondary text-on-secondary border border-secondary font-label text-label-sm">
-              <span data-design-text-token="label-sm">Siap Kirim</span>
-            </span>
-          </div>
-
-          <div class="bg-surface/75 backdrop-blur-md border border-primary/25 shadow-sm rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
-            <div class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Pratinjau Link Klien</span>
-              <textarea id="generated-link-box" readonly rows="3" class="w-full rounded-md border border-primary/25 bg-primary/10 px-gutter-md py-gutter-sm font-mono text-mono-sm text-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"></textarea>
-            </div>
-
-            <div class="flex flex-col gap-gutter-xs">
-              <div class="flex items-center justify-between gap-gutter-xs">
-                <label for="wa-message-draft" class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Cek &amp; Edit Pesan WhatsApp Sebelum Kirim</label>
-                <button id="reset-wa-draft-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary/15 text-secondary font-label text-label-sm hover:bg-secondary hover:text-on-secondary transition-colors">
-                  <span data-design-text-token="label-sm">Reset Otomatis</span>
-                </button>
-              </div>
-              <textarea id="wa-message-draft" rows="7" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary" placeholder="Pesan WhatsApp akan tampil di sini dan bisa diedit bebas sebelum dikirim..."></textarea>
-            </div>
-
-            <button id="save-apply-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-secondary text-on-secondary font-label text-label-lg hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
-              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
-              <span id="save-apply-label" data-design-text-token="label-lg">Simpan &amp; Salin Link Klien</span>
-            </button>
-            <p id="gs-sync-status" hidden class="font-body text-body-sm text-secondary bg-primary/10 border border-primary/25 rounded-md px-gutter-md py-gutter-xs" role="status"></p>
-
-            <div class="grid grid-cols-2 gap-gutter-sm">
-              <a id="preview-client-btn" href="./delivery.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-surface/85 text-secondary border border-primary/30 font-label text-label-sm hover:border-primary hover:bg-surface transition-colors">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
-                <span data-design-text-token="label-sm">Buka Halaman</span>
-              </a>
-
-              <a id="send-wa-btn" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-primary/15 text-secondary border border-primary/25 font-label text-label-sm hover:bg-secondary hover:text-on-secondary transition-colors">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
-                <span data-design-text-token="label-sm">Kirim WhatsApp</span>
-              </a>
-            </div>
-          </div>
-        </section>
-
-      </div>
-
-      <footer class="flex flex-col items-center text-center gap-gutter-xs pb-gutter-xl">
-        <p class="font-body text-body-sm text-secondary" data-design-text-token="body-sm">
-          Ma&#39;al Pictures · Balangan, Kalimantan Selatan
-        </p>
-      </footer>
-
-    </main>
-  </div>
-
-  <script>
-    (function () {
-      document.addEventListener('wheel', function (e) {
-        if (e.ctrlKey) e.preventDefault();
-      }, { passive: false });
-      document.addEventListener('keydown', function (e) {
-        if ((e.ctrlKey || e.metaKey) && (e.key === '+' || e.key === '-' || e.key === '=' || e.key === '0')) {
-          e.preventDefault();
-        }
-      });
-      document.addEventListener('touchstart', function (e) {
-        if (e.touches && e.touches.length > 1) e.preventDefault();
-      }, { passive: false });
-      document.addEventListener('gesturestart', function (e) {
-        e.preventDefault();
-      });
-
-      var authCfg = window.ADMIN_CONFIG || { password: "maal2027", defaultDeliveryUrl: 'https://maalgallery.vercel.app/delivery.html' };
-      var SESSION_KEY = 'maal_admin_authed';
-
-      var loginSection = document.getElementById('login-section');
-      var dashboard = document.getElementById('admin-dashboard');
-      var statusText = document.getElementById('auth-status-text');
-      var pwInput = document.getElementById('admin-password-input');
-      var loginError = document.getElementById('login-error');
-
-      function setAuthenticated(authed) {
-        if (authed) {
-          loginSection.hidden = true;
-          dashboard.hidden = false;
-          statusText.textContent = 'Admin Terverifikasi';
-          sessionStorage.setItem(SESSION_KEY, '1');
-          updateGeneratedLink();
-        } else {
-          loginSection.hidden = false;
-          dashboard.hidden = true;
-          statusText.textContent = 'Terkunci · Login Admin';
-          sessionStorage.removeItem(SESSION_KEY);
-        }
-      }
-
-      document.getElementById('toggle-pw-btn').addEventListener('click', function () {
-        var isPw = pwInput.type === 'password';
-        pwInput.type = isPw ? 'text' : 'password';
-        document.getElementById('toggle-pw-icon').textContent = isPw ? 'visibility_off' : 'visibility';
-      });
-
-      document.getElementById('admin-login-form').addEventListener('submit', function (e) {
-        e.preventDefault();
-        if (pwInput.value === authCfg.password) {
-          loginError.hidden = true;
-          pwInput.value = '';
-          setAuthenticated(true);
-        } else {
-          loginError.hidden = false;
-          pwInput.focus();
-        }
-      });
-
-      document.getElementById('logout-btn').addEventListener('click', function () {
-        setAuthenticated(false);
-      });
-
-      document.querySelectorAll('.pkg-preset').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          document.getElementById('inp-pkg').value = btn.getAttribute('data-pkg');
-          updateGeneratedLink();
-        });
-      });
-
-      var photoRowsContainer = document.getElementById('photo-rows-container');
-      var showPreviewEl = document.getElementById('inp-show-preview');
-      var defaultPhotos = [];
-
-      function addPhotoRow(photo) {
-        var row = document.createElement('div');
-        row.className = 'photo-row bg-primary/10 border border-primary/20 rounded-md p-gutter-sm flex flex-col gap-gutter-xs';
-        row.innerHTML =
-          '<div class="flex items-center justify-between gap-gutter-xs">' +
-            '<input type="text" class="photo-title flex-1 rounded-md border border-primary/30 bg-surface px-gutter-sm py-gutter-xs font-body text-body-sm text-secondary" placeholder="Judul foto" value="' + (photo && photo.title ? photo.title.replace(/"/g, '&quot;') : '') + '">' +
-            '<button type="button" aria-label="Hapus foto" class="remove-photo-btn w-7 h-7 rounded-md bg-surface text-secondary border border-primary/25 flex items-center justify-center hover:bg-secondary hover:text-on-secondary shrink-0">' +
-              '<span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span>' +
-            '</button>' +
-          '</div>' +
-          '<input type="url" class="photo-src w-full rounded-md border border-primary/30 bg-surface px-gutter-sm py-gutter-xs font-mono text-mono-sm text-secondary" placeholder="URL Foto (https://...)" value="' + (photo && photo.src ? photo.src.replace(/"/g, '&quot;') : '') + '">';
-
-        row.querySelector('.remove-photo-btn').addEventListener('click', function () {
-          row.remove();
-          updateGeneratedLink();
-        });
-        row.querySelector('.photo-title').addEventListener('input', updateGeneratedLink);
-        row.querySelector('.photo-src').addEventListener('input', updateGeneratedLink);
-        photoRowsContainer.appendChild(row);
-      }
-
-      defaultPhotos.forEach(addPhotoRow);
-      document.getElementById('add-photo-row-btn').addEventListener('click', function () {
-        addPhotoRow({ title: 'Foto Pilihan', src: '' });
-        updateGeneratedLink();
-      });
-      showPreviewEl.addEventListener('change', function () {
-        photoRowsContainer.hidden = !showPreviewEl.checked;
-        document.getElementById('add-photo-row-btn').hidden = !showPreviewEl.checked;
-        updateGeneratedLink();
-      });
-
-      function collectPayload() {
-        var photos = [];
-        if (showPreviewEl.checked) {
-          photoRowsContainer.querySelectorAll('.photo-row').forEach(function (row) {
-            var src = row.querySelector('.photo-src').value.trim();
-            var title = row.querySelector('.photo-title').value.trim();
-            if (src) photos.push({ src: src, title: title || 'Foto Pilihan', downloadUrl: src });
-          });
-        }
-        return {
-          clientName: document.getElementById('inp-client').value.trim(),
-          eventTitle: document.getElementById('inp-event').value.trim(),
-          packageName: document.getElementById('inp-pkg').value.trim(),
-          sessionDate: document.getElementById('inp-date').value.trim(),
-          statusBadge: document.getElementById('inp-badge').value.trim(),
-          fileStatus: document.getElementById('inp-status').value.trim(),
-          adminNote: document.getElementById('inp-note').value.trim(),
-          downloadAllUrl: document.getElementById('inp-zip').value.trim(),
-          folderUrl: document.getElementById('inp-folder').value.trim(),
-          printSelectionUrl: document.getElementById('inp-print').value.trim(),
-          showPreview: showPreviewEl.checked,
-          photos: photos
-        };
-      }
-
-      var inputIds = ['inp-client', 'inp-event', 'inp-pkg', 'inp-date', 'inp-badge', 'inp-status', 'inp-note', 'inp-zip', 'inp-folder', 'inp-print', 'inp-base-url', 'inp-client-wa'];
-      function buildWaMessageText(data, finalUrl) {
-        var client = (data.clientName || '').trim();
-        var eventName = (data.eventTitle || 'sesi').trim();
-        var msg =
-          'Halo Kak ' + client + ', hasil foto ' + eventName + ' dari Ma\'al Pictures sudah siap diunduh!\n\n' +
-          'Terima kasih sudah mempercayakan momen bahagianya kepada Ma\'al Pictures. Silakan unduh seluruh file sebelum 25 Januari 2027 (masa aktif tautan 30 hari).';
-        if (finalUrl) {
-          msg += '\n\nSilakan akses melalui tautan di bawah ini:\n' + finalUrl;
-        }
-        return msg;
-      }
-
-      function syncWaDraftAndHref(data, finalUrl, forceDraftSync) {
-        var draftEl = document.getElementById('wa-message-draft');
-        var waRaw = document.getElementById('inp-client-wa').value.replace(/[^0-9]/g, '');
-        if (waRaw.startsWith('0')) waRaw = '62' + waRaw.slice(1);
-
-        var computedMsg = buildWaMessageText(data, finalUrl);
-        if (draftEl) {
-          if (forceDraftSync || draftEl.dataset.manualEdited !== '1') {
-            draftEl.value = computedMsg;
-            draftEl.dataset.lastAutoValue = computedMsg;
-          }
-        }
-
-        var msgToSend = draftEl ? draftEl.value : computedMsg;
-        var baseWaUrl = waRaw ? ('https://wa.me/' + waRaw) : 'https://wa.me/';
-        document.getElementById('send-wa-btn').href = baseWaUrl + '?text=' + encodeURIComponent(msgToSend);
-      }
-
-      function updateGeneratedLink(forceDraftSync) {
-        var base = document.getElementById('inp-base-url').value.trim() || authCfg.defaultDeliveryUrl;
-        var baseDirUrl = window.location.href.replace(/\/admin\.html(?:\?.*)?$/i, '/');
-        var resolved;
-        try {
-          resolved = new URL(base, baseDirUrl);
-        } catch (err) {
-          resolved = new URL(authCfg.defaultDeliveryUrl, baseDirUrl);
-        }
-
-        Array.from(resolved.searchParams.keys()).forEach(function (k) {
-          resolved.searchParams.delete(k);
-        });
-
-        var data = collectPayload();
-        if (data.clientName) resolved.searchParams.set('client', data.clientName);
-        if (data.eventTitle) resolved.searchParams.set('event', data.eventTitle);
-        if (data.packageName) resolved.searchParams.set('pkg', data.packageName);
-        if (data.sessionDate) resolved.searchParams.set('date', data.sessionDate);
-        if (data.statusBadge) resolved.searchParams.set('badge', data.statusBadge);
-        if (data.fileStatus) resolved.searchParams.set('status', data.fileStatus);
-        if (data.adminNote) resolved.searchParams.set('note', data.adminNote);
-        if (data.downloadAllUrl) resolved.searchParams.set('zip', data.downloadAllUrl);
-        if (data.folderUrl) resolved.searchParams.set('folder', data.folderUrl);
-        if (data.printSelectionUrl) resolved.searchParams.set('print', data.printSelectionUrl);
-        if (!data.showPreview) {
-          resolved.searchParams.set('showPreview', '0');
-        } else if (data.photos.length) {
-          resolved.searchParams.set('photos', JSON.stringify(data.photos));
-        }
-
-        var finalUrl = resolved.toString();
-        document.getElementById('generated-link-box').value = finalUrl;
-        document.getElementById('preview-client-btn').href = finalUrl;
-
-        syncWaDraftAndHref(data, finalUrl, Boolean(forceDraftSync));
-      }
-
-      var waDraftEl = document.getElementById('wa-message-draft');
-      if (waDraftEl) {
-        waDraftEl.addEventListener('input', function () {
-          waDraftEl.dataset.manualEdited = '1';
-          var waRaw = document.getElementById('inp-client-wa').value.replace(/[^0-9]/g, '');
-          if (waRaw.startsWith('0')) waRaw = '62' + waRaw.slice(1);
-          var baseWaUrl = waRaw ? ('https://wa.me/' + waRaw) : 'https://wa.me/';
-          document.getElementById('send-wa-btn').href = baseWaUrl + '?text=' + encodeURIComponent(waDraftEl.value);
-        });
-      }
-
-      var resetWaBtn = document.getElementById('reset-wa-draft-btn');
-      if (resetWaBtn && waDraftEl) {
-        resetWaBtn.addEventListener('click', function () {
-          waDraftEl.dataset.manualEdited = '0';
-          updateGeneratedLink(true);
-        });
-      }
-
-      inputIds.forEach(function (id) {
-        var el = document.getElementById(id);
-        if (el) {
-          el.addEventListener('input', function () {
-            updateGeneratedLink(false);
-          });
-        }
-      });
-
-
-      // =====================================================================
-      // INTEGRASI GOOGLE SHEETS (OPSIONAL VIA APPS SCRIPT WEB APP)
-      // Jika URL Apps Script diisi, data akan dibaca/disimpan ke Google Sheet
-      // dengan ID unik (?id=...) dan otomatis fallback ke parameter URL / lokal.
-      // =====================================================================
-      var MAAL_GS_DEFAULT_URL = "https://script.google.com/macros/s/AKfycbxMkmSpo-pQibiuTNi042W_IPIqpfI1N8lLJCjJKQXhMIAF3PK3mgqLpPCLVB43eRG-kw/exec";
-
-      function getSheetsWebAppUrl() {
-        var fromCfg = (window.CLIENT_DELIVERY_CONFIG && window.CLIENT_DELIVERY_CONFIG.googleSheetsUrl) ||
-                      (window.ADMIN_CONFIG && window.ADMIN_CONFIG.googleSheetsUrl) || "";
-        var fromStorage = "";
-        try {
-          fromStorage = localStorage.getItem("maal_gs_webapp_url") || "";
-        } catch (e) {}
-        return (fromStorage || fromCfg || MAAL_GS_DEFAULT_URL || "").trim();
-      }
-
-      function setSheetsWebAppUrl(url) {
-        try {
-          if (url && url.trim()) {
-            localStorage.setItem("maal_gs_webapp_url", url.trim());
-          } else {
-            localStorage.removeItem("maal_gs_webapp_url");
-          }
-        } catch (e) {}
-      }
-
-      function makeSessionId(data) {
-        var base = (data && (data.clientName || data.eventTitle)) || "maal";
-        var slug = String(base)
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, "-")
-          .replace(/^-+|-+$/g, "")
-          .slice(0, 28) || "maal";
-        var suffix = Math.random().toString(36).slice(2, 6);
-        return slug + "-" + suffix;
-      }
-
-      var gsInputEl = document.getElementById("inp-gs-url");
-      if (gsInputEl) {
-        gsInputEl.value = getSheetsWebAppUrl();
-        gsInputEl.addEventListener("input", function () {
-          setSheetsWebAppUrl(gsInputEl.value);
-          updateGeneratedLink(false);
-        });
-      }
-
-      var activeShortSessionId = "";
-      var activeSessionKey = "";
-      var gsStatusEl = document.getElementById("gs-sync-status");
-
-      function showGsStatus(msg) {
-        if (!gsStatusEl) return;
-        gsStatusEl.hidden = false;
-        gsStatusEl.textContent = msg;
-      }
-
-      function getCurrentSessionKey(data) {
-        return ((data.clientName || "") + "::" + (data.eventTitle || "")).trim().toLowerCase();
-      }
-
-      function buildShortDeliveryUrl(sessionId) {
-        var base = document.getElementById("inp-base-url").value.trim() || authCfg.defaultDeliveryUrl;
-        var baseDirUrl = window.location.href.replace(/\/admin\.html(?:\?.*)?$/i, "/");
-        var resolved;
-        try {
-          resolved = /^https?:\/\//i.test(base) ? new URL(base) : new URL(base, baseDirUrl);
-        } catch (err) {
-          resolved = new URL(authCfg.defaultDeliveryUrl);
-        }
-        Array.from(resolved.searchParams.keys()).forEach(function (k) {
-          resolved.searchParams.delete(k);
-        });
-        resolved.searchParams.set("id", sessionId);
-        return resolved.toString();
-      }
-
-      function sendViaHiddenForm(endpoint, bodyObj) {
-        return new Promise(function (resolve) {
-          try {
-            var iframeName = "maal_gs_frame_" + Date.now();
-            var iframe = document.createElement("iframe");
-            iframe.name = iframeName;
-            iframe.style.display = "none";
-            document.body.appendChild(iframe);
-
-            var form = document.createElement("form");
-            form.method = "POST";
-            form.action = endpoint;
-            form.target = iframeName;
-            form.style.display = "none";
-
-            var input = document.createElement("input");
-            input.type = "hidden";
-            input.name = "payload";
-            input.value = JSON.stringify(bodyObj);
-            form.appendChild(input);
-
-            document.body.appendChild(form);
-            form.submit();
-
-            setTimeout(function () {
-              try { form.remove(); } catch (e) {}
-              try { iframe.remove(); } catch (e) {}
-              resolve(true);
-            }, 1400);
-          } catch (e) {
-            resolve(false);
-          }
-        });
-      }
-
-      async function saveDeliveryToGoogleSheets(payload) {
-        var endpoint = ((gsInputEl && gsInputEl.value ? gsInputEl.value : "") || getSheetsWebAppUrl() || MAAL_GS_DEFAULT_URL).trim();
-        if (!endpoint) return null;
-        var currentKey = getCurrentSessionKey(payload);
-        if (!activeShortSessionId || currentKey !== activeSessionKey) {
-          activeShortSessionId = makeSessionId(payload);
-          activeSessionKey = currentKey;
-        }
-        var bodyObj = { data: Object.assign({}, payload, { id: activeShortSessionId }) };
-        var result = null;
-        try {
-          var res = await fetch(endpoint, {
-            method: "POST",
-            redirect: "follow",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(bodyObj)
-          });
-          result = await res.json();
-        } catch (postErr) {
-          await sendViaHiddenForm(endpoint, bodyObj);
-          return buildShortDeliveryUrl(activeShortSessionId);
-        }
-        if (!result || !result.ok) {
-          throw new Error((result && result.error) || "Gagal menyimpan ke Google Sheets");
-        }
-        if (result.id) activeShortSessionId = String(result.id);
-        return buildShortDeliveryUrl(activeShortSessionId);
-      }
-
-      document.getElementById('save-apply-btn').addEventListener('click', async function () {
-        var data = collectPayload();
-        try {
-          localStorage.setItem('maal_delivery_override', JSON.stringify(data));
-        } catch (e) {}
-        updateGeneratedLink();
-        var url = document.getElementById('generated-link-box').value;
-        var label = document.getElementById('save-apply-label');
-        var endpoint = ((gsInputEl && gsInputEl.value ? gsInputEl.value : "") || getSheetsWebAppUrl() || MAAL_GS_DEFAULT_URL).trim();
-
-        if (endpoint) {
-          label.textContent = 'Menyimpan ke Google Sheet...';
-          showGsStatus('Mengirim data ke Google Sheets...');
-          try {
-            var shortUrl = await saveDeliveryToGoogleSheets(data);
-            if (shortUrl) {
-              url = shortUrl;
-              document.getElementById('generated-link-box').value = shortUrl;
-              document.getElementById('preview-client-btn').href = shortUrl;
-              syncWaDraftAndHref(data, shortUrl, false);
-              showGsStatus('Terkirim ke Google Sheets (ID: ' + activeShortSessionId + ').');
-            }
-          } catch (err) {
-            showGsStatus('Gagal menyimpan ke Google Sheet: ' + (err && err.message ? err.message : 'Pastikan deployment Apps Script diatur ke Anyone & URL berakhiran /exec.'));
-          }
-        }
-
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(url);
-        }
-        label.textContent = 'Tersimpan & Link Disalin!';
-        setTimeout(function () {
-          label.textContent = 'Simpan & Salin Link Klien';
-        }, 2200);
-      });
-
-      if (sessionStorage.getItem(SESSION_KEY) === '1') {
-        setAuthenticated(true);
-      }
-    })();
-  </script>
-</body></html>
+        <div class="mt-5 flex flex-wrap items-center gap-3">
+          <button id="save-and-copy-btn" type="button" class="rounded-xl bg-secondary px-5 py-3 text-sm font-semibold text-white hover:opacity-95 transition">Simpan ke Sheets &amp; Salin Link Klien</button>
+          <button id="copy-only-btn" type="button" class="rounded-xl border border-secondary/25 bg-white px-4 py-3 text-sm font-semibold text-secondary hover:bg-surface transition">Salin Link Saja</button>
+        </div>
+
+        <div class="mt-4">
+          <label class="flex flex-col gap-1">
+            <span class="text-xs font-medium text-primary">Hasil Tautan Pendek Klien (?id=...)</span>
+            <input id="out-generated-url" type="text" readonly class="rounded-xl border border-primary/20 bg-surface px-3.5 py-2.5 font-mono text-xs text-secondary" />
+          </label>
+          <p id="status-msg" class="mt-2 text-xs text-primary"></p>
+        </div>
+      </section>
+
+      <section class="rounded-2xl border border-primary/20 bg-white p-6 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h2 class="text-base font-semibold text-secondary">3. Kirim ke WhatsApp Klien</h2>
+          <button id="reset-wa-btn" type="button" class="rounded-full bg-surface px-3 py-1 text-xs font-medium text-secondary border border-primary/20 hover:bg-primary/10 transition">Reset Draft WA</button>
+        </div>
+
+        <div class="space-y-4">
+          <label class="flex flex-col gap-1">
+            <span class="text-xs font-medium text-primary">Nomor WhatsApp Klien (Opsional)</span>
+            <input id="inp-client-wa" type="tel" placeholder="Contoh: 085828342928" class="rounded-xl border border-primary/25 bg-surface px-3.5 py-2.5 text-sm text-secondary focus:border-secondary focus:outline-none" />
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span class="text-xs font-medium text-primary">Pesan WhatsApp (Batas Waktu Otomatis Mengikuti Tanggal Kirim)</span>
+            <textarea id="wa-message-draft" rows="6" class="rounded-xl border border-primary/25 bg-surface px-3.5 py-2.5 text-sm text-secondary focus:border-secondary focus:outline-none"></textarea>
+          </label>
+
+          <a id="send-wa-btn" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center rounded-xl bg-secondary px-5 py-3 text-sm font-semibold text-white hover:opacity-95 transition">Kirim WhatsApp Sekarang</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="maal-date-utils.js"></script>
+  <script src="maal-admin.js"></script>
+</body>
+</html>
