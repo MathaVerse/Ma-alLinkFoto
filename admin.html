@@ -291,12 +291,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="bg-surface/75 backdrop-blur-md border border-primary/25 shadow-sm rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
             <label class="flex flex-col gap-gutter-xs">
               <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Nama Klien / Pasangan</span>
-              <input id="inp-client" type="text" value="Rizky &amp; Aulia" placeholder="Contoh: Rizky &amp; Aulia" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-secondary focus:border-secondary focus:ring-secondary">
+              <input id="inp-client" type="text" value="Rizky &amp; Aulia" placeholder="Isi nama klien" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-secondary focus:border-secondary focus:ring-secondary">
             </label>
 
             <label class="flex flex-col gap-gutter-xs">
               <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Judul Acara</span>
-              <input id="inp-event" type="text" value="Intimate Wedding &amp; Resepsi" placeholder="Contoh: Wisuda / Akad &amp; Resepsi" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-secondary focus:border-secondary focus:ring-secondary">
+              <input id="inp-event" type="text" value="Intimate Wedding &amp; Resepsi" placeholder="Isi judul acara" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-secondary focus:border-secondary focus:ring-secondary">
             </label>
 
             <div class="flex flex-col gap-gutter-xs">
@@ -312,7 +312,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <label class="flex flex-col gap-gutter-xs">
               <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Tanggal Sesi</span>
-              <input id="inp-date" type="text" value="01 Januari 2027" placeholder="Contoh: 01 Januari 2027" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-secondary focus:border-secondary focus:ring-secondary">
+              <input id="inp-date" type="text" value="01 Januari 2027" placeholder="Isi tanggal sesi (contoh: 01 Januari 2027)" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-secondary focus:border-secondary focus:ring-secondary">
             </label>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
@@ -321,7 +321,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Tanggal Kirim (+30 Hari)</span>
                   <span id="auto-deadline-badge" class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary/15 text-secondary font-mono text-[11px]">Batas: 31 Januari 2027</span>
                 </div>
-                <input id="inp-send-date" type="text" value="01 Januari 2027" placeholder="Contoh: 01 Januari 2027" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-secondary focus:border-secondary focus:ring-secondary">
+                <input id="inp-send-date" type="text" value="01 Januari 2027" placeholder="Isi tanggal kirim (contoh: 01 Januari 2027)" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-secondary focus:border-secondary focus:ring-secondary">
               </label>
 
               <label class="flex flex-col gap-gutter-xs">
@@ -361,17 +361,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="bg-surface/75 backdrop-blur-md border border-primary/25 shadow-sm rounded-lg p-gutter-lg flex flex-col gap-gutter-md overflow-hidden">
             <label class="flex flex-col gap-gutter-xs min-w-0">
               <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Link ZIP</span>
-              <input id="inp-zip" type="url" value="https://drive.google.com/drive/folders/contoh-download-zip-maal" placeholder="Tempel link ZIP / Drive" class="w-full min-w-0 rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
+              <input id="inp-zip" type="url" value="" placeholder="Isi link ZIP foto" class="w-full min-w-0 rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
             </label>
 
             <label class="flex flex-col gap-gutter-xs min-w-0">
               <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Link Galeri</span>
-              <input id="inp-folder" type="url" value="https://drive.google.com/drive/folders/contoh-galeri-lengkap-maal" placeholder="Tempel link folder Drive (opsional)" class="w-full min-w-0 rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
+              <input id="inp-folder" type="url" value="" placeholder="Isi link folder galeri" class="w-full min-w-0 rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
             </label>
 
             <label class="flex flex-col gap-gutter-xs min-w-0">
               <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Link Pilih Foto</span>
-              <input id="inp-print" type="url" value="https://maalpilih.vercel.app/?k=NQ&i=1P04P563rW20a4tuhkRxXxK4mdmbiiQBU" placeholder="Tempel link pilih foto (opsional)" class="w-full min-w-0 rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
+              <input id="inp-print" type="url" value="" placeholder="Isi link pilih foto cetak" class="w-full min-w-0 rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
             </label>
 
             <div class="flex flex-col gap-gutter-xs min-w-0">
@@ -382,12 +382,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <label class="flex flex-col gap-gutter-xs min-w-0">
               <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Halaman Klien</span>
-              <input id="inp-base-url" type="text" value="./delivery.html" placeholder="./delivery.html" class="w-full min-w-0 rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-mono text-mono-sm text-secondary focus:border-secondary focus:ring-secondary">
+              <input id="inp-base-url" type="text" value="./delivery.html" placeholder="Isi URL halaman klien" class="w-full min-w-0 rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-mono text-mono-sm text-secondary focus:border-secondary focus:ring-secondary">
             </label>
 
             <label class="flex flex-col gap-gutter-xs min-w-0">
               <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">WhatsApp Klien</span>
-              <input id="inp-client-wa" type="tel" placeholder="0858xxxxxxxx (opsional)" class="w-full min-w-0 rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
+              <input id="inp-client-wa" type="tel" placeholder="Isi nomor WA klien" class="w-full min-w-0 rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
             </label>
           </div>
         </section>
@@ -440,7 +440,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span data-design-text-token="label-sm">Reset Otomatis</span>
                 </button>
               </div>
-              <textarea id="wa-message-draft" rows="7" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary" placeholder="Pesan WhatsApp akan tampil di sini dan bisa diedit bebas sebelum dikirim..."></textarea>
+              <textarea id="wa-message-draft" rows="7" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary" placeholder="Isi pesan WhatsApp"></textarea>
             </div>
 
             <button id="save-apply-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-secondary text-on-secondary font-label text-label-lg hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
@@ -554,12 +554,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         row.className = 'photo-row bg-primary/10 border border-primary/20 rounded-md p-gutter-sm flex flex-col gap-gutter-xs';
         row.innerHTML =
           '<div class="flex items-center justify-between gap-gutter-xs">' +
-            '<input type="text" class="photo-title flex-1 rounded-md border border-primary/30 bg-surface px-gutter-sm py-gutter-xs font-body text-body-sm text-secondary" placeholder="Judul foto" value="' + (photo && photo.title ? photo.title.replace(/"/g, '&quot;') : '') + '">' +
+            '<input type="text" class="photo-title flex-1 rounded-md border border-primary/30 bg-surface px-gutter-sm py-gutter-xs font-body text-body-sm text-secondary" placeholder="Isi judul foto" value="' + (photo && photo.title ? photo.title.replace(/"/g, '&quot;') : '') + '">' +
             '<button type="button" aria-label="Hapus foto" class="remove-photo-btn w-7 h-7 rounded-md bg-surface text-secondary border border-primary/25 flex items-center justify-center hover:bg-secondary hover:text-on-secondary shrink-0">' +
               '<span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span>' +
             '</button>' +
           '</div>' +
-          '<input type="url" class="photo-src w-full rounded-md border border-primary/30 bg-surface px-gutter-sm py-gutter-xs font-mono text-mono-sm text-secondary" placeholder="URL Foto (https://...)" value="' + (photo && photo.src ? photo.src.replace(/"/g, '&quot;') : '') + '">';
+          '<input type="url" class="photo-src w-full rounded-md border border-primary/30 bg-surface px-gutter-sm py-gutter-xs font-mono text-mono-sm text-secondary" placeholder="Isi link foto" value="' + (photo && photo.src ? photo.src.replace(/"/g, '&quot;') : '') + '">';
 
         row.querySelector('.remove-photo-btn').addEventListener('click', function () {
           row.remove();
