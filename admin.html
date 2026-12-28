@@ -317,6 +317,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <div class="grid grid-cols-2 gap-gutter-sm">
               <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Tanggal Kirim (Opsional)</span>
+                <input id="inp-send-date" type="text" placeholder="Ikut tgl sesi jika kosong" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-sm py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Masa Aktif (Hari)</span>
+                <input id="inp-active-days" type="number" min="1" max="365" value="30" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-sm py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
+              </label>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-xs bg-primary/10 border border-primary/20 rounded-md px-gutter-md py-gutter-xs">
+              <span class="font-label text-label-sm text-secondary">Batas Waktu Kirim / Unduh Otomatis</span>
+              <span id="auto-deadline-label" class="font-mono text-mono-sm text-secondary">21 Januari 2027</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Badge Status</span>
                 <input id="inp-badge" type="text" value="Galeri Siap Diunduh" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-sm py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
               </label>
@@ -521,6 +537,141 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         setAuthenticated(false);
       });
 
+      var INDO_MONTHS_LIST = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+      var INDO_MONTH_MAP = {
+        'januari': 0, 'jan': 0, 'january': 0,
+        'februari': 1, 'feb': 1, 'february': 1,
+        'maret': 2, 'mar': 2, 'march': 2,
+        'april': 3, 'apr': 3,
+        'mei': 4, 'may': 4,
+        'juni': 5, 'jun': 5, 'june': 5,
+        'juli': 6, 'jul': 6, 'july': 6,
+        'agustus': 7, 'agu': 7, 'agt': 7, 'aug': 7, 'august': 7,
+        'september': 8, 'sep': 8, 'sept': 8,
+        'oktober': 9, 'okt': 9, 'oct': 9, 'october': 9,
+        'november': 10, 'nov': 10,
+        'desember': 11, 'des': 11, 'dec': 11, 'december': 11
+      };
+
+      function parseDateObj(rawVal) {
+        if (!rawVal) return null;
+        var s = String(rawVal).trim();
+        if (!s) return null;
+
+        var isoMatch = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+        if (isoMatch) {
+          var y = parseInt(isoMatch[1], 10);
+          var mIdx = parseInt(isoMatch[2], 10) - 1;
+          var d = parseInt(isoMatch[3], 10);
+          if (mIdx >= 0 && mIdx <= 11 && d >= 1 && d <= 31) {
+            return new Date(y, mIdx, d);
+          }
+        }
+
+        var dmyMatch = s.match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
+        if (dmyMatch) {
+          var d2 = parseInt(dmyMatch[1], 10);
+          var mIdx2 = INDO_MONTH_MAP[dmyMatch[2].toLowerCase()];
+          var y2 = parseInt(dmyMatch[3], 10);
+          if (mIdx2 !== undefined && d2 >= 1 && d2 <= 31) {
+            return new Date(y2, mIdx2, d2);
+          }
+        }
+
+        var gmtMatch = s.match(/^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+([A-Za-z]+)\s+(\d{1,2})\s+(\d{4})/i);
+        if (gmtMatch) {
+          var mIdx3 = INDO_MONTH_MAP[gmtMatch[1].toLowerCase()];
+          if (mIdx3 !== undefined) {
+            return new Date(parseInt(gmtMatch[3], 10), mIdx3, parseInt(gmtMatch[2], 10));
+          }
+        }
+
+        var enMatch = s.match(/^([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})$/i);
+        if (enMatch) {
+          var mIdx4 = INDO_MONTH_MAP[enMatch[1].toLowerCase()];
+          if (mIdx4 !== undefined) {
+            return new Date(parseInt(enMatch[3], 10), mIdx4, parseInt(enMatch[2], 10));
+          }
+        }
+
+        return null;
+      }
+
+      function formatIndoDate(dt) {
+        if (!dt || isNaN(dt.getTime())) return '';
+        return dt.getDate() + ' ' + INDO_MONTHS_LIST[dt.getMonth()] + ' ' + dt.getFullYear();
+      }
+
+      function normalizeSessionDateText(rawVal) {
+        var str = String(rawVal || '').trim();
+        if (!str) return '-';
+        var parsed = parseDateObj(str);
+        if (parsed) return formatIndoDate(parsed);
+        return str;
+      }
+
+      function addDaysToIndoDate(baseDateRaw, daysCount) {
+        var days = Number(daysCount);
+        if (!days || isNaN(days) || days < 1) days = 30;
+        var baseDt = parseDateObj(baseDateRaw);
+        if (!baseDt) return '';
+        var targetDt = new Date(baseDt.getFullYear(), baseDt.getMonth(), baseDt.getDate() + days);
+        return formatIndoDate(targetDt);
+      }
+
+      function syncDeadlineInText(text, deadlineDateStr, daysCount) {
+        var raw = String(text || '');
+        if (!deadlineDateStr) return raw;
+        var days = Number(daysCount);
+        if (!days || isNaN(days) || days < 1) days = 30;
+        return raw.replace(
+          /(sebelum\s+)([^(\n]+?)(\s*\(masa aktif tautan\s+)\d+(\s*hari\))/i,
+          function (_, p1, _oldDate, p3, p4) {
+            return p1 + deadlineDateStr + p3 + days + p4;
+          }
+        );
+      }
+
+      var sendDateEl = document.getElementById('inp-send-date');
+      var sessionDateEl = document.getElementById('inp-date');
+      var activeDaysEl = document.getElementById('inp-active-days');
+      var noteEl = document.getElementById('inp-note');
+      var deadlineLabelEl = document.getElementById('auto-deadline-label');
+
+      function getActiveDaysValue() {
+        var n = activeDaysEl ? parseInt(activeDaysEl.value, 10) : 30;
+        return (!n || isNaN(n) || n < 1) ? 30 : n;
+      }
+
+      function getSyncedDeadlineDate() {
+        var baseRaw = (sendDateEl && sendDateEl.value.trim()) ? sendDateEl.value.trim() : (sessionDateEl ? sessionDateEl.value.trim() : '');
+        return addDaysToIndoDate(baseRaw, getActiveDaysValue());
+      }
+
+      function syncSendDeadlineAutomatically() {
+        var days = getActiveDaysValue();
+        var deadlineStr = getSyncedDeadlineDate();
+        if (deadlineLabelEl) {
+          deadlineLabelEl.textContent = deadlineStr || 'Sesuai format tanggal (cth: 22 Desember 2026)';
+        }
+        if (noteEl && deadlineStr) {
+          noteEl.value = syncDeadlineInText(noteEl.value, deadlineStr, days);
+        }
+      }
+
+      [sendDateEl, sessionDateEl, activeDaysEl].forEach(function (el) {
+        if (el) {
+          el.addEventListener('input', function () {
+            syncSendDeadlineAutomatically();
+            updateGeneratedLink(false);
+          });
+        }
+      });
+      syncSendDeadlineAutomatically();
+
       document.querySelectorAll('.pkg-preset').forEach(function (btn) {
         btn.addEventListener('click', function () {
           document.getElementById('inp-pkg').value = btn.getAttribute('data-pkg');
@@ -593,9 +744,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       function buildWaMessageText(data, finalUrl) {
         var client = (data.clientName || '').trim();
         var eventName = (data.eventTitle || 'sesi').trim();
+        var days = getActiveDaysValue();
+        var deadlineStr = getSyncedDeadlineDate() || '30 hari sejak tanggal pengiriman';
         var msg =
           'Halo Kak ' + client + ', hasil foto ' + eventName + ' dari Ma\'al Pictures sudah siap diunduh!\n\n' +
-          'Terima kasih sudah mempercayakan momen bahagianya kepada Ma\'al Pictures. Silakan unduh seluruh file sebelum 25 Januari 2027 (masa aktif tautan 30 hari).';
+          'Terima kasih sudah mempercayakan momen bahagianya kepada Ma\'al Pictures. Silakan unduh seluruh file sebelum ' + deadlineStr + ' (masa aktif tautan ' + days + ' hari).';
         if (finalUrl) {
           msg += '\n\nSilakan akses melalui tautan di bawah ini:\n' + finalUrl;
         }
@@ -748,7 +901,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return ((data.clientName || "") + "::" + (data.eventTitle || "")).trim().toLowerCase();
       }
 
-      function buildShortDeliveryUrl(sessionId) {
+      function buildShortDeliveryUrl(sessionId, payloadData) {
         var base = document.getElementById("inp-base-url").value.trim() || authCfg.defaultDeliveryUrl;
         var baseDirUrl = window.location.href.replace(/\/admin\.html(?:\?.*)?$/i, "/");
         var resolved;
@@ -761,6 +914,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           resolved.searchParams.delete(k);
         });
         resolved.searchParams.set("id", sessionId);
+        var d = payloadData || collectPayload();
+        if (d.clientName) resolved.searchParams.set("client", d.clientName);
+        if (d.eventTitle) resolved.searchParams.set("event", d.eventTitle);
+        if (d.packageName) resolved.searchParams.set("pkg", d.packageName);
+        if (d.sessionDate) resolved.searchParams.set("date", d.sessionDate);
+        if (d.statusBadge) resolved.searchParams.set("badge", d.statusBadge);
+        if (d.fileStatus) resolved.searchParams.set("status", d.fileStatus);
+        if (d.adminNote) resolved.searchParams.set("note", d.adminNote);
+        if (d.downloadAllUrl) resolved.searchParams.set("zip", d.downloadAllUrl);
+        if (d.folderUrl) resolved.searchParams.set("folder", d.folderUrl);
+        if (d.printSelectionUrl) resolved.searchParams.set("print", d.printSelectionUrl);
+        var dlVal = (typeof getSyncedDeadlineDate === 'function') ? getSyncedDeadlineDate() : '';
+        if (dlVal) resolved.searchParams.set("deadline", dlVal);
+        if (!d.showPreview) resolved.searchParams.set("showPreview", "0");
         return resolved.toString();
       }
 
@@ -819,13 +986,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           result = await res.json();
         } catch (postErr) {
           await sendViaHiddenForm(endpoint, bodyObj);
-          return buildShortDeliveryUrl(activeShortSessionId);
+          return buildShortDeliveryUrl(activeShortSessionId, payload);
         }
         if (!result || !result.ok) {
           throw new Error((result && result.error) || "Gagal menyimpan ke Google Sheets");
         }
         if (result.id) activeShortSessionId = String(result.id);
-        return buildShortDeliveryUrl(activeShortSessionId);
+        return buildShortDeliveryUrl(activeShortSessionId, payload);
       }
 
       document.getElementById('save-apply-btn').addEventListener('click', async function () {
