@@ -82,6 +82,24 @@
       .reveal-section { opacity: 1; transform: none; transition: none; }
     }
     html, body { touch-action: pan-x pan-y; }
+    .reveal-section {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+      transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1), transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-section {
+        opacity: 1;
+        transform: none;
+        transition: none;
+        will-change: auto;
+      }
+    }
   </style>
 </head>
 <body class="bg-surface text-secondary font-body antialiased selection:bg-primary/20 selection:text-secondary">
@@ -456,7 +474,8 @@
               var directPhotoUrl = resolveDriveImageUrl(photo.url);
               var thumbBtn = document.createElement("button");
               thumbBtn.type = "button";
-              thumbBtn.className = "w-full overflow-hidden rounded-md shadow-sm bg-transparent p-0 border-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary";
+              thumbBtn.className = "w-full overflow-hidden rounded-md shadow-sm bg-transparent p-0 border-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary reveal-section";
+              thumbBtn.style.transitionDelay = Math.min(idx * 65, 390) + "ms";
               thumbBtn.setAttribute("aria-label", "Lihat preview foto");
 
               var img = document.createElement("img");
@@ -472,6 +491,9 @@
 
               gridEl.appendChild(thumbBtn);
             });
+            if (typeof window.registerRevealElements === "function") {
+              window.registerRevealElements(gridEl.querySelectorAll(".reveal-section"));
+            }
           }
         }
       }
@@ -550,31 +572,49 @@
 
       renderDeliveryPage();
 
-      var fadeTargets = document.querySelectorAll("main > section, main > div, main > footer, header > div.max-w-md");
-      fadeTargets.forEach(function (el) { el.classList.add("reveal-section"); });
+      var observedSet = new WeakSet();
+      var allRevealEls = [];
+
+      var observer = ("IntersectionObserver" in window)
+        ? new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.04, rootMargin: "0px 0px -20px 0px" })
+        : null;
 
       function revealVisibleTargets() {
         var vh = window.innerHeight || document.documentElement.clientHeight || 800;
-        fadeTargets.forEach(function (el) {
+        allRevealEls.forEach(function (el) {
+          if (el.classList.contains("is-visible")) return;
           var rect = el.getBoundingClientRect();
-          if (rect.top <= vh * 0.96 && rect.bottom >= 0) {
+          if (rect.top <= vh * 0.97 && rect.bottom >= 0) {
             el.classList.add("is-visible");
+            if (observer) observer.unobserve(el);
           }
         });
       }
 
-      if ("IntersectionObserver" in window) {
-        var observer = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.05, rootMargin: "0px 0px -24px 0px" });
-        fadeTargets.forEach(function (el) { observer.observe(el); });
-      }
-      revealVisibleTargets();
+      window.registerRevealElements = function (elements) {
+        if (!elements) return;
+        Array.prototype.forEach.call(elements, function (el, i) {
+          if (!el || observedSet.has(el)) return;
+          observedSet.add(el);
+          el.classList.add("reveal-section");
+          if (!el.style.transitionDelay) {
+            el.style.transitionDelay = Math.min(i * 55, 220) + "ms";
+          }
+          allRevealEls.push(el);
+          if (observer) observer.observe(el);
+        });
+        revealVisibleTargets();
+      };
+
+      var fadeTargets = document.querySelectorAll("main > section, main > div, main > footer, header > div.max-w-md");
+      window.registerRevealElements(fadeTargets);
       window.addEventListener("scroll", revealVisibleTargets, { passive: true });
       window.addEventListener("resize", revealVisibleTargets, { passive: true });
     })();
