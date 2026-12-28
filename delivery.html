@@ -301,7 +301,7 @@
         <span class="font-display text-sm leading-tight text-secondary tracking-wide">Ma'al Pictures</span>
         <span class="font-body text-[10px] leading-tight font-semibold text-on-surface-variant">Wedding Stories</span>
       </div>
-      <button id="lightbox-close" type="button" aria-label="Tutup preview" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-10 w-10 h-10 rounded-full bg-surface/20 backdrop-blur-md text-on-secondary border border-surface/35 shadow-lg flex items-center justify-center hover:bg-surface/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface/70 transition-colors">
+      <button id="lightbox-close" type="button" aria-label="Tutup preview" class="fixed bottom-7 left-1/2 -translate-x-1/2 z-10 w-10 h-10 rounded-full bg-surface/20 backdrop-blur-md text-on-secondary border border-surface/35 shadow-lg flex items-center justify-center hover:bg-surface/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface/70 transition-colors">
         <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
       </button>
     </div>
@@ -481,6 +481,7 @@
           if (countEl) countEl.textContent = photos.length + " Foto";
           if (gridEl) {
             gridEl.innerHTML = "";
+            var renderedItems = [];
             photos.forEach(function (photo, idx) {
               var title = photo.title || ("Foto " + (idx + 1));
               var directPhotoUrl = resolveDriveImageUrl(photo.url);
@@ -502,7 +503,41 @@
               });
 
               gridEl.appendChild(thumbBtn);
+              renderedItems.push({ photo: photo, thumbBtn: thumbBtn, img: img, isLandscape: null });
             });
+
+            function syncLandscapeSpan() {
+              var knownLandscape = renderedItems.filter(function (it) { return it.isLandscape === true; });
+              var onlyOneLandscape = knownLandscape.length === 1;
+
+              renderedItems.forEach(function (it) {
+                var explicitOrient = String((it.photo && (it.photo.orientation || it.photo.layout)) || "").toLowerCase();
+                var makeSpan = false;
+                if (explicitOrient === "landscape" || explicitOrient === "horizontal") {
+                  makeSpan = onlyOneLandscape;
+                } else if (explicitOrient === "portrait" || explicitOrient === "vertical") {
+                  makeSpan = false;
+                } else {
+                  makeSpan = onlyOneLandscape && it.isLandscape === true;
+                }
+                it.thumbBtn.classList.toggle("col-span-2", makeSpan);
+              });
+            }
+
+            renderedItems.forEach(function (it) {
+              function evaluateRatio() {
+                if (it.img.naturalWidth && it.img.naturalHeight) {
+                  it.isLandscape = it.img.naturalWidth > it.img.naturalHeight;
+                  syncLandscapeSpan();
+                }
+              }
+              if (it.img.complete && it.img.naturalWidth) {
+                evaluateRatio();
+              } else {
+                it.img.addEventListener("load", evaluateRatio);
+              }
+            });
+
             if (typeof window.registerRevealElements === "function") {
               window.registerRevealElements(gridEl.querySelectorAll(".reveal-section"));
             }
