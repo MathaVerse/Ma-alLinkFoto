@@ -95,6 +95,13 @@
     .panel-depth {
       box-shadow: 0 6px 16px -4px rgba(30, 68, 82, 0.14), 0 2px 6px -1px rgba(74, 124, 142, 0.12), inset 0 1px 0 0 rgba(255, 255, 255, 0.7);
     }
+    #lightbox-img.is-landscape {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      max-height: 78vh;
+      object-fit: contain;
+    }
     @media (prefers-reduced-motion: reduce) {
       .reveal-section {
         opacity: 1;
@@ -284,17 +291,15 @@
   </div>
 
   <!-- Modal Lightbox Preview Foto -->
-  <div id="photo-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-secondary/80 backdrop-blur-sm p-page-margin">
-    <div class="w-full max-w-md bg-surface rounded-lg border border-primary/30 shadow-xl p-gutter-lg flex flex-col gap-gutter-md">
-      <div class="flex items-center justify-between gap-gutter-sm">
-        <h3 id="lightbox-title" class="font-title text-title-lg text-secondary truncate">Preview Foto</h3>
-        <button id="lightbox-close" type="button" aria-label="Tutup preview" class="w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary shrink-0">
-          <span class="material-symbols-outlined text-body-md font-bold" aria-hidden="true">close</span>
-        </button>
+  <div id="photo-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-secondary/85 backdrop-blur-sm p-2">
+    <div class="w-full max-w-xl bg-surface/95 rounded-md border border-primary/20 shadow-xl p-1.5 flex flex-col items-center gap-2">
+      <h3 id="lightbox-title" class="sr-only">Preview Foto</h3>
+      <div id="lightbox-stage" class="w-full rounded-sm overflow-hidden bg-surface-variant flex items-center justify-center max-h-[82vh]">
+        <img id="lightbox-img" src="" alt="Preview foto klien" class="max-h-[82vh] max-w-full w-auto h-auto object-contain">
       </div>
-      <div class="w-full rounded-md overflow-hidden bg-surface-variant flex items-center justify-center max-h-[72vh]">
-        <img id="lightbox-img" src="" alt="Preview foto klien" class="max-h-[72vh] w-auto max-w-full object-contain">
-      </div>
+      <button id="lightbox-close" type="button" aria-label="Tutup preview" class="w-10 h-10 rounded-full bg-secondary/35 backdrop-blur-md text-on-secondary border border-surface/30 flex items-center justify-center hover:bg-secondary/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface/60 transition-colors">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
     </div>
   </div>
 
@@ -327,7 +332,7 @@
         }
         var matchQueryId = u.match(/[?&]id=([a-zA-Z0-9_-]+)/);
         if (matchQueryId && matchQueryId[1] && u.indexOf("drive.google.com") !== -1) {
-          return "https://lh3.googleusercontent.com/d/" + matchQueryId[1];
+          return "https://lh3.googleusercontent.com/d/" + matchDirectIdFallback(matchQueryId[1]);
         }
         var matchDirect = u.match(/drive\.usercontent\.google\.com\/download\?id=([a-zA-Z0-9_-]+)/);
         if (matchDirect && matchDirect[1]) {
@@ -335,6 +340,7 @@
         }
         return u;
       }
+      function matchDirectIdFallback(id) { return id; }
 
       var cfg = Object.assign({}, DEFAULT_CONFIG, window.CLIENT_DELIVERY_CONFIG || {});
       var params = new URLSearchParams(window.location.search);
@@ -506,6 +512,18 @@
       var lightboxClose = document.getElementById("lightbox-close");
       var savedScrollY = 0;
 
+      function updateLightboxOrientation() {
+        if (!lightboxImg) return;
+        lightboxImg.classList.remove("is-landscape");
+        if (lightboxImg.naturalWidth && lightboxImg.naturalHeight && lightboxImg.naturalWidth > lightboxImg.naturalHeight) {
+          lightboxImg.classList.add("is-landscape");
+        }
+      }
+
+      if (lightboxImg) {
+        lightboxImg.addEventListener("load", updateLightboxOrientation);
+      }
+
       function lockBackgroundScroll() {
         savedScrollY = window.scrollY || window.pageYOffset || 0;
         document.documentElement.style.scrollBehavior = "auto";
@@ -535,8 +553,10 @@
       function openLightbox(title, url) {
         if (!lightbox) return;
         lightboxTitle.textContent = title;
+        lightboxImg.classList.remove("is-landscape");
         lightboxImg.src = url;
         lightboxImg.alt = title;
+        updateLightboxOrientation();
         lightbox.classList.remove("hidden");
         lightbox.classList.add("flex");
         lockBackgroundScroll();
@@ -546,6 +566,7 @@
         if (!lightbox || lightbox.classList.contains("hidden")) return;
         lightbox.classList.add("hidden");
         lightbox.classList.remove("flex");
+        lightboxImg.classList.remove("is-landscape");
         lightboxImg.src = "";
         unlockBackgroundScroll();
       }
