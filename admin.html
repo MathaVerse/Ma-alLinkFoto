@@ -67,6 +67,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <style>
+    html { scroll-behavior: smooth; }
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 480ms cubic-bezier(0.2, 0, 0, 1), transform 480ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal-section { opacity: 1; transform: none; transition: none; }
+    }
     html, body { touch-action: pan-x pan-y; }
   </style>
 </head>
@@ -119,7 +133,12 @@
           <form id="admin-login-form" class="flex flex-col gap-gutter-md">
             <label class="flex flex-col gap-gutter-xs">
               <span class="font-label text-label-sm text-secondary">Kode Akses Admin</span>
-              <input id="inp-admin-pass" type="password" required autocomplete="current-password" placeholder="Masukkan kode akses" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-secondary focus:border-secondary focus:ring-secondary">
+              <div class="relative flex items-center">
+                <input id="inp-admin-pass" type="password" required autocomplete="current-password" placeholder="Masukkan kode akses" class="w-full rounded-md border border-primary/30 bg-surface pl-gutter-md pr-11 py-gutter-sm font-body text-body-md text-secondary focus:border-secondary focus:ring-secondary">
+                <button id="btn-toggle-pass" type="button" aria-label="Tampilkan atau sembunyikan password" aria-pressed="false" class="absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded-md text-secondary/80 hover:text-secondary hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors">
+                  <span id="icon-toggle-pass" class="material-symbols-outlined text-body-md" aria-hidden="true">visibility</span>
+                </button>
+              </div>
             </label>
 
             <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-md bg-secondary text-on-secondary border border-secondary font-label text-label-sm hover:bg-primary hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
@@ -255,6 +274,46 @@
               <input id="inp-client-wa" type="tel" placeholder="Isi nomor WA klien" class="w-full min-w-0 rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
             </div>
 
+            <div class="pt-gutter-sm border-t border-primary/20 flex flex-col gap-gutter-sm min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-secondary font-semibold">Ubah Password Login Admin</span>
+                <span id="pass-custom-badge" class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary/15 text-secondary font-mono text-[11px]">Default</span>
+              </div>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-secondary">Password Baru</span>
+                <div class="relative flex items-center">
+                  <input id="inp-new-pass" type="password" autocomplete="new-password" placeholder="Masukkan password baru" class="w-full rounded-md border border-primary/30 bg-surface pl-gutter-md pr-11 py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
+                  <button id="btn-toggle-new-pass" type="button" aria-label="Tampilkan atau sembunyikan password baru" aria-pressed="false" class="absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded-md text-secondary/80 hover:text-secondary hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors">
+                    <span id="icon-toggle-new-pass" class="material-symbols-outlined text-body-md" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-secondary">Konfirmasi Password Baru</span>
+                <div class="relative flex items-center">
+                  <input id="inp-confirm-pass" type="password" autocomplete="new-password" placeholder="Ulangi password baru" class="w-full rounded-md border border-primary/30 bg-surface pl-gutter-md pr-11 py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
+                  <button id="btn-toggle-confirm-pass" type="button" aria-label="Tampilkan atau sembunyikan konfirmasi password" aria-pressed="false" class="absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded-md text-secondary/80 hover:text-secondary hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors">
+                    <span id="icon-toggle-confirm-pass" class="material-symbols-outlined text-body-md" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+              </label>
+
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <button id="btn-save-new-pass" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-secondary text-on-secondary border border-secondary font-label text-label-sm hover:bg-primary hover:border-primary transition-colors">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">key</span>
+                  <span>Simpan Password</span>
+                </button>
+                <button id="btn-reset-pass" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-surface text-secondary border border-primary/35 font-label text-label-sm hover:bg-primary/10 transition-colors">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">restart_alt</span>
+                  <span>Reset Default</span>
+                </button>
+              </div>
+
+              <p id="pass-change-msg" role="status" aria-live="polite" class="font-mono text-mono-sm text-on-surface-variant min-h-[1.25rem]"></p>
+            </div>
+
             <label class="flex items-center gap-gutter-sm pt-gutter-xs">
               <input id="inp-show-preview" type="checkbox" checked class="w-5 h-5 rounded border-primary/40 text-secondary focus:ring-secondary">
               <span class="font-body text-body-sm text-secondary">Tampilkan grid cuplikan foto di halaman klien</span>
@@ -318,11 +377,8 @@
         </section>
       </div>
 
-      <!-- Footer Khusus Admin -->
+      <!-- Footer -->
       <footer class="flex flex-col items-center text-center gap-gutter-xs pb-gutter-xl">
-        <p class="font-body text-body-sm text-secondary px-page-margin">
-          Panel Khusus Admin · Kelola data pengiriman foto klien dengan teliti sebelum tautan dibagikan.
-        </p>
         <p class="font-body text-body-sm text-secondary px-page-margin">
           Ma'al Pictures · Balangan, Kalimantan Selatan
         </p>
@@ -336,15 +392,56 @@
       var authCfg = window.ADMIN_AUTH_CONFIG || {};
       var SESSION_KEY = "maal_admin_session_v1";
       var STORAGE_GS_KEY = "maal_sheets_webapp_url";
+      var STORAGE_PASS_HASH_KEY = "maal_admin_custom_pass_hash_v1";
       var DEFAULT_GS_URL = "https://script.google.com/macros/s/AKfycbzEUhU5Cs_bwyarb4BDL313KtDZv_33ju3irV9QFi-V3SNmIFE9b9jgtlldQcDyzVHEBA/exec";
+      var DEFAULT_HASH = "e6d95ad67a3ba9e47f0a69506253b6e3ab31382520e347a8e67e3053df71d18a";
 
       var loginGate = document.getElementById("admin-login-gate");
       var workspace = document.getElementById("admin-workspace");
       var loginForm = document.getElementById("admin-login-form");
       var passInput = document.getElementById("inp-admin-pass");
+      var togglePassBtn = document.getElementById("btn-toggle-pass");
+      var togglePassIcon = document.getElementById("icon-toggle-pass");
       var loginErr = document.getElementById("login-error-msg");
       var statusText = document.getElementById("auth-status-text");
       var logoutBtn = document.getElementById("btn-logout-admin");
+
+      function bindPasswordToggle(btnId, inputId, iconId) {
+        var btn = document.getElementById(btnId);
+        var inp = document.getElementById(inputId);
+        var icn = document.getElementById(iconId);
+        if (!btn || !inp) return;
+        btn.addEventListener("click", function () {
+          var showing = inp.getAttribute("type") === "text";
+          inp.setAttribute("type", showing ? "password" : "text");
+          btn.setAttribute("aria-pressed", showing ? "false" : "true");
+          if (icn) {
+            icn.textContent = showing ? "visibility" : "visibility_off";
+          }
+        });
+      }
+
+      bindPasswordToggle("btn-toggle-pass", "inp-admin-pass", "icon-toggle-pass");
+      bindPasswordToggle("btn-toggle-new-pass", "inp-new-pass", "icon-toggle-new-pass");
+      bindPasswordToggle("btn-toggle-confirm-pass", "inp-confirm-pass", "icon-toggle-confirm-pass");
+
+      function getActivePasscodeHash() {
+        try {
+          var savedHash = (localStorage.getItem(STORAGE_PASS_HASH_KEY) || "").trim().toLowerCase();
+          if (savedHash) return savedHash;
+        } catch (e) {}
+        return String(authCfg.passcodeHash || DEFAULT_HASH).trim().toLowerCase();
+      }
+
+      function refreshPassBadge() {
+        var badge = document.getElementById("pass-custom-badge");
+        if (!badge) return;
+        var hasCustom = false;
+        try {
+          hasCustom = Boolean((localStorage.getItem(STORAGE_PASS_HASH_KEY) || "").trim());
+        } catch (e) {}
+        badge.textContent = hasCustom ? "Kustom" : "Default";
+      }
 
       function sha256Hex(str) {
         if (window.crypto && window.crypto.subtle && window.TextEncoder) {
@@ -366,6 +463,7 @@
             workspace.classList.add("flex");
           }
           if (statusText) statusText.textContent = "Terbuka · Admin Aktif";
+          refreshPassBadge();
           updateGeneratedLink(false);
         } else {
           if (loginGate) loginGate.classList.remove("hidden");
@@ -375,6 +473,9 @@
           }
           if (statusText) statusText.textContent = "Terkunci · Login Admin";
         }
+        if (typeof window.maalRevealVisibleTargets === "function") {
+          window.maalRevealVisibleTargets();
+        }
       }
 
       if (loginForm) {
@@ -383,7 +484,7 @@
           var rawPass = (passInput && passInput.value) || "";
           if (loginErr) loginErr.textContent = "";
           sha256Hex(rawPass).then(function (digest) {
-            var expected = (authCfg.passcodeHash || "").toLowerCase();
+            var expected = getActivePasscodeHash();
             if (digest && expected && digest.toLowerCase() === expected) {
               try { sessionStorage.setItem(SESSION_KEY, "1"); } catch (err) {}
               if (passInput) passInput.value = "";
@@ -392,6 +493,56 @@
               loginErr.textContent = "Kode akses admin tidak sesuai.";
             }
           });
+        });
+      }
+
+      var savePassBtn = document.getElementById("btn-save-new-pass");
+      var resetPassBtn = document.getElementById("btn-reset-pass");
+      var newPassInp = document.getElementById("inp-new-pass");
+      var confirmPassInp = document.getElementById("inp-confirm-pass");
+      var passMsgEl = document.getElementById("pass-change-msg");
+
+      if (savePassBtn) {
+        savePassBtn.addEventListener("click", function () {
+          var p1 = (newPassInp && newPassInp.value) || "";
+          var p2 = (confirmPassInp && confirmPassInp.value) || "";
+          if (!p1) {
+            if (passMsgEl) passMsgEl.textContent = "Masukkan password baru terlebih dahulu.";
+            return;
+          }
+          if (p1.length < 4) {
+            if (passMsgEl) passMsgEl.textContent = "Password minimal 4 karakter.";
+            return;
+          }
+          if (p1 !== p2) {
+            if (passMsgEl) passMsgEl.textContent = "Konfirmasi password tidak sama.";
+            return;
+          }
+          sha256Hex(p1).then(function (hex) {
+            if (!hex) {
+              if (passMsgEl) passMsgEl.textContent = "Browser tidak mendukung enkripsi SHA-256.";
+              return;
+            }
+            try {
+              localStorage.setItem(STORAGE_PASS_HASH_KEY, hex.toLowerCase());
+            } catch (e) {}
+            if (newPassInp) newPassInp.value = "";
+            if (confirmPassInp) confirmPassInp.value = "";
+            refreshPassBadge();
+            if (passMsgEl) passMsgEl.textContent = "Password login admin berhasil diperbarui.";
+          });
+        });
+      }
+
+      if (resetPassBtn) {
+        resetPassBtn.addEventListener("click", function () {
+          try {
+            localStorage.removeItem(STORAGE_PASS_HASH_KEY);
+          } catch (e) {}
+          if (newPassInp) newPassInp.value = "";
+          if (confirmPassInp) confirmPassInp.value = "";
+          refreshPassBadge();
+          if (passMsgEl) passMsgEl.textContent = "Password dikembalikan ke pengaturan default.";
         });
       }
 
@@ -773,6 +924,35 @@
           });
         }
       })();
+
+      var fadeTargets = document.querySelectorAll("main > section, main > div, main > footer, header > div.max-w-md");
+      fadeTargets.forEach(function (el) { el.classList.add("reveal-section"); });
+
+      function revealVisibleTargets() {
+        var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+        fadeTargets.forEach(function (el) {
+          var rect = el.getBoundingClientRect();
+          if (rect.top <= vh * 0.96 && rect.bottom >= 0) {
+            el.classList.add("is-visible");
+          }
+        });
+      }
+      window.maalRevealVisibleTargets = revealVisibleTargets;
+
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.05, rootMargin: "0px 0px -24px 0px" });
+        fadeTargets.forEach(function (el) { observer.observe(el); });
+      }
+      revealVisibleTargets();
+      window.addEventListener("scroll", revealVisibleTargets, { passive: true });
+      window.addEventListener("resize", revealVisibleTargets, { passive: true });
 
       var isSavedSession = false;
       try { isSavedSession = sessionStorage.getItem(SESSION_KEY) === "1"; } catch (e) {}

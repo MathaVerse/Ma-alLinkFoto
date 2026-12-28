@@ -71,7 +71,7 @@
     .reveal-section {
       opacity: 0;
       transform: translateY(14px);
-      transition: opacity 420ms cubic-bezier(0.2, 0, 0, 1), transform 420ms cubic-bezier(0.2, 0, 0, 1);
+      transition: opacity 480ms cubic-bezier(0.2, 0, 0, 1), transform 480ms cubic-bezier(0.2, 0, 0, 1);
     }
     .reveal-section.is-visible {
       opacity: 1;
@@ -103,14 +103,14 @@
           Halaman khusus pengiriman &amp; unduhan hasil foto resolusi penuh untuk klien.
         </p>
 
-        <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
-          <span role="status" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface/80 backdrop-blur-md text-secondary border border-primary/30 shadow-sm font-label text-label-sm">
-            <span aria-hidden="true" class="inline-block w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-            <span id="cfg-status-badge">Galeri Siap Diunduh</span>
-          </span>
+        <div class="grid grid-cols-2 items-stretch w-full gap-gutter-sm">
+          <div role="status" class="min-h-[38px] w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface/80 backdrop-blur-md text-secondary border border-primary/30 shadow-sm font-label text-label-sm whitespace-nowrap">
+            <span aria-hidden="true" class="inline-block w-2 h-2 rounded-full bg-primary animate-pulse shrink-0"></span>
+            <span id="cfg-status-badge" class="truncate">Galeri Siap Diunduh</span>
+          </div>
 
-          <a id="cfg-whatsapp-quick" href="https://wa.me/6285828342928" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary text-on-secondary border border-secondary shadow-sm font-label text-label-sm hover:bg-primary hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">chat</span>
+          <a id="cfg-whatsapp-quick" href="https://wa.me/6285828342928" target="_blank" rel="noopener noreferrer" class="min-h-[38px] w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary text-on-secondary border border-secondary shadow-sm font-label text-label-sm whitespace-nowrap hover:bg-primary hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">chat</span>
             <span>Bantuan Admin</span>
           </a>
         </div>
@@ -219,22 +219,30 @@
 
       <!-- 5. Filosofi Ma'al Pictures -->
       <section aria-labelledby="heading-filosofi" class="flex flex-col gap-gutter-md">
-        <div class="bg-surface/75 backdrop-blur-md border border-primary/25 shadow-sm rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="bg-surface/85 backdrop-blur-md border border-primary/20 shadow-sm rounded-[24px] p-gutter-xl flex flex-col gap-gutter-md">
           <header class="flex flex-col gap-gutter-xs">
-            <div class="flex items-center gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
               <span class="w-6 h-0.5 bg-primary inline-block" aria-hidden="true"></span>
-              <span class="font-label text-label-sm text-on-surface-variant">Filosofi Kami</span>
+              <span class="font-body text-body-sm font-medium text-secondary">Filosofi Kami</span>
             </div>
-            <h2 id="heading-filosofi" class="font-headline text-headline-md text-secondary">
+            <h2 id="heading-filosofi" class="font-headline text-[1.85rem] leading-tight text-secondary">
               Ma'al Pictures
             </h2>
           </header>
 
-          <div class="h-px w-full bg-primary/25" aria-hidden="true"></div>
+          <div class="h-px w-full bg-primary/20" aria-hidden="true"></div>
 
-          <p class="font-body text-body-md text-secondary text-pretty">
-            Terinspirasi dari frasa <strong class="font-semibold text-secondary">"Fa Inna ma'al usri yusra"</strong>, kata <strong class="font-semibold text-secondary">Ma'al</strong> (bersama) adalah komitmen kami untuk selalu membersamai setiap proses Anda dan mengabadikan momen bahagia agar abadi selamanya.
-          </p>
+          <div class="flex flex-col gap-gutter-md">
+            <h3 class="font-body text-body-md font-semibold text-secondary">
+              Makna Kata "Ma'al"
+            </h3>
+            <p class="font-body text-body-md text-secondary/90 text-pretty">
+              Terinspirasi dari frasa <strong class="font-semibold text-secondary">"Fa Inna ma'al usri yusra"</strong> (Sesungguhnya bersama kesulitan itu ada kemudahan).
+            </p>
+            <p class="font-body text-body-md text-secondary/90 text-pretty">
+              Kata <strong class="font-semibold text-secondary">Ma'al</strong> (bersama) adalah doa dan komitmen kami untuk selalu membersamai setiap proses Anda, menghadirkan kemudahan, dan mengabadikan momen bahagia agar abadi selamanya.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -407,8 +415,7 @@
         if (waBtn) {
           var cleanWa = (cfg.whatsappNumber || "6285828342928").replace(/\D/g, "");
           if (cleanWa.startsWith("0")) cleanWa = "62" + cleanWa.slice(1);
-          var waText = encodeURIComponent("Halo Admin Ma'al Pictures, saya " + (cfg.clientName || "klien") + " ingin bertanya mengenai hasil foto " + (cfg.eventTitle || "sesi kami") + ".");
-          waBtn.setAttribute("href", "https://wa.me/" + cleanWa + "?text=" + waText);
+          waBtn.setAttribute("href", "https://wa.me/" + cleanWa);
         }
 
         var gallerySection = document.getElementById("preview-gallery-section");
@@ -545,8 +552,18 @@
 
       renderDeliveryPage();
 
-      var sections = document.querySelectorAll("main > section, main > footer");
-      sections.forEach(function (sec) { sec.classList.add("reveal-section"); });
+      var fadeTargets = document.querySelectorAll("main > section, main > div, main > footer, header > div.max-w-md");
+      fadeTargets.forEach(function (el) { el.classList.add("reveal-section"); });
+
+      function revealVisibleTargets() {
+        var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+        fadeTargets.forEach(function (el) {
+          var rect = el.getBoundingClientRect();
+          if (rect.top <= vh * 0.96 && rect.bottom >= 0) {
+            el.classList.add("is-visible");
+          }
+        });
+      }
 
       if ("IntersectionObserver" in window) {
         var observer = new IntersectionObserver(function (entries) {
@@ -556,11 +573,12 @@
               observer.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.08 });
-        sections.forEach(function (sec) { observer.observe(sec); });
-      } else {
-        sections.forEach(function (sec) { sec.classList.add("is-visible"); });
+        }, { threshold: 0.05, rootMargin: "0px 0px -24px 0px" });
+        fadeTargets.forEach(function (el) { observer.observe(el); });
       }
+      revealVisibleTargets();
+      window.addEventListener("scroll", revealVisibleTargets, { passive: true });
+      window.addEventListener("resize", revealVisibleTargets, { passive: true });
     })();
   </script>
 </body>
