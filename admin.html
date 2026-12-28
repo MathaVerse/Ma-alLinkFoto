@@ -203,11 +203,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div class="pointer-events-none absolute bottom-12 -left-20 w-72 h-72 rounded-full bg-secondary/15 blur-3xl" aria-hidden="true"></div>
 
     <header class="relative z-10 w-full flex flex-col items-center text-center">
-      <div class="w-full bg-primary flex flex-col items-center justify-center h-40 px-page-margin overflow-hidden">
+      <div class="w-full bg-primary flex items-center justify-center h-40 overflow-hidden">
         <span class="font-display text-display-lg-mobile text-on-primary tracking-wide">Ma&#39;al Pictures</span>
-        <h1 class="font-label text-label-sm text-on-primary/90 mt-1">Client Photo Delivery Portal</h1>
       </div>
-      <div class="w-full bg-secondary h-3" aria-hidden="true"></div>
+      <div class="w-full bg-secondary py-gutter-sm px-page-margin text-center">
+        <h1 class="font-headline text-headline-md text-on-secondary text-balance" data-design-text-token="headline-md">
+          Ma&#39;al Pictures
+        </h1>
+      </div>
 
       <div class="w-full max-w-md px-page-margin pt-gutter-lg flex flex-col items-center gap-gutter-md">
         <p class="font-body text-body-md text-on-surface-variant text-pretty max-w-xs" data-design-text-token="body-md">
@@ -474,12 +477,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       </div>
 
-            <!-- Footer Khusus Admin -->
-      <footer class="w-full flex flex-col items-center text-center gap-gutter-sm pb-gutter-xl">
-        <p class="font-body text-body-sm text-secondary px-page-margin" data-design-text-token="body-sm">
-          Panel Khusus Admin · Kelola data pengiriman foto klien dengan teliti sebelum tautan dibagikan.
+      <footer class="flex flex-col items-center text-center gap-gutter-xs pb-gutter-xl">
+        <p class="font-body text-body-sm text-secondary" data-design-text-token="body-sm">
+          Ma&#39;al Pictures · Balangan, Kalimantan Selatan
         </p>
-        <div class="w-full bg-secondary h-3" aria-hidden="true"></div>
       </footer>
 
     </main>
