@@ -99,7 +99,7 @@
       width: 100%;
       max-width: 100%;
       height: auto;
-      max-height: 78vh;
+      max-height: 76vh;
       object-fit: contain;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -291,13 +291,17 @@
   </div>
 
   <!-- Modal Lightbox Preview Foto -->
-  <div id="photo-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-secondary/85 backdrop-blur-sm p-2">
-    <div class="w-full max-w-xl bg-surface/95 rounded-md border border-primary/20 shadow-xl p-1.5 flex flex-col items-center gap-2">
-      <h3 id="lightbox-title" class="sr-only">Preview Foto</h3>
-      <div id="lightbox-stage" class="w-full rounded-sm overflow-hidden bg-surface-variant flex items-center justify-center max-h-[82vh]">
-        <img id="lightbox-img" src="" alt="Preview foto klien" class="max-h-[82vh] max-w-full w-auto h-auto object-contain">
+  <div id="photo-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-secondary/85 backdrop-blur-sm p-2">
+    <h3 id="lightbox-title" class="sr-only">Preview Foto</h3>
+    <div class="relative w-full max-w-xl bg-surface/95 rounded-md border border-primary/20 shadow-xl p-1.5 flex flex-col">
+      <div id="lightbox-stage" class="w-full rounded-sm overflow-hidden bg-surface-variant flex items-center justify-center max-h-[76vh]">
+        <img id="lightbox-img" src="" alt="Preview foto klien" class="max-h-[76vh] max-w-full w-auto h-auto object-contain">
       </div>
-      <button id="lightbox-close" type="button" aria-label="Tutup preview" class="w-10 h-10 rounded-full bg-secondary/35 backdrop-blur-md text-on-secondary border border-surface/30 flex items-center justify-center hover:bg-secondary/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface/60 transition-colors">
+      <div class="px-2 pt-1.5 pb-1 flex flex-col items-start text-left">
+        <span class="font-display text-sm leading-tight text-secondary tracking-wide">Ma'al Pictures</span>
+        <span class="font-body text-[10px] leading-tight font-semibold text-on-surface-variant">Wedding Stories</span>
+      </div>
+      <button id="lightbox-close" type="button" aria-label="Tutup preview" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-10 w-10 h-10 rounded-full bg-surface/20 backdrop-blur-md text-on-secondary border border-surface/35 shadow-lg flex items-center justify-center hover:bg-surface/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface/70 transition-colors">
         <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
       </button>
     </div>
