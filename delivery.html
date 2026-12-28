@@ -579,9 +579,18 @@
           if (gridEl) {
             gridEl.innerHTML = "";
             var renderedItems = [];
+
             photos.forEach(function (photo, idx) {
               var title = photo.title || ("Foto " + (idx + 1));
               var directPhotoUrl = resolveDriveImageUrl(photo.url);
+
+              var explicitOrient = String((photo && (photo.orientation || photo.layout)) || "").toLowerCase();
+              var initialOrient = null;
+              if (explicitOrient === "landscape" || explicitOrient === "horizontal") {
+                initialOrient = "landscape";
+              } else if (explicitOrient === "portrait" || explicitOrient === "vertical") {
+                initialOrient = "portrait";
+              }
 
               var thumbBtn = document.createElement("button");
               thumbBtn.type = "button";
@@ -622,44 +631,107 @@
               });
 
               gridEl.appendChild(thumbBtn);
-              renderedItems.push({ photo: photo, thumbBtn: thumbBtn, img: img, isLandscape: null });
+              renderedItems.push({
+                photo: photo,
+                thumbBtn: thumbBtn,
+                imgWrap: imgWrap,
+                img: img,
+                orient: initialOrient,
+                ratio: null
+              });
             });
 
-            function syncGalleryLayout() {
-              var landscapeItems = renderedItems.filter(function (it) { return it.isLandscape === true; });
-              var hasOddTrailingLandscape = false;
-              var lastItem = renderedItems[renderedItems.length - 1];
-              if (lastItem && lastItem.isLandscape === true && landscapeItems.length % 2 === 1) {
-                hasOddTrailingLandscape = true;
-              }
-
-              renderedItems.forEach(function (it, idx) {
-                var explicitOrient = String((it.photo && (it.photo.orientation || it.photo.layout)) || "").toLowerCase();
-                var makeSpan = false;
-                if (explicitOrient === "landscape" || explicitOrient === "horizontal") {
-                  makeSpan = landscapeItems.length === 1 || (hasOddTrailingLandscape && idx === renderedItems.length - 1);
-                } else if (explicitOrient === "portrait" || explicitOrient === "vertical") {
-                  makeSpan = false;
+            function applySequentialAspectAndSpan() {
+              // Kelompokkan item berurutan berdasarkan orientasi agar jenis orientasi berbeda tidak digabung
+              var runs = [];
+              renderedItems.forEach(function (item) {
+                var kind = item.orient || "unknown";
+                var prevRun = runs.length > 0 ? runs[runs.length - 1] : null;
+                if (!prevRun || prevRun.kind !== kind) {
+                  runs.push({ kind: kind, items: [item] });
                 } else {
-                  makeSpan = it.isLandscape === true && (landscapeItems.length === 1 || (hasOddTrailingLandscape && idx === renderedItems.length - 1));
+                  prevRun.items.push(item);
                 }
-                it.thumbBtn.classList.toggle("col-span-2", makeSpan);
+              });
+
+              runs.forEach(function (run) {
+                if (run.kind === "landscape") {
+                  // Hitung rata-rata rasio dalam kelompok landscape ini
+                  var validRatios = run.items
+                    .map(function (it) { return it.ratio; })
+                    .filter(function (r) { return typeof r === "number" && isFinite(r) && r > 0; });
+                  var avgLandscapeRatio = validRatios.length > 0
+                    ? validRatios.reduce(function (a, b) { return a + b; }, 0) / validRatios.length
+                    : (3 / 2);
+
+                  var idxInRun = 0;
+                  while (idxInRun < run.items.length) {
+                    var remaining = run.items.length - idxInRun;
+                    if (remaining === 1) {
+                      // Hanya 1 foto landscape (atau 1 foto landscape tersisa): buat penuh (col-span-2)
+                      var lone = run.items[idxInRun];
+                      lone.thumbBtn.classList.add("col-span-2");
+                      lone.imgWrap.style.aspectRatio = String(lone.ratio || avgLandscapeRatio);
+                      lone.img.className = "w-full h-full object-cover block hover:scale-[1.02] transition-transform duration-300";
+                      idxInRun += 1;
+                    } else {
+                      // Jika ada 2 foto landscape (atau pasangan 2 foto): buat 2 berdampingan dengan rasio sama
+                      var pairCount = Math.min(2, remaining);
+                      for (var p = 0; p < pairCount; p++) {
+                        var pairItem = run.items[idxInRun + p];
+                        pairItem.thumbBtn.classList.remove("col-span-2");
+                        pairItem.imgWrap.style.aspectRatio = String(avgLandscapeRatio);
+                        pairItem.img.className = "w-full h-full object-cover block hover:scale-[1.02] transition-transform duration-300";
+                      }
+                      idxInRun += pairCount;
+                    }
+                  }
+                } else if (run.kind === "portrait") {
+                  var validPortraitRatios = run.items
+                    .map(function (it) { return it.ratio; })
+                    .filter(function (r) { return typeof r === "number" && isFinite(r) && r > 0; });
+                  var avgPortraitRatio = validPortraitRatios.length > 0
+                    ? validPortraitRatios.reduce(function (a, b) { return a + b; }, 0) / validPortraitRatios.length
+                    : (3 / 4);
+
+                  run.items.forEach(function (pItem) {
+                    pItem.thumbBtn.classList.remove("col-span-2");
+                    pItem.imgWrap.style.aspectRatio = String(avgPortraitRatio);
+                    pItem.img.className = "w-full h-full object-cover block hover:scale-[1.02] transition-transform duration-300";
+                  });
+                } else {
+                  run.items.forEach(function (uItem) {
+                    uItem.thumbBtn.classList.remove("col-span-2");
+                    uItem.imgWrap.style.removeProperty("aspect-ratio");
+                    uItem.img.className = "w-full h-auto block hover:scale-[1.02] transition-transform duration-300";
+                  });
+                }
               });
             }
 
             renderedItems.forEach(function (it) {
-              function evaluateRatio() {
+              function evaluateDimension() {
                 if (it.img.naturalWidth && it.img.naturalHeight) {
-                  it.isLandscape = it.img.naturalWidth > it.img.naturalHeight;
-                  syncGalleryLayout();
+                  it.ratio = it.img.naturalWidth / it.img.naturalHeight;
+                  var explicitOrient = String((it.photo && (it.photo.orientation || it.photo.layout)) || "").toLowerCase();
+                  if (explicitOrient === "landscape" || explicitOrient === "horizontal") {
+                    it.orient = "landscape";
+                  } else if (explicitOrient === "portrait" || explicitOrient === "vertical") {
+                    it.orient = "portrait";
+                  } else {
+                    it.orient = it.img.naturalWidth > it.img.naturalHeight ? "landscape" : "portrait";
+                  }
+                  applySequentialAspectAndSpan();
                 }
               }
               if (it.img.complete && it.img.naturalWidth) {
-                evaluateRatio();
+                evaluateDimension();
               } else {
-                it.img.addEventListener("load", evaluateRatio);
+                it.img.addEventListener("load", evaluateDimension);
               }
             });
+
+            applySequentialAspectAndSpan();
 
             if (typeof window.registerRevealElements === "function") {
               window.registerRevealElements(gridEl.querySelectorAll(".reveal-section"));
