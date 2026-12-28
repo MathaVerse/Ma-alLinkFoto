@@ -371,12 +371,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <label class="flex flex-col gap-gutter-xs">
               <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Link Pilihan Foto untuk Dicetak (Opsional)</span>
-              <input id="inp-print" type="url" value="https://drive.google.com/drive/folders/contoh-pilih-foto-cetak-maal" placeholder="Kosongkan jika tidak ada link pilihan cetak" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
+              <input id="inp-print" type="url" value="https://maalpilih.vercel.app/?k=NQ&i=1P04P563rW20a4tuhkRxXxK4mdmbiiQBU" placeholder="Kosongkan jika tidak ada link pilihan cetak" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-secondary focus:border-secondary focus:ring-secondary">
             </label>
 
             <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">URL Apps Script Google Sheets (Opsional, untuk link pendek ?id=...)</span>
-              <input id="inp-gs-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-mono text-mono-sm text-secondary focus:border-secondary focus:ring-secondary">
+              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">URL Apps Script Google Sheets (Aktif untuk link pendek ?id=...)</span>
+              <div class="flex flex-col sm:flex-row gap-gutter-xs">
+                <input id="inp-gs-url" type="url" value="https://script.google.com/macros/s/AKfycbzEUhU5Cs_bwyarb4BDL313KtDZv_33ju3irV9QFi-V3SNmIFE9b9jgtlldQcDyzVHEBA/exec" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 rounded-md border border-primary/30 bg-surface px-gutter-md py-gutter-sm font-mono text-mono-sm text-secondary focus:border-secondary focus:ring-secondary">
+                <button id="btn-test-gs" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-primary/15 text-secondary border border-primary/25 font-label text-label-sm hover:bg-secondary hover:text-on-secondary transition-colors shrink-0">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">sync</span>
+                  <span>Cek Apps Script</span>
+                </button>
+              </div>
+              <span id="gs-endpoint-hint" class="font-mono text-[11px] text-secondary/80 break-all">Endpoint aktif: https://script.google.com/macros/s/AKfycbzEUhU5Cs_bwyarb4BDL313KtDZv_33ju3irV9QFi-V3SNmIFE9b9jgtlldQcDyzVHEBA/exec</span>
             </label>
 
             <label class="flex flex-col gap-gutter-xs">
@@ -708,7 +715,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       // Jika URL Apps Script diisi, data akan dibaca/disimpan ke Google Sheet
       // dengan ID unik (?id=...) dan otomatis fallback ke parameter URL / lokal.
       // =====================================================================
-      var MAAL_GS_DEFAULT_URL = "https://script.google.com/macros/s/AKfycbxMkmSpo-pQibiuTNi042W_IPIqpfI1N8lLJCjJKQXhMIAF3PK3mgqLpPCLVB43eRG-kw/exec";
+      var MAAL_GS_DEFAULT_URL = "https://script.google.com/macros/s/AKfycbzEUhU5Cs_bwyarb4BDL313KtDZv_33ju3irV9QFi-V3SNmIFE9b9jgtlldQcDyzVHEBA/exec";
 
       function getSheetsWebAppUrl() {
         var fromCfg = (window.CLIENT_DELIVERY_CONFIG && window.CLIENT_DELIVERY_CONFIG.googleSheetsUrl) ||
@@ -879,6 +886,70 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           label.textContent = 'Simpan & Salin Link Klien';
         }, 2200);
       });
+
+
+      (function () {
+        var DEFAULT_GS = "https://script.google.com/macros/s/AKfycbzEUhU5Cs_bwyarb4BDL313KtDZv_33ju3irV9QFi-V3SNmIFE9b9jgtlldQcDyzVHEBA/exec";
+        var gsInp = document.getElementById("inp-gs-url");
+        var testBtn = document.getElementById("btn-test-gs");
+        var hintEl = document.getElementById("gs-endpoint-hint");
+
+        function getActiveGsUrl() {
+          var val = (gsInp && gsInp.value.trim()) ? gsInp.value.trim() : "";
+          return val || DEFAULT_GS;
+        }
+
+        function syncGsDisplay() {
+          var active = getActiveGsUrl();
+          if (gsInp && !gsInp.value.trim()) {
+            gsInp.value = DEFAULT_GS;
+          }
+          if (hintEl) {
+            hintEl.textContent = "Endpoint aktif: " + active;
+          }
+          if (typeof setSheetsWebAppUrl === "function") {
+            setSheetsWebAppUrl(active);
+          }
+        }
+
+        syncGsDisplay();
+
+        if (gsInp) {
+          gsInp.addEventListener("input", function () {
+            syncGsDisplay();
+            updateGeneratedLink(false);
+          });
+          gsInp.addEventListener("change", function () {
+            syncGsDisplay();
+            updateGeneratedLink(false);
+          });
+        }
+
+        if (testBtn) {
+          testBtn.addEventListener("click", async function () {
+            syncGsDisplay();
+            var targetUrl = getActiveGsUrl();
+            showGsStatus("Menguji koneksi ke Google Apps Script...");
+            try {
+              var probeId = encodeURIComponent(activeShortSessionId || "ping-check");
+              var sep = targetUrl.indexOf("?") === -1 ? "?" : "&";
+              var resp = await fetch(targetUrl + sep + "id=" + probeId + "&_t=" + Date.now(), { redirect: "follow" });
+              var txt = await resp.text();
+              var parsed = null;
+              try { parsed = JSON.parse(txt); } catch (e) { parsed = null; }
+              if (parsed && (parsed.ok || parsed.error)) {
+                showGsStatus("Apps Script aktif dan merespons JSON (" + (parsed.ok ? "data ditemukan" : parsed.error) + ").");
+              } else if (resp.ok) {
+                showGsStatus("Apps Script merespons HTTP " + resp.status + ". Pastikan akses deployment diset ke Anyone (/exec).");
+              } else {
+                showGsStatus("Respons HTTP " + resp.status + " dari Apps Script.");
+              }
+            } catch (err) {
+              showGsStatus("Gagal menghubungi Apps Script. Periksa URL /exec dan pengaturan akses Anyone.");
+            }
+          });
+        }
+      })();
 
 
       (function () {
